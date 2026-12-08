@@ -86,6 +86,59 @@ Item {
         return "";
     }
 
+    // Simge durumu için cihaz/bağlantı özeti. Rol okumaları _networkRevision'a bağlı:
+    // model değiştikçe tüm türetilmiş özellikler yeniden hesaplanır.
+    readonly property bool wiredAvailable: availableDevices.wiredDeviceAvailable
+    readonly property bool wirelessAvailable: availableDevices.wirelessDeviceAvailable
+
+    readonly property bool networkConnected: {
+        _networkRevision;
+        const count = appletProxyModel.rowCount();
+        for (var i = 0; i < count; i++) {
+            const index = appletProxyModel.index(i, 0);
+            if (appletProxyModel.data(index, PlasmaNM.NetworkModel.ConnectionStateRole) === PlasmaNM.Enums.Activated) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    readonly property bool wiredConnected: {
+        _networkRevision;
+        const count = appletProxyModel.rowCount();
+        for (var i = 0; i < count; i++) {
+            const index = appletProxyModel.index(i, 0);
+            if (appletProxyModel.data(index, PlasmaNM.NetworkModel.TypeRole) !== PlasmaNM.Enums.Wired) {
+                continue;
+            }
+            if (appletProxyModel.data(index, PlasmaNM.NetworkModel.ConnectionStateRole) === PlasmaNM.Enums.Activated) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Etkin Wi-Fi satırının sinyal gücü (0-100).
+    readonly property int wifiSignalStrength: {
+        _networkRevision;
+        if (!enabledConnections.wirelessEnabled) {
+            return 0;
+        }
+        const count = appletProxyModel.rowCount();
+        for (var i = 0; i < count; i++) {
+            const index = appletProxyModel.index(i, 0);
+            if (appletProxyModel.data(index, PlasmaNM.NetworkModel.ConnectionStateRole) !== PlasmaNM.Enums.Activated) {
+                continue;
+            }
+            if (appletProxyModel.data(index, PlasmaNM.NetworkModel.TypeRole) !== PlasmaNM.Enums.Wireless) {
+                continue;
+            }
+            const strength = Number(appletProxyModel.data(index, PlasmaNM.NetworkModel.SignalRole));
+            return isNaN(strength) ? 0 : Math.max(0, Math.min(100, strength));
+        }
+        return 0;
+    }
+
     function setWifiEnabled(enable) {
         handler.enableWireless(enable);
     }
@@ -127,6 +180,7 @@ Item {
 
     readonly property bool bluetoothAvailable: BluezQt.Manager.adapters.length > 0
     readonly property bool bluetoothEnabled: BluezQt.Manager.bluetoothOperational
+    readonly property bool bluetoothConnected: BluezQt.Manager.connectedDevices.length > 0
 
     function setBluetoothEnabled(enable) {
         // KDE (bluedevil main.qml): rfkill engeli ve tüm adaptörlerin powered değeri.
@@ -262,6 +316,7 @@ Item {
     property alias sinkModel: paSinkFilterModel
 
     readonly property var defaultSink: PreferredDevice.sink ? PreferredDevice.sink : null
+    readonly property bool volumeAvailable: defaultSink !== null
     readonly property real volume: defaultSink ? Math.max(0, Math.min(1, defaultSink.volume / PulseAudio.NormalVolume)) : 0
     readonly property bool muted: defaultSink ? defaultSink.muted : false
 

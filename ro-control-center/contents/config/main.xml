@@ -6,7 +6,10 @@
   <kcfgfile name=""/>
   <group name="General">
     <entry name="layout" type="String">
-      <default>ro</default>
+      <default>tray</default>
+    </entry>
+    <entry name="trayItems" type="StringList">
+      <default>ag,bluetooth,ses,ekran,guc,klavye,pano</default>
     </entry>
   </group>
 </kcfg>

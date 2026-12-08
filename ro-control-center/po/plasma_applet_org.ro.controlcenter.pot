@@ -7,156 +7,229 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: contents/ui/LayoutRo.qml:170
+#: contents/ui/LayoutRo.qml:208 contents/ui/LayoutTray.qml:189
 msgid "Airplane Mode"
 msgstr ""
 
-#: contents/ui/NetworkPage.qml:143
+#: contents/ui/NetworkPage.qml:269
 msgid "Airplane mode"
 msgstr ""
 
-#: contents/ui/LayoutCards.qml:152 contents/ui/LayoutRing.qml:496 contents/ui/LayoutRo.qml:29 contents/ui/LayoutSideTabs.qml:28
+#: contents/ui/AudioPage.qml:32 contents/ui/LayoutCards.qml:181
+#: contents/ui/LayoutRing.qml:498 contents/ui/LayoutRo.qml:32
+#: contents/ui/LayoutSideTabs.qml:30
 msgid "Audio"
 msgstr ""
 
-#: contents/ui/LayoutCards.qml:32 contents/ui/LayoutRing.qml:34 contents/ui/PowerSelector.qml:34
+#: contents/ui/LayoutTray.qml:302 contents/ui/LayoutTray.qml:305
+#: contents/ui/LayoutTray.qml:332 contents/ui/LayoutTray.qml:335
+#: contents/ui/LayoutTray.qml:362 contents/ui/LayoutTray.qml:365
+#: contents/ui/LayoutTray.qml:392 contents/ui/LayoutTray.qml:395
+#: contents/ui/LayoutTray.qml:422 contents/ui/LayoutTray.qml:425
+#: contents/ui/LayoutTray.qml:452 contents/ui/LayoutTray.qml:455
+#: contents/ui/LayoutTray.qml:480 contents/ui/LayoutTray.qml:483
+msgid "Back"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:35 contents/ui/LayoutRing.qml:36
+#: contents/ui/PowerSelector.qml:36
 msgid "Balanced"
 msgstr ""
 
-#: contents/ui/BluetoothPage.qml:29 contents/ui/LayoutCards.qml:207 contents/ui/LayoutCards.qml:216 contents/ui/LayoutRing.qml:394 contents/ui/LayoutRing.qml:403 contents/ui/LayoutRo.qml:28 contents/ui/LayoutRo.qml:112 contents/ui/LayoutSideTabs.qml:27
+#: contents/ui/ConfigGeneral.qml:80
+msgid "Battery"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml:33 contents/ui/CompactRow.qml:136
+#: contents/ui/ConfigGeneral.qml:62 contents/ui/LayoutCards.qml:281
+#: contents/ui/LayoutCards.qml:290 contents/ui/LayoutRing.qml:396
+#: contents/ui/LayoutRing.qml:405 contents/ui/LayoutRo.qml:31
+#: contents/ui/LayoutRo.qml:132 contents/ui/LayoutSideTabs.qml:29
+#: contents/ui/LayoutTray.qml:113
 msgid "Bluetooth"
 msgstr ""
 
-#: contents/ui/LayoutRing.qml:301
+#: contents/ui/ConfigGeneral.qml:74 contents/ui/LayoutRing.qml:303
 msgid "Brightness"
 msgstr ""
 
-#: contents/ui/PowerPage.qml:50
+#: contents/ui/CompactRow.qml:145
 msgid "Charging"
 msgstr ""
 
-#: contents/ui/BluetoothPage.qml:104
-msgid "Connected"
-msgstr ""
-
-#: contents/ui/NetworkPage.qml:47
-msgid "Connected to %1"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:252 contents/ui/LayoutRing.qml:433 contents/ui/LayoutRo.qml:157 contents/ui/LayoutSideTabs.qml:218
-msgid "Dark"
-msgstr ""
-
-#: contents/ui/DisplayPage.qml:77 contents/ui/LayoutCards.qml:251 contents/ui/LayoutRing.qml:432 contents/ui/LayoutRo.qml:156 contents/ui/LayoutSideTabs.qml:217
-msgid "Dark Theme"
-msgstr ""
-
-#: contents/ui/PowerPage.qml:50
-msgid "Discharging"
-msgstr ""
-
-#: contents/ui/LayoutRo.qml:30 contents/ui/LayoutSideTabs.qml:29
-msgid "Display"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:223 contents/ui/LayoutRing.qml:408 contents/ui/LayoutRo.qml:128 contents/ui/LayoutSideTabs.qml:157
-msgid "Do Not Disturb"
-msgstr ""
-
-#: contents/config/config.qml:12 contents/ui/LayoutRo.qml:26
-msgid "General"
-msgstr ""
-
-#: contents/ui/KeyboardPage.qml:27 contents/ui/LayoutCards.qml:340 contents/ui/LayoutRo.qml:190
-msgid "Keyboard Layout"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:20
-msgid "Layout:"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:252 contents/ui/LayoutRing.qml:433 contents/ui/LayoutRo.qml:157 contents/ui/LayoutSideTabs.qml:218
-msgid "Light"
-msgstr ""
-
-#: contents/ui/LayoutRo.qml:27 contents/ui/LayoutSideTabs.qml:26
-msgid "Network"
-msgstr ""
-
-#: contents/ui/DisplayPage.qml:49 contents/ui/LayoutCards.qml:237 contents/ui/LayoutRing.qml:420 contents/ui/LayoutRo.qml:142 contents/ui/LayoutSideTabs.qml:205
-msgid "Night Light"
-msgstr ""
-
-
-#: contents/ui/BluetoothPage.qml:48
-msgid "No Bluetooth adapter"
-msgstr ""
-
-
-#: contents/ui/BluetoothPage.qml:104 contents/ui/NetworkPage.qml:48
-msgid "Not connected"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:192 contents/ui/LayoutCards.qml:208 contents/ui/LayoutCards.qml:224 contents/ui/LayoutCards.qml:238 contents/ui/LayoutRing.qml:381 contents/ui/LayoutRing.qml:395 contents/ui/LayoutRing.qml:409 contents/ui/LayoutRing.qml:421 contents/ui/LayoutRo.qml:97 contents/ui/LayoutRo.qml:113 contents/ui/LayoutRo.qml:129 contents/ui/LayoutRo.qml:143 contents/ui/LayoutRo.qml:171 contents/ui/LayoutSideTabs.qml:206
-msgid "Off"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:191 contents/ui/LayoutCards.qml:208 contents/ui/LayoutCards.qml:224 contents/ui/LayoutCards.qml:238 contents/ui/LayoutRing.qml:380 contents/ui/LayoutRing.qml:395 contents/ui/LayoutRing.qml:409 contents/ui/LayoutRing.qml:421 contents/ui/LayoutRo.qml:96 contents/ui/LayoutRo.qml:113 contents/ui/LayoutRo.qml:129 contents/ui/LayoutRo.qml:143 contents/ui/LayoutRo.qml:171 contents/ui/LayoutSideTabs.qml:206
-msgid "On"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:30 contents/ui/LayoutRing.qml:32 contents/ui/PowerSelector.qml:37
-msgid "Performance"
-msgstr ""
-
-#: contents/ui/LayoutRo.qml:31 contents/ui/LayoutSideTabs.qml:30
-msgid "Power"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:265 contents/ui/LayoutRing.qml:444
-msgid "Power Profile"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:27 contents/ui/LayoutRing.qml:29 contents/ui/PowerSelector.qml:31
-msgid "Power Save"
-msgstr ""
-
-#: contents/ui/LayoutRo.qml:187 contents/ui/PowerPage.qml:25
-msgid "Power profile"
-msgstr ""
-
-#: contents/ui/LayoutCards.qml:122 contents/ui/LayoutRing.qml:201 contents/ui/LayoutRo.qml:53 contents/ui/LayoutSideTabs.qml:99
-msgid "Quick Settings"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:26
-msgid "Ring"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:24
+#: contents/ui/ConfigGeneral.qml:44
 msgid "Classic"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:27
+#: contents/ui/CompactRow.qml:149 contents/ui/ConfigGeneral.qml:92
+#: contents/ui/LayoutRo.qml:35 contents/ui/LayoutSideTabs.qml:33
+msgid "Clipboard"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml:127 contents/ui/CompactRow.qml:126
+#: contents/ui/CompactRow.qml:137
+msgid "Connected"
+msgstr ""
+
+#: contents/ui/NetworkPage.qml:67
+msgid "Connected to %1"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:326 contents/ui/LayoutRing.qml:435
+#: contents/ui/LayoutRo.qml:177 contents/ui/LayoutSideTabs.qml:261
+#: contents/ui/LayoutTray.qml:158
+msgid "Dark"
+msgstr ""
+
+#: contents/ui/DisplayPage.qml:164 contents/ui/LayoutCards.qml:325
+#: contents/ui/LayoutRing.qml:434 contents/ui/LayoutRo.qml:176
+#: contents/ui/LayoutSideTabs.qml:260 contents/ui/LayoutTray.qml:157
+msgid "Dark Theme"
+msgstr ""
+
+#: contents/ui/CompactRow.qml:145
+msgid "Discharging"
+msgstr ""
+
+#: contents/ui/DisplayPage.qml:32 contents/ui/LayoutRo.qml:33
+#: contents/ui/LayoutSideTabs.qml:31
+msgid "Display"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:297 contents/ui/LayoutRing.qml:410
+#: contents/ui/LayoutRo.qml:148 contents/ui/LayoutSideTabs.qml:162
+#: contents/ui/LayoutTray.qml:129
+msgid "Do Not Disturb"
+msgstr ""
+
+#: contents/ui/LayoutRo.qml:29 contents/config/config.qml:12
+msgid "General"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:55
+msgid "Icons:"
+msgstr ""
+
+#: contents/ui/CompactRow.qml:147 contents/ui/ConfigGeneral.qml:86
+#: contents/ui/KeyboardPage.qml:32 contents/ui/LayoutCards.qml:340
+#: contents/ui/LayoutCards.qml:350 contents/ui/LayoutRo.qml:191
+#: contents/ui/LayoutTray.qml:172
+msgid "Keyboard Layout"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:39
+msgid "Layout:"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:326 contents/ui/LayoutRing.qml:435
+#: contents/ui/LayoutRo.qml:177 contents/ui/LayoutSideTabs.qml:261
+#: contents/ui/LayoutTray.qml:158
+msgid "Light"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:56 contents/ui/LayoutRo.qml:30
+#: contents/ui/LayoutSideTabs.qml:28
+msgid "Network"
+msgstr ""
+
+#: contents/ui/DisplayPage.qml:121 contents/ui/LayoutCards.qml:311
+#: contents/ui/LayoutRing.qml:422 contents/ui/LayoutRo.qml:162
+#: contents/ui/LayoutSideTabs.qml:248 contents/ui/LayoutTray.qml:143
+msgid "Night Light"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml:68
+msgid "No Bluetooth adapter"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml:127 contents/ui/CompactRow.qml:134
+#: contents/ui/NetworkPage.qml:68
+msgid "Not connected"
+msgstr ""
+
+#: contents/ui/CompactRow.qml:132 contents/ui/CompactRow.qml:136
+#: contents/ui/CompactRow.qml:140 contents/ui/LayoutCards.qml:266
+#: contents/ui/LayoutCards.qml:282 contents/ui/LayoutCards.qml:298
+#: contents/ui/LayoutCards.qml:312 contents/ui/LayoutRing.qml:383
+#: contents/ui/LayoutRing.qml:397 contents/ui/LayoutRing.qml:411
+#: contents/ui/LayoutRing.qml:423 contents/ui/LayoutRo.qml:117
+#: contents/ui/LayoutRo.qml:133 contents/ui/LayoutRo.qml:149
+#: contents/ui/LayoutRo.qml:163 contents/ui/LayoutRo.qml:209
+#: contents/ui/LayoutSideTabs.qml:249 contents/ui/LayoutTray.qml:98
+#: contents/ui/LayoutTray.qml:114 contents/ui/LayoutTray.qml:130
+#: contents/ui/LayoutTray.qml:144 contents/ui/LayoutTray.qml:190
+msgid "Off"
+msgstr ""
+
+#: contents/ui/CompactRow.qml:136 contents/ui/LayoutCards.qml:265
+#: contents/ui/LayoutCards.qml:282 contents/ui/LayoutCards.qml:298
+#: contents/ui/LayoutCards.qml:312 contents/ui/LayoutRing.qml:382
+#: contents/ui/LayoutRing.qml:397 contents/ui/LayoutRing.qml:411
+#: contents/ui/LayoutRing.qml:423 contents/ui/LayoutRo.qml:116
+#: contents/ui/LayoutRo.qml:133 contents/ui/LayoutRo.qml:149
+#: contents/ui/LayoutRo.qml:163 contents/ui/LayoutRo.qml:209
+#: contents/ui/LayoutSideTabs.qml:249 contents/ui/LayoutTray.qml:97
+#: contents/ui/LayoutTray.qml:114 contents/ui/LayoutTray.qml:130
+#: contents/ui/LayoutTray.qml:144 contents/ui/LayoutTray.qml:190
+msgid "On"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:47
 msgid "Panel"
 msgstr ""
 
-#: contents/ui/LayoutRing.qml:476 contents/ui/LayoutRing.qml:477
+#: contents/ui/LayoutCards.qml:33 contents/ui/LayoutRing.qml:34
+#: contents/ui/PowerSelector.qml:39
+msgid "Performance"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:249 contents/ui/LayoutRo.qml:34
+#: contents/ui/LayoutSideTabs.qml:32 contents/ui/PowerPage.qml:204
+msgid "Power"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:357 contents/ui/LayoutRing.qml:446
+msgid "Power Profile"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:30 contents/ui/LayoutRing.qml:31
+#: contents/ui/PowerSelector.qml:33
+msgid "Power Save"
+msgstr ""
+
+#: contents/ui/LayoutRo.qml:225 contents/ui/LayoutTray.qml:206
+msgid "Power profile"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:151 contents/ui/LayoutRing.qml:203
+#: contents/ui/LayoutRo.qml:73 contents/ui/LayoutSideTabs.qml:102
+#: contents/ui/LayoutTray.qml:72
+msgid "Quick Settings"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:46
+msgid "Ring"
+msgstr ""
+
+#: contents/ui/LayoutRing.qml:478 contents/ui/LayoutRing.qml:479
 msgid "Speaker"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:25
+#: contents/ui/ConfigGeneral.qml:45
 msgid "Tiles"
 msgstr ""
 
-#: contents/ui/LayoutRing.qml:301
+#: contents/ui/ConfigGeneral.qml:43
+msgid "Tray (no side tabs)"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:68 contents/ui/LayoutRing.qml:303
 msgid "Volume"
 msgstr ""
 
-#: contents/ui/LayoutCards.qml:189 contents/ui/LayoutCards.qml:200 contents/ui/LayoutRing.qml:378 contents/ui/LayoutRing.qml:389 contents/ui/LayoutRo.qml:94 contents/ui/NetworkPage.qml:29
+#: contents/ui/CompactRow.qml:132 contents/ui/LayoutCards.qml:263
+#: contents/ui/LayoutCards.qml:274 contents/ui/LayoutRing.qml:380
+#: contents/ui/LayoutRing.qml:391 contents/ui/LayoutRo.qml:114
+#: contents/ui/LayoutTray.qml:95 contents/ui/NetworkPage.qml:33
 msgid "Wi-Fi"
-msgstr ""
-
-#: contents/ui/LayoutRo.qml:35 contents/ui/LayoutSideTabs.qml:33
-msgid "Clipboard"
 msgstr ""

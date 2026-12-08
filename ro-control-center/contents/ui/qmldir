@@ -1,6 +1,7 @@
 singleton RoTokens 1.0 RoTokens.qml
 Style 1.0 Style.qml
 Backend 1.0 Backend.qml
+CompactRow 1.0 CompactRow.qml
 ConfigGeneral 1.0 ConfigGeneral.qml
 main 1.0 main.qml
 Tile 1.0 Tile.qml
@@ -17,4 +18,5 @@ LayoutRo 1.0 LayoutRo.qml
 LayoutCards 1.0 LayoutCards.qml
 LayoutRing 1.0 LayoutRing.qml
 LayoutSideTabs 1.0 LayoutSideTabs.qml
+LayoutTray 1.0 LayoutTray.qml
 ClipboardPage 1.0 ClipboardPage.qml

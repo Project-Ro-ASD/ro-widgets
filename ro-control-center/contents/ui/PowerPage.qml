@@ -19,6 +19,8 @@ ColumnLayout {
     id: root
 
     property var backend
+    // Optional item drawn left of the title (the tray layout's back button)
+    property Component headerLeading: null
     property int _batteryRevision: 0
 
     Style {
@@ -198,6 +200,13 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
+
+        Loader {
+            active: root.headerLeading !== null
+            visible: active
+            Layout.alignment: Qt.AlignVCenter
+            sourceComponent: root.headerLeading
+        }
 
         PC3.Label {
             Layout.fillWidth: true

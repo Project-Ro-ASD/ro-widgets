@@ -5,6 +5,7 @@ Ro Desktop'un Plasma widget'ları. Her üst düzey klasör bir Plasma widget pak
 | Klasör | Widget kimliği | Ne |
 |---|---|---|
 | `ro-launcher/` | `org.ro.launcher` | Ro panelinin uygulama başlatıcısı (Plasma Kickoff tabanlı) |
+| `ro-control-center/` | `org.ro.controlcenter` | Ro Control Center: panel tepsi simgeleri ve hızlı ayarlar popup'ı |
 
 ## Tema ile ilişki
 
@@ -66,6 +67,18 @@ paketini gölgeler.
   menü `/usr/share/kio/servicemenus/`; menünün çevirileri derlemede `tools/desktop-i18n.py` ile `po/`'dan).
 - Veri widget ayarında (`customCategories`, JSON); ayarlardaki "Özel kategorileri göster" ile kapatılır.
   Kod: `CategoryStore.qml` (veri, menüler), `CategoryDialog.qml` (ad/silme penceresi).
+
+## ro-control-center: tepsi simgeleri
+
+- Panelde tek simge yerine canlı durum simgeleri satırı durur (ağ, Bluetooth, ses, parlaklık, pil, klavye düzeni,
+  pano). Simge duruma göre değişir; orta tık sesi susturur, tekerlek ses ve parlaklığı ayarlar.
+- Her simge tıklanınca popup doğrudan kendi bölümünü açar (ağ, Bluetooth, ses, ekran, güç, klavye, pano). Bölümler
+  yan sekme olarak listelenmez; sol üstteki geri oku (`go-previous-symbolic`) genel "Hızlı Ayarlar" sayfasına döner,
+  Esc ve Backspace de aynı işi yapar.
+- Varsayılan düzen `tray` ("Tepsi (yan sekmesiz)"); `contents/config/main.xml` içinde `layout=tray`. Diğer düzenler
+  Classic, Tiles, Ring ve Panel.
+- Hangi simgelerin görüneceği widget ayarlarındaki `trayItems` (StringList) ile seçilir; varsayılan sıra
+  `ag,bluetooth,ses,ekran,guc,klavye,pano`. Kapalı ya da donanımı olmayan simge gösterilmez.
 
 ## Çeviriler
 

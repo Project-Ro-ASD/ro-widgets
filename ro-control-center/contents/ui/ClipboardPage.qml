@@ -21,6 +21,8 @@ Item {
     Kirigami.Theme.inherit: true
 
     property var backend
+    // Optional item drawn left of the title (the tray layout's back button)
+    property Component headerLeading: null
 
     implicitWidth: parent ? parent.width : 320
     implicitHeight: Math.max(mainLayout.implicitHeight, 320)
@@ -51,6 +53,13 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
+
+            Loader {
+                active: root.headerLeading !== null
+                visible: active
+                Layout.alignment: Qt.AlignVCenter
+                sourceComponent: root.headerLeading
+            }
 
             PC3.Label {
                 Layout.fillWidth: true

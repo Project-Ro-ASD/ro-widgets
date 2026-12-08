@@ -7,14 +7,22 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 
 PlasmoidItem {
     id: root
 
+    // Popup'ın açık bölümü. Simge tıklamaları burayı, LayoutTray ise kendi bölümünü yazar.
+    property string currentSection: ""
+    // Popup simgeden açıldıysa kapanınca bölüm korunur.
+    property bool _openedFromIcon: false
+
     Backend {
         id: backend
     }
+    // Inside CompactRow { backend: ... } the name resolves to the row's own property, not this id
+    readonly property var sharedBackend: backend
 
     Connections {
         target: backend
@@ -24,20 +32,33 @@ PlasmoidItem {
     }
 
     Plasmoid.icon: "preferences-system"
+    Plasmoid.status: PlasmaCore.Types.ActiveStatus
 
-    compactRepresentation: Item {
-        Kirigami.Icon {
-            anchors.fill: parent
-            source: Plasmoid.icon
-            active: mouseArea.containsMouse
+    function activateSection(id) {
+        if (!root.expanded) {
+            root._openedFromIcon = true;
+            root.currentSection = id;
+            root.expanded = true;
+        } else if (root.currentSection === id) {
+            root.expanded = false;
+        } else {
+            root.currentSection = id;
         }
+    }
 
-        MouseArea {
-            id: mouseArea
-            anchors.fill: parent
-            hoverEnabled: true
-            onClicked: root.expanded = !root.expanded
+    onExpandedChanged: {
+        if (root.expanded) {
+            return;
         }
+        if (!root._openedFromIcon) {
+            root.currentSection = "";
+        }
+        root._openedFromIcon = false;
+    }
+
+    compactRepresentation: CompactRow {
+        backend: root.sharedBackend
+        onSectionActivated: id => root.activateSection(id)
     }
 
     fullRepresentation: Item {
@@ -52,15 +73,46 @@ PlasmoidItem {
         Loader {
             id: loader
             anchors.fill: parent
+            readonly property bool trayLayout: String(loader.source).indexOf("LayoutTray.qml") !== -1
             source: ({
+                tray: "LayoutTray.qml",
                 ro: "LayoutRo.qml",
                 kartlar: "LayoutCards.qml",
                 halka: "LayoutRing.qml",
                 sekmeler: "LayoutSideTabs.qml"
-            })[Plasmoid.configuration.layout] ?? "LayoutRo.qml"
+            })[Plasmoid.configuration.layout] ?? "LayoutTray.qml"
             onLoaded: {
                 if (item) {
                     item.backend = backend
+                    if (loader.trayLayout) {
+                        item.section = root.currentSection
+                    }
+                }
+            }
+            onTrayLayoutChanged: {
+                if (loader.trayLayout && loader.item) {
+                    loader.item.section = root.currentSection
+                }
+            }
+
+            Connections {
+                target: root
+                function onCurrentSectionChanged() {
+                    if (loader.trayLayout && loader.item && loader.item.section !== root.currentSection) {
+                        loader.item.section = root.currentSection;
+                    }
+                }
+            }
+
+            Connections {
+                target: loader.item
+                enabled: loader.trayLayout && loader.item !== null
+                // Only LayoutTray has section; the other layouts have no such signal
+                ignoreUnknownSignals: true
+                function onSectionChanged() {
+                    if (loader.item && root.currentSection !== loader.item.section) {
+                        root.currentSection = loader.item.section
+                    }
                 }
             }
         }
