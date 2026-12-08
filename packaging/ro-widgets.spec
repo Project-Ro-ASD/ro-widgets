@@ -2,7 +2,7 @@
 %global ro_userunitdir %{_prefix}/lib/systemd/user
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.2.0}
+Version:        %{?ro_version}%{!?ro_version:0.2.1}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -93,6 +93,9 @@ cat plasma_applet_org.ro.controlcenter.lang >> plasma_applet_org.ro.launcher.lan
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Tue Dec 08 2026 Project Ro-ASD - 0.2.1-1
+- ro-launcher: opens and closes smoothly when Super is pressed repeatedly.
+
 * Tue Nov 03 2026 Project Ro-ASD - 0.2.0-1
 - New widget: Ro Control Center (org.ro.controlcenter), quick settings with
   four layouts (Classic, Cards, Ring, Panel): network with Wi-Fi password,
