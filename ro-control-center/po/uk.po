@@ -26,6 +26,10 @@ msgstr "Режим польоту"
 msgid "Audio"
 msgstr "Звук"
 
+#: contents/ui/LayoutTray.qml:302
+msgid "Back"
+msgstr ""
+
 #: contents/ui/LayoutCards.qml:32 contents/ui/LayoutRing.qml:34 contents/ui/PowerSelector.qml:34
 msgid "Balanced"
 msgstr "Збалансований"
@@ -167,3 +171,15 @@ msgstr "Wi-Fi"
 #: contents/ui/LayoutRo.qml:35 contents/ui/LayoutSideTabs.qml:33
 msgid "Clipboard"
 msgstr "Буфер обміну"
+
+#: contents/ui/ConfigGeneral.qml:53
+msgid "Battery"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:52
+msgid "Icons:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:33
+msgid "Tray (no side tabs)"
+msgstr ""
