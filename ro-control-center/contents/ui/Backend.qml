@@ -297,24 +297,26 @@ Item {
     // Önceki Mode anahtarının adı (kwinrc enum adları: Automatic, Location, Timings, Constant).
     property string _nightLightPrevMode: ""
 
-    function _reconfigureKWin() {
-        _run("dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure >/dev/null 2>&1");
-    }
-
     function _cleanKwinrcValue(value) {
         return String(value).replace(/\"/g, "").trim();
     }
 
+    // KWin'in gece ışığı ayarı yalnız KConfigWatcher ile izler: --notify olmadan yazılan değer
+    // ve org.kde.KWin.reconfigure çağrısı gece ışığını değiştirmez.
     function _kwinrcKeyCommand(key, value) {
         if (value === "") {
-            return "kwriteconfig6 --file kwinrc --group NightColor --key " + key + " --delete";
+            return "kwriteconfig6 --file kwinrc --group NightColor --key " + key + " --notify --delete";
         }
-        return "kwriteconfig6 --file kwinrc --group NightColor --key " + key + " " + value;
+        return "kwriteconfig6 --file kwinrc --group NightColor --key " + key + " --notify " + value;
     }
+
+    // Bildirim yalnız değer değişince gider; Active zaten true ise önce false yazılır.
+    readonly property string _nightLightOnCommand: _kwinrcKeyCommand("Mode", "Constant") + " && "
+        + _kwinrcKeyCommand("Active", "false") + " && " + _kwinrcKeyCommand("Active", "true")
 
     function _setNightLightNow() {
         if (_nightLightTurnedByRo) {
-            _reconfigureKWin();
+            _run(_nightLightOnCommand);
             return;
         }
         // Önce gerçek önceki değerler okunur; yazma işlemi ancak ikisi de okunduktan sonra yapılır.
@@ -323,21 +325,15 @@ Item {
                 backend._nightLightPrevActive = backend._cleanKwinrcValue(prevActive);
                 backend._nightLightPrevMode = backend._cleanKwinrcValue(prevMode);
                 backend._nightLightTurnedByRo = true;
-                backend._run("kwriteconfig6 --file kwinrc --group NightColor --key Active true && "
-                    + "kwriteconfig6 --file kwinrc --group NightColor --key Mode Constant", function() {
-                        backend._reconfigureKWin();
-                    });
+                backend._run(backend._nightLightOnCommand);
             });
         });
     }
 
     function _restoreNightLight() {
-        const command = _kwinrcKeyCommand("Active", _nightLightPrevActive) + " && "
-            + _kwinrcKeyCommand("Mode", _nightLightPrevMode);
         _nightLightTurnedByRo = false;
-        _run(command, function() {
-            backend._reconfigureKWin();
-        });
+        _run(_kwinrcKeyCommand("Mode", _nightLightPrevMode) + " && "
+            + _kwinrcKeyCommand("Active", _nightLightPrevActive));
     }
 
     function toggleNightLight() {

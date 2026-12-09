@@ -189,7 +189,9 @@ Item {
 
                 ColumnLayout {
                     id: homeColumn
+                    // Kaydırma çubuğu satırların üstüne binmesin: görünürken onun ve bir boşluğun genişliği kadar dar
                     width: homeScroll.availableWidth
+                        - (homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0)
                     spacing: RoTokens.spaceMd
 
                     ColumnLayout {
@@ -489,7 +491,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "ag"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: NetworkPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -502,7 +504,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "bluetooth"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: BluetoothPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -515,7 +517,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "ses"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: AudioPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -528,7 +530,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "ekran"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: DisplayPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -541,7 +543,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "guc"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: PowerPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -565,7 +567,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "klavye"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: KeyboardPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -578,7 +580,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "bildirim"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: NotificationsPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -591,7 +593,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "aygit"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: DevicesPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -604,7 +606,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "kdeconnect"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: KdeConnectPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -617,7 +619,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "kasa"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: VaultsPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -630,7 +632,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "ekranyap"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: DisplayConfigPage {
                     backend: root.backend
                     headerLeading: backButton
@@ -643,7 +645,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 active: visited || root.section === "girdi"
-                onActiveChanged: if (active) visited = true
+                onActiveChanged: if (active) Qt.callLater(() => visited = true)
                 sourceComponent: InputMethodPage {
                     backend: root.backend
                     headerLeading: backButton
