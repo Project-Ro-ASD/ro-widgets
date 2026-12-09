@@ -8,6 +8,9 @@
     <entry name="layout" type="String">
       <default>tray</default>
     </entry>
+    <entry name="trayHomeStyle" type="String">
+      <default>classic</default>
+    </entry>
     <entry name="trayItems" type="StringList">
       <default>ag,bluetooth,ses,ekran,guc,klavye,pano</default>
     </entry>

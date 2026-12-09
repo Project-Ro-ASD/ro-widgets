@@ -14,172 +14,342 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: contents/ui/LayoutRo.qml:170
+#: contents/ui/KdeConnectPage.qml:157
+msgid "%1%"
+msgstr ""
+
+#: contents/ui/LayoutRo.qml:208 contents/ui/LayoutTray.qml:305
 msgid "Airplane Mode"
 msgstr "ਏਅਰਪਲੇਨ ਮੋਡ"
 
-#: contents/ui/NetworkPage.qml:143
+#: contents/ui/NetworkPage.qml:278
 msgid "Airplane mode"
 msgstr "ਏਅਰਪਲੇਨ ਮੋਡ"
 
-#: contents/ui/LayoutCards.qml:152 contents/ui/LayoutRing.qml:496 contents/ui/LayoutRo.qml:29 contents/ui/LayoutSideTabs.qml:28
+#: contents/ui/AudioPage.qml:41 contents/ui/LayoutCards.qml:33
+#: contents/ui/LayoutRing.qml:33 contents/ui/LayoutRo.qml:32
+#: contents/ui/LayoutSideTabs.qml:30
 msgid "Audio"
 msgstr "ਆਡੀਓ"
 
-#: contents/ui/LayoutTray.qml:302
+#: contents/ui/LayoutTray.qml:119 contents/ui/LayoutTray.qml:122
 msgid "Back"
 msgstr ""
 
-#: contents/ui/LayoutCards.qml:32 contents/ui/LayoutRing.qml:34 contents/ui/PowerSelector.qml:34
+#: contents/ui/HomeCards.qml:33 contents/ui/HomeRing.qml:34
+#: contents/ui/PowerSelector.qml:36
 msgid "Balanced"
 msgstr "ਸੰਤੁਲਿਤ"
 
-#: contents/ui/BluetoothPage.qml:29 contents/ui/LayoutCards.qml:207 contents/ui/LayoutCards.qml:216 contents/ui/LayoutRing.qml:394 contents/ui/LayoutRing.qml:403 contents/ui/LayoutRo.qml:28 contents/ui/LayoutRo.qml:112 contents/ui/LayoutSideTabs.qml:27
+#: contents/ui/DisplayConfigPage.qml:113
+msgid "Blocks sleep and screen locking"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml:42 contents/ui/CompactRow.qml:145
+#: contents/ui/ConfigGeneral.qml:79 contents/ui/HomeCards.qml:187
+#: contents/ui/HomeRing.qml:315 contents/ui/LayoutCards.qml:31
+#: contents/ui/LayoutRing.qml:31 contents/ui/LayoutRo.qml:31
+#: contents/ui/LayoutRo.qml:132 contents/ui/LayoutSideTabs.qml:29
+#: contents/ui/LayoutTray.qml:229
 msgid "Bluetooth"
 msgstr "ਬਲੂਟੁੱਥ"
 
-#: contents/ui/LayoutRing.qml:301
+#: contents/ui/ConfigGeneral.qml:91 contents/ui/HomeRing.qml:222
 msgid "Brightness"
 msgstr "ਚਮਕ"
 
-#: contents/ui/PowerPage.qml:50
+#: contents/ui/CompactRow.qml:154
 msgid "Charging"
 msgstr "ਚਾਰਜ ਹੋ ਰਹੀ ਹੈ"
 
-#: contents/ui/BluetoothPage.qml:104
+#: contents/ui/InputMethodPage.qml:81 contents/ui/InputMethodPage.qml:139
+msgid "Configure Input Method…"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml:136 contents/ui/CompactRow.qml:135
+#: contents/ui/CompactRow.qml:146
 msgid "Connected"
 msgstr "ਕਨੈਕਟ ਹੈ"
 
-#: contents/ui/NetworkPage.qml:47
+#: contents/ui/NetworkPage.qml:76
 msgid "Connected to %1"
 msgstr "%1 ਨਾਲ ਕਨੈਕਟ ਹੈ"
 
-#: contents/ui/LayoutCards.qml:252 contents/ui/LayoutRing.qml:433 contents/ui/LayoutRo.qml:157 contents/ui/LayoutSideTabs.qml:218
+#: contents/ui/InputMethodPage.qml:108
+msgid "Current Input Method"
+msgstr ""
+
+#: contents/ui/HomeCards.qml:232 contents/ui/HomeRing.qml:354
+#: contents/ui/LayoutRo.qml:177 contents/ui/LayoutSideTabs.qml:261
+#: contents/ui/LayoutTray.qml:274
 msgid "Dark"
 msgstr "ਗੂੜ੍ਹਾ"
 
-#: contents/ui/DisplayPage.qml:77 contents/ui/LayoutCards.qml:251 contents/ui/LayoutRing.qml:432 contents/ui/LayoutRo.qml:156 contents/ui/LayoutSideTabs.qml:217
+#: contents/ui/DisplayPage.qml:173 contents/ui/HomeCards.qml:231
+#: contents/ui/HomeRing.qml:353 contents/ui/LayoutRo.qml:176
+#: contents/ui/LayoutSideTabs.qml:260 contents/ui/LayoutTray.qml:273
 msgid "Dark Theme"
 msgstr "ਗੂੜ੍ਹਾ ਥੀਮ"
 
-#: contents/ui/PowerPage.qml:50
+#: contents/ui/CompactRow.qml:154
 msgid "Discharging"
 msgstr "ਡਿਸਚਾਰਜ ਹੋ ਰਹੀ ਹੈ"
 
-#: contents/ui/LayoutRo.qml:30 contents/ui/LayoutSideTabs.qml:29
+#: contents/ui/DisplayPage.qml:41 contents/ui/LayoutRo.qml:33
+#: contents/ui/LayoutSideTabs.qml:31
 msgid "Display"
 msgstr "ਡਿਸਪਲੇਅ"
 
-#: contents/ui/LayoutCards.qml:223 contents/ui/LayoutRing.qml:408 contents/ui/LayoutRo.qml:128 contents/ui/LayoutSideTabs.qml:157
+#: contents/ui/DisplayConfigPage.qml:58 contents/ui/LayoutTray.qml:45
+msgid "Display Configuration"
+msgstr ""
+
+#: contents/ui/DisplayConfigPage.qml:74 contents/ui/DisplayConfigPage.qml:132
+msgid "Display Settings"
+msgstr ""
+
+#: contents/ui/HomeCards.qml:203 contents/ui/HomeRing.qml:329
+#: contents/ui/LayoutRo.qml:148 contents/ui/LayoutSideTabs.qml:162
+#: contents/ui/LayoutTray.qml:245
 msgid "Do Not Disturb"
 msgstr "ਤੰਗ ਨਾ ਕਰੋ"
 
-#: contents/config/config.qml:12 contents/ui/LayoutRo.qml:26
+#: contents/config/config.qml:12 contents/ui/LayoutRo.qml:29
 msgid "General"
 msgstr "ਆਮ"
 
-#: contents/ui/KeyboardPage.qml:27 contents/ui/LayoutCards.qml:340 contents/ui/LayoutRo.qml:190
+#: contents/ui/InputMethodPage.qml:65 contents/ui/LayoutTray.qml:46
+msgid "Input Method"
+msgstr ""
+
+#: contents/ui/KdeConnectPage.qml:58 contents/ui/LayoutTray.qml:43
+msgid "KDE Connect"
+msgstr ""
+
+#: contents/ui/KdeConnectPage.qml:69 contents/ui/KdeConnectPage.qml:253
+msgid "KDE Connect Settings"
+msgstr ""
+
+#: contents/ui/CompactRow.qml:156 contents/ui/ConfigGeneral.qml:103
+#: contents/ui/HomeCards.qml:246 contents/ui/KeyboardPage.qml:41
+#: contents/ui/LayoutCards.qml:37 contents/ui/LayoutRo.qml:191
+#: contents/ui/LayoutTray.qml:288
 msgid "Keyboard Layout"
 msgstr "ਕੀਬੋਰਡ ਖਾਕਾ"
 
-#: contents/ui/ConfigGeneral.qml:20
+#: contents/ui/ConfigGeneral.qml:41
 msgid "Layout:"
 msgstr "ਲੇਆਉਟ:"
 
-#: contents/ui/LayoutCards.qml:252 contents/ui/LayoutRing.qml:433 contents/ui/LayoutRo.qml:157 contents/ui/LayoutSideTabs.qml:218
+#: contents/ui/HomeCards.qml:232 contents/ui/HomeRing.qml:354
+#: contents/ui/LayoutRo.qml:177 contents/ui/LayoutSideTabs.qml:261
+#: contents/ui/LayoutTray.qml:274
 msgid "Light"
 msgstr "ਹਲਕਾ"
 
-#: contents/ui/LayoutRo.qml:27 contents/ui/LayoutSideTabs.qml:26
+#: contents/ui/ConfigGeneral.qml:73 contents/ui/LayoutRo.qml:30
+#: contents/ui/LayoutSideTabs.qml:28
 msgid "Network"
 msgstr "ਨੈੱਟਵਰਕ"
 
-#: contents/ui/DisplayPage.qml:49 contents/ui/LayoutCards.qml:237 contents/ui/LayoutRing.qml:420 contents/ui/LayoutRo.qml:142 contents/ui/LayoutSideTabs.qml:205
+#: contents/ui/DisplayPage.qml:130 contents/ui/HomeCards.qml:217
+#: contents/ui/HomeRing.qml:341 contents/ui/LayoutRo.qml:162
+#: contents/ui/LayoutSideTabs.qml:248 contents/ui/LayoutTray.qml:259
 msgid "Night Light"
 msgstr "ਰਾਤ ਦੇ ਰੰਗ"
 
 
-#: contents/ui/BluetoothPage.qml:48
+#: contents/ui/BluetoothPage.qml:77
 msgid "No Bluetooth adapter"
 msgstr "ਕੋਈ Bluetooth ਅਡਾਪਟਰ ਨਹੀਂ"
 
+#: contents/ui/KdeConnectPage.qml:245
+msgid "No paired devices"
+msgstr ""
 
-#: contents/ui/BluetoothPage.qml:104 contents/ui/NetworkPage.qml:48
+#: contents/ui/InputMethodPage.qml:127
+msgid "None"
+msgstr ""
+
+
+#: contents/ui/BluetoothPage.qml:136 contents/ui/CompactRow.qml:143
+#: contents/ui/NetworkPage.qml:77
 msgid "Not connected"
 msgstr "ਕਨੈਕਟ ਨਹੀਂ ਹੈ"
 
-#: contents/ui/LayoutCards.qml:192 contents/ui/LayoutCards.qml:208 contents/ui/LayoutCards.qml:224 contents/ui/LayoutCards.qml:238 contents/ui/LayoutRing.qml:381 contents/ui/LayoutRing.qml:395 contents/ui/LayoutRing.qml:409 contents/ui/LayoutRing.qml:421 contents/ui/LayoutRo.qml:97 contents/ui/LayoutRo.qml:113 contents/ui/LayoutRo.qml:129 contents/ui/LayoutRo.qml:143 contents/ui/LayoutRo.qml:171 contents/ui/LayoutSideTabs.qml:206
+#: contents/ui/KdeConnectPage.qml:163
+msgid "Not reachable"
+msgstr ""
+
+#: contents/ui/CompactRow.qml:141 contents/ui/CompactRow.qml:145
+#: contents/ui/CompactRow.qml:149 contents/ui/HomeCards.qml:172
+#: contents/ui/HomeCards.qml:188 contents/ui/HomeCards.qml:204
+#: contents/ui/HomeCards.qml:218 contents/ui/HomeRing.qml:302
+#: contents/ui/HomeRing.qml:316 contents/ui/HomeRing.qml:330
+#: contents/ui/HomeRing.qml:342 contents/ui/LayoutRo.qml:117
+#: contents/ui/LayoutRo.qml:133 contents/ui/LayoutRo.qml:149
+#: contents/ui/LayoutRo.qml:163 contents/ui/LayoutRo.qml:209
+#: contents/ui/LayoutSideTabs.qml:249 contents/ui/LayoutTray.qml:214
+#: contents/ui/LayoutTray.qml:230 contents/ui/LayoutTray.qml:246
+#: contents/ui/LayoutTray.qml:260 contents/ui/LayoutTray.qml:306
 msgid "Off"
 msgstr "ਬੰਦ"
 
-#: contents/ui/LayoutCards.qml:191 contents/ui/LayoutCards.qml:208 contents/ui/LayoutCards.qml:224 contents/ui/LayoutCards.qml:238 contents/ui/LayoutRing.qml:380 contents/ui/LayoutRing.qml:395 contents/ui/LayoutRing.qml:409 contents/ui/LayoutRing.qml:421 contents/ui/LayoutRo.qml:96 contents/ui/LayoutRo.qml:113 contents/ui/LayoutRo.qml:129 contents/ui/LayoutRo.qml:143 contents/ui/LayoutRo.qml:171 contents/ui/LayoutSideTabs.qml:206
+#: contents/ui/CompactRow.qml:145 contents/ui/HomeCards.qml:171
+#: contents/ui/HomeCards.qml:188 contents/ui/HomeCards.qml:204
+#: contents/ui/HomeCards.qml:218 contents/ui/HomeRing.qml:301
+#: contents/ui/HomeRing.qml:316 contents/ui/HomeRing.qml:330
+#: contents/ui/HomeRing.qml:342 contents/ui/LayoutRo.qml:116
+#: contents/ui/LayoutRo.qml:133 contents/ui/LayoutRo.qml:149
+#: contents/ui/LayoutRo.qml:163 contents/ui/LayoutRo.qml:209
+#: contents/ui/LayoutSideTabs.qml:249 contents/ui/LayoutTray.qml:213
+#: contents/ui/LayoutTray.qml:230 contents/ui/LayoutTray.qml:246
+#: contents/ui/LayoutTray.qml:260 contents/ui/LayoutTray.qml:306
 msgid "On"
 msgstr "ਚਾਲੂ"
 
-#: contents/ui/LayoutCards.qml:30 contents/ui/LayoutRing.qml:32 contents/ui/PowerSelector.qml:37
+#: contents/ui/HomeCards.qml:31 contents/ui/HomeRing.qml:32
+#: contents/ui/PowerSelector.qml:39
 msgid "Performance"
 msgstr "ਕਾਰਗੁਜ਼ਾਰੀ"
 
-#: contents/ui/LayoutRo.qml:31 contents/ui/LayoutSideTabs.qml:30
+#: contents/ui/LayoutCards.qml:35 contents/ui/LayoutRo.qml:34
+#: contents/ui/LayoutSideTabs.qml:32 contents/ui/PowerPage.qml:213
 msgid "Power"
 msgstr "ਪਾਵਰ"
 
-#: contents/ui/LayoutCards.qml:265 contents/ui/LayoutRing.qml:444
+#: contents/ui/HomeCards.qml:263 contents/ui/HomeRing.qml:365
 msgid "Power Profile"
 msgstr "ਪਾਵਰ ਪਰੋਫਾਇਲ"
 
-#: contents/ui/LayoutCards.qml:27 contents/ui/LayoutRing.qml:29 contents/ui/PowerSelector.qml:31
+#: contents/ui/HomeCards.qml:28 contents/ui/HomeRing.qml:29
+#: contents/ui/PowerSelector.qml:33
 msgid "Power Save"
 msgstr "ਪਾਵਰ ਬੱਚਤ"
 
-#: contents/ui/LayoutRo.qml:187 contents/ui/PowerPage.qml:25
+#: contents/ui/LayoutRo.qml:225 contents/ui/LayoutTray.qml:322
 msgid "Power profile"
 msgstr "ਪਾਵਰ ਪਰੋਫਾਈਲ"
 
-#: contents/ui/LayoutCards.qml:122 contents/ui/LayoutRing.qml:201 contents/ui/LayoutRo.qml:53 contents/ui/LayoutSideTabs.qml:99
+#: contents/ui/DisplayConfigPage.qml:101
+msgid "Presentation Mode"
+msgstr ""
+
+#: contents/ui/LayoutCards.qml:128 contents/ui/LayoutRing.qml:110
+#: contents/ui/LayoutRo.qml:73 contents/ui/LayoutSideTabs.qml:102
+#: contents/ui/LayoutTray.qml:164
 msgid "Quick Settings"
 msgstr "ਫ਼ੌਰੀ ਸੈਟਿੰਗਾਂ"
 
-#: contents/ui/ConfigGeneral.qml:26
+#: contents/ui/KdeConnectPage.qml:163
+msgid "Reachable"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:48 contents/ui/ConfigGeneral.qml:65
+#: contents/ui/KdeConnectPage.qml:179
 msgid "Ring"
 msgstr "ਰਿੰਗ"
 
-#: contents/ui/ConfigGeneral.qml:24
+#: contents/ui/ConfigGeneral.qml:46 contents/ui/ConfigGeneral.qml:63
 msgid "Classic"
 msgstr "ਕਲਾਸਿਕ"
 
-#: contents/ui/ConfigGeneral.qml:27
+#: contents/ui/ConfigGeneral.qml:49
 msgid "Panel"
 msgstr "ਪੈਨਲ"
 
-#: contents/ui/LayoutRing.qml:476 contents/ui/LayoutRing.qml:477
+#: contents/ui/KdeConnectPage.qml:193 contents/ui/KdeConnectPage.qml:209
+msgid "Send File"
+msgstr ""
+
+#: contents/ui/HomeRing.qml:397 contents/ui/HomeRing.qml:398
 msgid "Speaker"
 msgstr "ਸਪੀਕਰ"
 
-#: contents/ui/ConfigGeneral.qml:25
+#: contents/ui/DisplayConfigPage.qml:124
+msgid "Switch Display…"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:47
 msgid "Tiles"
 msgstr "ਟਾਈਲਾਂ"
 
-#: contents/ui/LayoutRing.qml:301
+#: contents/ui/ConfigGeneral.qml:85 contents/ui/HomeRing.qml:222
 msgid "Volume"
 msgstr "ਵਾਲੀਅਮ"
 
-#: contents/ui/LayoutCards.qml:189 contents/ui/LayoutCards.qml:200 contents/ui/LayoutRing.qml:378 contents/ui/LayoutRing.qml:389 contents/ui/LayoutRo.qml:94 contents/ui/NetworkPage.qml:29
+#: contents/ui/CompactRow.qml:141 contents/ui/HomeCards.qml:169
+#: contents/ui/HomeRing.qml:299 contents/ui/LayoutCards.qml:29
+#: contents/ui/LayoutRing.qml:29 contents/ui/LayoutRo.qml:114
+#: contents/ui/LayoutTray.qml:211 contents/ui/NetworkPage.qml:42
 msgid "Wi-Fi"
 msgstr "ਵਾਈ-ਫਾਈ"
 
+#: contents/ui/CompactRow.qml:158 contents/ui/ConfigGeneral.qml:109
 #: contents/ui/LayoutRo.qml:35 contents/ui/LayoutSideTabs.qml:33
 msgid "Clipboard"
 msgstr "ਕਲਿੱਪਬੋਰਡ"
 
-#: contents/ui/ConfigGeneral.qml:53
+#: contents/ui/ConfigGeneral.qml:97
 msgid "Battery"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:52
+#: contents/ui/ConfigGeneral.qml:72
 msgid "Icons:"
 msgstr ""
 
-#: contents/ui/ConfigGeneral.qml:33
+#: contents/ui/ConfigGeneral.qml:45
 msgid "Tray (no side tabs)"
+msgstr ""
+
+#: contents/ui/DevicesPage.qml:42 contents/ui/LayoutTray.qml:42
+msgid "Disks & Devices"
+msgstr ""
+
+#: contents/ui/LayoutTray.qml:44 contents/ui/VaultsPage.qml:110
+msgid "Vaults"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:214
+msgid "Plasma Vault is not available"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:52 contents/ui/VaultsPage.qml:181
+msgid "Open"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:181
+msgid "Close"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:54
+msgid "Closed"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:50
+msgid "Not initialized"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:56 contents/ui/VaultsPage.qml:60
+msgid "Unavailable"
+msgstr ""
+
+#: contents/ui/VaultsPage.qml:58
+msgid "Error"
+msgstr ""
+
+#: contents/ui/LayoutTray.qml:41
+msgid "Notifications"
+msgstr ""
+
+#: contents/ui/LayoutTray.qml:424
+msgid "Status and Notifications"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:64
+msgid "Cards"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:58
+msgid "Home page style:"
 msgstr ""

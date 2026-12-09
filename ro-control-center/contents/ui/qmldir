@@ -17,6 +17,14 @@ KeyboardPage 1.0 KeyboardPage.qml
 LayoutRo 1.0 LayoutRo.qml
 LayoutCards 1.0 LayoutCards.qml
 LayoutRing 1.0 LayoutRing.qml
+HomeCards 1.0 HomeCards.qml
+HomeRing 1.0 HomeRing.qml
 LayoutSideTabs 1.0 LayoutSideTabs.qml
 LayoutTray 1.0 LayoutTray.qml
 ClipboardPage 1.0 ClipboardPage.qml
+NotificationsPage 1.0 NotificationsPage.qml
+KdeConnectPage 1.0 KdeConnectPage.qml
+DisplayConfigPage 1.0 DisplayConfigPage.qml
+InputMethodPage 1.0 InputMethodPage.qml
+DevicesPage 1.0 DevicesPage.qml
+VaultsPage 1.0 VaultsPage.qml
