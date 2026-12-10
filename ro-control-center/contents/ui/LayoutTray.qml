@@ -503,7 +503,7 @@ Item {
                 }
             }
 
-            // Pano yalnız sayfası açılınca yüklenir: KDE'nin pano arka ucu (Klipper) gereksiz başlamasın.
+            // Pano yalnız sayfası açılınca yüklenir; Klipper'ı Backend zaten çalıştırır.
             Loader {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
