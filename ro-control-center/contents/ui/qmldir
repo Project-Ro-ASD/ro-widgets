@@ -5,6 +5,7 @@ CompactRow 1.0 CompactRow.qml
 ConfigGeneral 1.0 ConfigGeneral.qml
 main 1.0 main.qml
 Tile 1.0 Tile.qml
+StatusGrid 1.0 StatusGrid.qml
 PowerSelector 1.0 PowerSelector.qml
 SliderRow 1.0 SliderRow.qml
 TabColumn 1.0 TabColumn.qml
@@ -15,8 +16,14 @@ DisplayPage 1.0 DisplayPage.qml
 PowerPage 1.0 PowerPage.qml
 KeyboardPage 1.0 KeyboardPage.qml
 LayoutRo 1.0 LayoutRo.qml
-LayoutCards 1.0 LayoutCards.qml
-LayoutRing 1.0 LayoutRing.qml
+HomeCards 1.0 HomeCards.qml
+HomeRing 1.0 HomeRing.qml
 LayoutSideTabs 1.0 LayoutSideTabs.qml
 LayoutTray 1.0 LayoutTray.qml
 ClipboardPage 1.0 ClipboardPage.qml
+NotificationsPage 1.0 NotificationsPage.qml
+KdeConnectPage 1.0 KdeConnectPage.qml
+DisplayConfigPage 1.0 DisplayConfigPage.qml
+InputMethodPage 1.0 InputMethodPage.qml
+DevicesPage 1.0 DevicesPage.qml
+VaultsPage 1.0 VaultsPage.qml

@@ -18,6 +18,7 @@ import org.kde.plasma.workspace.dbus as DBus
 import org.kde.plasma.private.batterymonitor
 import org.kde.plasma.private.battery
 import org.kde.plasma.private.volume
+import org.kde.plasma.plasma5support as Plasma5Support
 
 // KDE'nin kendi QML arka uç türleri tek yerde toplanır. Singleton'lar örneklenmez:
 // DarkModeControl, NightLightInhibitor, BluezQt.Manager, NotificationManager.Server,
@@ -263,9 +264,90 @@ Item {
     // Etkin = açık, çalışırken ve engellenmemişken.
     readonly property bool nightLightActive: nightLightControl.enabled && nightLightControl.running && !nightLightControl.inhibited
 
+    // Kabuk komutlarını çalıştırır. executable motoru her kaynağı /bin/sh -c ile çalıştırır
+    // ve çıkışta bir kez newData yayar; sonuç gelince kaynak ayrılır.
+    Plasma5Support.DataSource {
+        id: execSource
+        engine: "executable"
+        connectedSources: []
+        onNewData: (sourceName, data) => {
+            execSource.disconnectSource(sourceName);
+            const callback = backend._runCallbacks[sourceName];
+            if (callback) {
+                delete backend._runCallbacks[sourceName];
+                callback(String(data["stdout"] ?? "").trim(), Number(data["exit code"] ?? -1));
+            }
+        }
+    }
+
+    // Aynı komut yeniden kuyruğa girerse önceki geri çağrısı ezilir; komutlar kısa ömürlüdür.
+    property var _runCallbacks: ({})
+
+    function _run(command, callback) {
+        if (callback) {
+            _runCallbacks[command] = callback;
+        }
+        execSource.connectSource(command);
+    }
+
+    // Ro açtıysa kapatırken eski değerleri geri yazmak için hatırlanır (oturum boyunca).
+    property bool _nightLightTurnedByRo: false
+    // Önceki değerler kwinrc'den okunduğu gibi (boş = anahtar yok).
+    property string _nightLightPrevActive: ""
+    // Önceki Mode anahtarının adı (kwinrc enum adları: Automatic, Location, Timings, Constant).
+    property string _nightLightPrevMode: ""
+
+    function _cleanKwinrcValue(value) {
+        return String(value).replace(/\"/g, "").trim();
+    }
+
+    // KWin'in gece ışığı ayarı yalnız KConfigWatcher ile izler: --notify olmadan yazılan değer
+    // ve org.kde.KWin.reconfigure çağrısı gece ışığını değiştirmez.
+    function _kwinrcKeyCommand(key, value) {
+        if (value === "") {
+            return "kwriteconfig6 --file kwinrc --group NightColor --key " + key + " --notify --delete";
+        }
+        return "kwriteconfig6 --file kwinrc --group NightColor --key " + key + " --notify " + value;
+    }
+
+    // Bildirim yalnız değer değişince gider; Active zaten true ise önce false yazılır.
+    readonly property string _nightLightOnCommand: _kwinrcKeyCommand("Mode", "Constant") + " && "
+        + _kwinrcKeyCommand("Active", "false") + " && " + _kwinrcKeyCommand("Active", "true")
+
+    function _setNightLightNow() {
+        if (_nightLightTurnedByRo) {
+            _run(_nightLightOnCommand);
+            return;
+        }
+        // Önce gerçek önceki değerler okunur; yazma işlemi ancak ikisi de okunduktan sonra yapılır.
+        _run("kreadconfig6 --file kwinrc --group NightColor --key Active", function(prevActive) {
+            _run("kreadconfig6 --file kwinrc --group NightColor --key Mode", function(prevMode) {
+                backend._nightLightPrevActive = backend._cleanKwinrcValue(prevActive);
+                backend._nightLightPrevMode = backend._cleanKwinrcValue(prevMode);
+                backend._nightLightTurnedByRo = true;
+                backend._run(backend._nightLightOnCommand);
+            });
+        });
+    }
+
+    function _restoreNightLight() {
+        _nightLightTurnedByRo = false;
+        _run(_kwinrcKeyCommand("Mode", _nightLightPrevMode) + " && "
+            + _kwinrcKeyCommand("Active", _nightLightPrevActive));
+    }
+
     function toggleNightLight() {
-        // Geçici kapat/aç; başka süreç engellemişse KDE'de de devre dışı.
-        if (nightLightControl.togglable) {
+        if (!nightLightActive) {
+            if (nightLightControl.enabled && nightLightControl.running && nightLightControl.inhibited) {
+                // KWin çalışıyor ama bir süreç engellemiş: engeli kaldır.
+                NightLightInhibitor.toggleInhibition();
+            } else {
+                // Ayarlarda kapalı ya da program gündüz diyor: kalıcı modda şimdi aç.
+                _setNightLightNow();
+            }
+        } else if (_nightLightTurnedByRo) {
+            _restoreNightLight();
+        } else if (nightLightControl.togglable) {
             NightLightInhibitor.toggleInhibition();
         }
     }
@@ -456,6 +538,13 @@ Item {
     }
 
     function nextLayout() {
+        keyboardLayout.switchToNextLayout();
+    }
+
+    readonly property string currentKeyboardLayoutName: currentLayoutShortName
+
+    // Sonraki düzene geç; dönüşü ve sınırları KeyboardLayout kendi yönetir.
+    function nextKeyboardLayout() {
         keyboardLayout.switchToNextLayout();
     }
 

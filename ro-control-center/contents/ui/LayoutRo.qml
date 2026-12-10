@@ -18,7 +18,8 @@ Item {
     property var backend
     property string currentTab: "genel"
 
-    implicitWidth: 420
+    // Sol sekme kolonu ve ayırıcı kadar geniş: Klavye Düzeni kutucuğunun yazısı kesilmesin.
+    implicitWidth: 420 + 44 + 2 * RoTokens.spaceMd + 1
     implicitHeight: content.implicitHeight
 
     Style {
@@ -35,6 +36,11 @@ Item {
         { id: "pano", icon: "klipper-symbolic", label: i18n("Clipboard") }
     ]
 
+    // Durum sayfaları: solda simge yok, Genel'deki kutucuklardan ya da geri düğmesinden açılır.
+    readonly property var statusList: ["bildirim", "aygit", "kdeconnect", "kasa", "ekranyap", "girdi"]
+    // StackLayout sırası: sekmeler, gizli klavye sayfası, ardından durum sayfaları.
+    readonly property var pageList: tabList.map(tab => tab.id).concat(["klavye"]).concat(statusList)
+
     // Genel sekmesindeki pil özeti: "%64 · 0:52".
     function batterySummary() {
         if (!root.backend || !root.backend.hasBattery) {
@@ -48,16 +54,24 @@ Item {
     }
 
     function tabIndex(id) {
-        // Klavye düzeni sekme değil, Genel'deki kartın okundan açılan gizli sayfa.
-        if (id === "klavye") {
-            return tabList.length
+        const index = pageList.indexOf(id)
+        return index < 0 ? 0 : index
+    }
+
+    // Durum sayfalarından Genel'e dönüş.
+    Component {
+        id: backButton
+
+        PC3.ToolButton {
+            flat: true
+            icon.name: "go-previous-symbolic"
+            Accessible.name: i18n("Back")
+            onClicked: root.currentTab = "genel"
+
+            PC3.ToolTip.text: i18n("Back")
+            PC3.ToolTip.visible: hovered
+            PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
         }
-        for (let i = 0; i < tabList.length; ++i) {
-            if (tabList[i].id === id) {
-                return i
-            }
-        }
-        return 0
     }
 
     ColumnLayout {
@@ -101,209 +115,236 @@ Item {
                 ColumnLayout {
                     spacing: RoTokens.spaceMd
 
-                    GridLayout {
+                    // Genel'de yalnız kutucuklar kayar: dört sıra görünür, gerisi kaydırılarak gelir;
+                    // güç profili, pil ve sürgüler altta sabit durur.
+                    PC3.ScrollView {
+                        id: homeScroll
                         Layout.fillWidth: true
-                        columns: 2
-                        columnSpacing: RoTokens.spaceSm
-                        rowSpacing: RoTokens.spaceSm
+                        // İç boşluk da sayılmazsa içerik birkaç piksel taşar ve kaydırma çubuğu boşuna çıkar.
+                        implicitHeight: Math.min(homeGrid.implicitHeight, 4 * 52 + 3 * RoTokens.spaceSm)
+                            + topPadding + bottomPadding
+                        contentWidth: availableWidth
+                        PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
+                        PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
-                        Tile {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "network-wireless-symbolic"
-                            label: i18n("Wi-Fi")
-                            status: root.backend && root.backend.wifiEnabled
-                                ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid : i18n("On"))
-                                : i18n("Off")
-                            on: root.backend ? root.backend.wifiEnabled : false
-                            hasDetails: true
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                        GridLayout {
+                            id: homeGrid
+                            // Kaydırma çubuğu satırların üstüne binmesin.
+                            width: homeScroll.availableWidth
+                                - (homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0)
+                            columns: 2
+                            columnSpacing: RoTokens.spaceSm
+                            rowSpacing: RoTokens.spaceSm
+
+                            Tile {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "network-wireless-symbolic"
+                                label: i18n("Wi-Fi")
+                                status: root.backend && root.backend.wifiEnabled
+                                    ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid : i18n("On"))
+                                    : i18n("Off")
+                                on: root.backend ? root.backend.wifiEnabled : false
+                                hasDetails: true
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                                    }
+                                }
+                                onDetailsClicked: root.currentTab = "ag"
+                            }
+
+                            Tile {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "bluetooth-disabled-symbolic"
+                                label: i18n("Bluetooth")
+                                status: root.backend && root.backend.bluetoothEnabled ? i18n("On") : i18n("Off")
+                                on: root.backend ? root.backend.bluetoothEnabled : false
+                                hasDetails: true
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.setBluetoothEnabled(!root.backend.bluetoothEnabled)
+                                    }
+                                }
+                                onDetailsClicked: root.currentTab = "bluetooth"
+                            }
+
+                            Tile {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "notifications-disabled-symbolic"
+                                label: i18n("Do Not Disturb")
+                                status: root.backend && root.backend.dndEnabled ? i18n("On") : i18n("Off")
+                                on: root.backend ? root.backend.dndEnabled : false
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.setDndEnabled(!root.backend.dndEnabled)
+                                    }
                                 }
                             }
-                            onDetailsClicked: root.currentTab = "ag"
-                        }
 
-                        Tile {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "bluetooth-disabled-symbolic"
-                            label: i18n("Bluetooth")
-                            status: root.backend && root.backend.bluetoothEnabled ? i18n("On") : i18n("Off")
-                            on: root.backend ? root.backend.bluetoothEnabled : false
-                            hasDetails: true
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.setBluetoothEnabled(!root.backend.bluetoothEnabled)
+                            Tile {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "night-light-symbolic"
+                                label: i18n("Night Light")
+                                status: root.backend && root.backend.nightLightActive ? i18n("On") : i18n("Off")
+                                on: root.backend ? root.backend.nightLightActive : false
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.toggleNightLight()
+                                    }
                                 }
                             }
-                            onDetailsClicked: root.currentTab = "bluetooth"
-                        }
 
-                        Tile {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "notifications-disabled-symbolic"
-                            label: i18n("Do Not Disturb")
-                            status: root.backend && root.backend.dndEnabled ? i18n("On") : i18n("Off")
-                            on: root.backend ? root.backend.dndEnabled : false
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.setDndEnabled(!root.backend.dndEnabled)
+                            Tile {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "weather-clear-night-symbolic"
+                                label: i18n("Dark Theme")
+                                status: root.backend && root.backend.darkMode ? i18n("Dark") : i18n("Light")
+                                on: root.backend ? root.backend.darkMode : false
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.setDarkMode(!root.backend.darkMode)
+                                    }
                                 }
                             }
-                        }
 
-                        Tile {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "night-light-symbolic"
-                            label: i18n("Night Light")
-                            status: root.backend && root.backend.nightLightActive ? i18n("On") : i18n("Off")
-                            on: root.backend ? root.backend.nightLightActive : false
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.toggleNightLight()
+                            Tile {
+                                visible: root.backend ? root.backend.keyboardLayouts.length > 1 : false
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "input-keyboard-symbolic"
+                                label: i18n("Keyboard Layout")
+                                status: root.backend && root.backend.keyboardLayouts.length > root.backend.currentLayout
+                                    ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
+                                    : ""
+                                hasDetails: true
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.nextLayout()
+                                    }
+                                }
+                                onDetailsClicked: root.currentTab = "klavye"
+                            }
+
+                            Tile {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 52
+                                iconName: "airplane-mode-symbolic"
+                                label: i18n("Airplane Mode")
+                                status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
+                                on: root.backend ? root.backend.airplaneMode : false
+                                onClicked: {
+                                    if (root.backend) {
+                                        root.backend.setAirplaneMode(!root.backend.airplaneMode)
+                                    }
                                 }
                             }
-                        }
 
-                        Tile {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "weather-clear-night-symbolic"
-                            label: i18n("Dark Theme")
-                            status: root.backend && root.backend.darkMode ? i18n("Dark") : i18n("Light")
-                            on: root.backend ? root.backend.darkMode : false
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.setDarkMode(!root.backend.darkMode)
-                                }
-                            }
-                        }
-
-                        Tile {
-                            visible: root.backend ? root.backend.keyboardLayouts.length > 1 : false
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "input-keyboard-symbolic"
-                            label: i18n("Keyboard Layout")
-                            status: root.backend && root.backend.keyboardLayouts.length > root.backend.currentLayout
-                                ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
-                                : ""
-                            hasDetails: true
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.nextLayout()
-                                }
-                            }
-                            onDetailsClicked: root.currentTab = "klavye"
-                        }
-
-                        Tile {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 52
-                            iconName: "airplane-mode-symbolic"
-                            label: i18n("Airplane Mode")
-                            status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
-                            on: root.backend ? root.backend.airplaneMode : false
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.setAirplaneMode(!root.backend.airplaneMode)
-                                }
+                            StatusGrid {
+                                backend: root.backend
+                                onSectionRequested: id => root.currentTab = id
                             }
                         }
                     }
 
                     ColumnLayout {
-                        visible: root.backend ? root.backend.powerProfilesAvailable : false
+                        id: homeFixed
                         Layout.fillWidth: true
-                        spacing: 4
+                        spacing: RoTokens.spaceMd
 
-                        PC3.Label {
-                            text: i18n("Power profile")
-                            font.pointSize: st.fontSmall
-                            color: st.textMuted
-                        }
-
-                        PowerSelector {
+                        ColumnLayout {
+                            visible: root.backend ? root.backend.powerProfilesAvailable : false
                             Layout.fillWidth: true
-                            Layout.preferredHeight: 36
-                            backend: root.backend
-                        }
-                    }
-
-                    Rectangle {
-                        visible: root.backend ? root.backend.hasBattery : false
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 40
-                        radius: st.radiusCard
-                        color: batteryMouse.containsMouse ? st.hover : st.glass
-                        border.width: st.borderWidth
-                        border.color: st.glassBorder
-
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.margins: 8
-                            spacing: 8
-
-                            Kirigami.Icon {
-                                Layout.preferredWidth: 16
-                                Layout.preferredHeight: 16
-                                source: root.backend && root.backend.charging ? "battery-good-charging-symbolic" : "battery-good-symbolic"
-                                isMask: true
-                                color: Kirigami.Theme.textColor
-                            }
+                            spacing: 4
 
                             PC3.Label {
-                                Layout.fillWidth: true
-                                text: root.batterySummary()
-                                color: Kirigami.Theme.textColor
-                            }
-
-                            Kirigami.Icon {
-                                Layout.preferredWidth: 14
-                                Layout.preferredHeight: 14
-                                source: "go-next-symbolic"
-                                isMask: true
+                                text: i18n("Power profile")
+                                font.pointSize: st.fontSmall
                                 color: st.textMuted
                             }
-                        }
 
-                        MouseArea {
-                            id: batteryMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: root.currentTab = "guc"
-                        }
-                    }
-
-                    SliderRow {
-                        Layout.fillWidth: true
-                        iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
-                        value: root.backend ? root.backend.volume : 0
-                        clickableIcon: true
-                        onMoved: v => {
-                            if (root.backend) {
-                                root.backend.setVolume(v)
+                            PowerSelector {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 36
+                                backend: root.backend
                             }
                         }
-                        onIconClicked: {
-                            if (root.backend) {
-                                root.backend.setMuted(!root.backend.muted)
+
+                        Rectangle {
+                            visible: root.backend ? root.backend.hasBattery : false
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 40
+                            radius: st.radiusCard
+                            color: batteryMouse.containsMouse ? st.hover : st.glass
+                            border.width: st.borderWidth
+                            border.color: st.glassBorder
+
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.margins: 8
+                                spacing: 8
+
+                                Kirigami.Icon {
+                                    Layout.preferredWidth: 16
+                                    Layout.preferredHeight: 16
+                                    source: root.backend && root.backend.charging ? "battery-good-charging-symbolic" : "battery-good-symbolic"
+                                    isMask: true
+                                    color: Kirigami.Theme.textColor
+                                }
+
+                                PC3.Label {
+                                    Layout.fillWidth: true
+                                    text: root.batterySummary()
+                                    color: Kirigami.Theme.textColor
+                                }
+
+                                Kirigami.Icon {
+                                    Layout.preferredWidth: 14
+                                    Layout.preferredHeight: 14
+                                    source: "go-next-symbolic"
+                                    isMask: true
+                                    color: st.textMuted
+                                }
+                            }
+
+                            MouseArea {
+                                id: batteryMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: root.currentTab = "guc"
                             }
                         }
-                    }
 
-                    SliderRow {
-                        visible: root.backend ? root.backend.brightnessAvailable : false
-                        Layout.fillWidth: true
-                        iconName: "display-brightness-symbolic"
-                        value: root.backend ? root.backend.brightness : 0
-                        onMoved: v => {
-                            if (root.backend) {
-                                root.backend.setBrightness(v)
+                        SliderRow {
+                            Layout.fillWidth: true
+                            iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+                            value: root.backend ? root.backend.volume : 0
+                            clickableIcon: true
+                            onMoved: v => {
+                                if (root.backend) {
+                                    root.backend.setVolume(v)
+                                }
+                            }
+                            onIconClicked: {
+                                if (root.backend) {
+                                    root.backend.setMuted(!root.backend.muted)
+                                }
+                            }
+                        }
+
+                        SliderRow {
+                            visible: root.backend ? root.backend.brightnessAvailable : false
+                            Layout.fillWidth: true
+                            iconName: "display-brightness-symbolic"
+                            value: root.backend ? root.backend.brightness : 0
+                            onMoved: v => {
+                                if (root.backend) {
+                                    root.backend.setBrightness(v)
+                                }
                             }
                         }
                     }
@@ -374,6 +415,72 @@ Item {
                     onActiveChanged: if (active) visited = true
                     sourceComponent: KeyboardPage {
                         backend: root.backend
+                    }
+                }
+
+                Loader {
+                    // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                    property bool visited: false
+                    active: visited || root.currentTab === "bildirim"
+                    onActiveChanged: if (active) visited = true
+                    sourceComponent: NotificationsPage {
+                        backend: root.backend
+                        headerLeading: backButton
+                    }
+                }
+
+                Loader {
+                    // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                    property bool visited: false
+                    active: visited || root.currentTab === "aygit"
+                    onActiveChanged: if (active) visited = true
+                    sourceComponent: DevicesPage {
+                        backend: root.backend
+                        headerLeading: backButton
+                    }
+                }
+
+                Loader {
+                    // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                    property bool visited: false
+                    active: visited || root.currentTab === "kdeconnect"
+                    onActiveChanged: if (active) visited = true
+                    sourceComponent: KdeConnectPage {
+                        backend: root.backend
+                        headerLeading: backButton
+                    }
+                }
+
+                Loader {
+                    // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                    property bool visited: false
+                    active: visited || root.currentTab === "kasa"
+                    onActiveChanged: if (active) visited = true
+                    sourceComponent: VaultsPage {
+                        backend: root.backend
+                        headerLeading: backButton
+                    }
+                }
+
+                Loader {
+                    // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                    property bool visited: false
+                    active: visited || root.currentTab === "ekranyap"
+                    onActiveChanged: if (active) visited = true
+                    sourceComponent: DisplayConfigPage {
+                        backend: root.backend
+                        headerLeading: backButton
+                    }
+                }
+
+                Loader {
+                    // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                    property bool visited: false
+                    active: visited || root.currentTab === "girdi"
+                    onActiveChanged: if (active) visited = true
+                    sourceComponent: InputMethodPage {
+                        backend: root.backend
+                        headerLeading: backButton
                     }
                 }
             }

@@ -73,6 +73,8 @@ Rectangle {
             }
 
             PC3.Label {
+                // Durum yazısı olmayan kutucukta ad dikeyde ortalansın
+                visible: tile.status !== ""
                 Layout.fillWidth: true
                 text: tile.status
                 elide: Text.ElideRight

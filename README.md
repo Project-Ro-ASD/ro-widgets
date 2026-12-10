@@ -80,6 +80,30 @@ paketini gölgeler.
 - Hangi simgelerin görüneceği widget ayarlarındaki `trayItems` (StringList) ile seçilir; varsayılan sıra
   `ag,bluetooth,ses,ekran,guc,klavye,pano`. Kapalı ya da donanımı olmayan simge gösterilmez.
 
+## ro-control-center: ana sayfa ve sayfalar
+
+- Tepsi düzeninin ana sayfası "Hızlı Ayarlar"dır. Döşemeler ve Halka düzenleri aynı düzenin başka ana sayfa
+  görünümleridir: bölümler, geri oku, durum kutucukları ve geçişler hepsinde aynıdır.
+- Klasik görünümde yalnız kutucuklar kayar; güç profili, pil ve ses/parlaklık sürgüleri altta sabit durur.
+- Hızlı ayar kutucuklarının arasında Bildirimler, Diskler ve Aygıtlar, KDE Connect, Kasalar, Ekran
+  Yapılandırması ve Giriş Yöntemi kutucukları da vardır; dokununca kendi sayfalarını açarlar.
+- Sayfalar açılırken sağdan/soldan kayarak ve solarak girer; geri oku, Esc ve Backspace ana sayfaya döner.
+- Bildirimler: bildirim geçmişini, "Rahatsız etme" anahtarını ve tümünü temizlemeyi gösterir; bildirim ayarlarını
+  Sistem Ayarları'nda açar.
+- Diskler ve Aygıtlar: çıkarılabilir aygıtları, boş alanlarını ve bağlama durumlarını gösterir; bağlar, güvenle
+  çıkarır ve aygıt otomatik bağlama ayarlarını açar.
+- KDE Connect: eşleştirilmiş cihazları, pil ve erişim durumunu gösterir; cihazı çaldırır ve dosya gönderir.
+- Kasalar: Plasma Vault kasalarını listeler; açar/kapatır, yeni kasa ister ve eksik Plasma Vault hizmetini bildirir.
+- Ekran Yapılandırması: "Sunum Modu" (uykuyu ve ekran kilidini engeller), "Ekranı Değiştir…" ve Ekran Ayarları
+  bağlantısını sunar.
+- Giriş Yöntemi: geçerli giriş yöntemini gösterir ve sanal klavye yapılandırmasını açar.
+
+## ro-control-center: kutucuk davranışları
+
+- Klavye düzeni kutucuğuna dokunmak bir sonraki klavye düzenine geçer; ayrıntı oku klavye sayfasını açar.
+- Gece rengi kutucuğu, Sistem Ayarları'nda gece rengi kapalı olsa bile gece rengini açar. Ro açtıysa kutucuk
+  kapatılınca önceki ayar geri yüklenir.
+
 ## Çeviriler
 
 - Kickoff'tan gelen metinler KDE'nin kendi kataloglarından çevrilir; yeni çeviri tutulmaz:
