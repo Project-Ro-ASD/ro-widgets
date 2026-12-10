@@ -82,8 +82,9 @@ paketini gölgeler.
 
 ## ro-control-center: ana sayfa ve sayfalar
 
-- Tepsi düzeninin ana sayfası "Hızlı Ayarlar"dır. Widget ayarlarındaki "Ana sayfa stili" (`trayHomeStyle`)
-  Classic (kutucuklar), Cards veya Ring olabilir; varsayılan Classic'tir.
+- Tepsi düzeninin ana sayfası "Hızlı Ayarlar"dır. Döşemeler ve Halka düzenleri aynı düzenin başka ana sayfa
+  görünümleridir: bölümler, geri oku, durum kutucukları ve geçişler hepsinde aynıdır.
+- Klasik görünümde yalnız kutucuklar kayar; güç profili, pil ve ses/parlaklık sürgüleri altta sabit durur.
 - Hızlı ayar kutucuklarının arasında Bildirimler, Diskler ve Aygıtlar, KDE Connect, Kasalar, Ekran
   Yapılandırması ve Giriş Yöntemi kutucukları da vardır; dokununca kendi sayfalarını açarlar.
 - Sayfalar açılırken sağdan/soldan kayarak ve solarak girer; geri oku, Esc ve Backspace ana sayfaya döner.

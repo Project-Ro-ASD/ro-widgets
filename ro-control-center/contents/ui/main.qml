@@ -77,8 +77,9 @@ PlasmoidItem {
             source: ({
                 tray: "LayoutTray.qml",
                 ro: "LayoutRo.qml",
-                kartlar: "LayoutCards.qml",
-                halka: "LayoutRing.qml",
+                // Döşemeler ve Halka tepsi düzeninin ana sayfa stilleridir; bölümler, geri oku ve geçişler ortak.
+                kartlar: "LayoutTray.qml",
+                halka: "LayoutTray.qml",
                 sekmeler: "LayoutSideTabs.qml"
             })[Plasmoid.configuration.layout] ?? "LayoutTray.qml"
             onLoaded: {

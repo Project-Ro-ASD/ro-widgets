@@ -19,11 +19,8 @@ Item {
     property var backend
     // "" genel sayfa; diğer değerler LayoutRo'daki sekme kimlikleri.
     property string section: ""
-    // Ana sayfa görünümü: classic, cards veya ring.
-    readonly property string homeStyle: {
-        const style = Plasmoid.configuration.trayHomeStyle
-        return (style === "cards" || style === "ring") ? style : "classic"
-    }
+    // Ana sayfa görünümü düzen seçiminden gelir: Döşemeler (kartlar) ve Halka bu düzenin ana sayfa stilleridir.
+    readonly property string homeStyle: ({ kartlar: "cards", halka: "ring" })[Plasmoid.configuration.layout] ?? "classic"
 
     implicitWidth: 420
     implicitHeight: content.implicitHeight
@@ -175,11 +172,12 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     // Klasik stilde yalnız kutucuklar kayar: dört sıra görünür, gerisi kaydırılarak gelir;
-                    // güç profili, pil ve sürgüler altta sabit durur. Kartlar/halka ana kısmın tamamı kadardır.
+                    // güç profili, pil ve sürgüler altta sabit durur. Döşemeler/Halka'da ana kısım ve durum
+                    // kutucuklarının ilk sırası görünür, kalan kutucuklar kaydırılarak gelir.
                     // İç boşluk da sayılmazsa içerik birkaç piksel taşar ve kaydırma çubuğu boşuna çıkar.
-                    implicitHeight: (root.homeStyle === "classic"
-                            ? Math.min(tileGrid.implicitHeight, 4 * 52 + 3 * RoTokens.spaceSm)
-                            : homeColumn.implicitHeight)
+                    implicitHeight: Math.min(homeColumn.implicitHeight, root.homeStyle === "classic"
+                            ? 4 * 52 + 3 * RoTokens.spaceSm
+                            : (homeStyleLoader.item ? homeStyleLoader.item.implicitHeight : 0) + RoTokens.spaceMd + 52)
                         + topPadding + bottomPadding
                     contentWidth: availableWidth
                     PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded

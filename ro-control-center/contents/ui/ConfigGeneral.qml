@@ -14,8 +14,6 @@ KCM.SimpleKCM {
 
     property string cfg_layout
     property string cfg_layoutDefault
-    property string cfg_trayHomeStyle
-    property string cfg_trayHomeStyleDefault
     property var cfg_trayItems
     property var cfg_trayItemsDefault
 
@@ -51,21 +49,6 @@ KCM.SimpleKCM {
             // Seçim model dolduktan sonra yapılır; bağlamayla yapılınca indexOfValue -1 dönüp hep ilk düzen görünüyordu.
             Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_layout))
             onActivated: root.cfg_layout = currentValue
-        }
-
-        QQC2.ComboBox {
-            id: homeStyleCombo
-            Kirigami.FormData.label: i18n("Home page style:")
-            enabled: root.cfg_layout === "tray"
-            textRole: "text"
-            valueRole: "value"
-            model: [
-                { value: "classic", text: i18n("Classic") },
-                { value: "cards", text: i18n("Cards") },
-                { value: "ring", text: i18n("Ring") }
-            ]
-            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_trayHomeStyle))
-            onActivated: root.cfg_trayHomeStyle = currentValue
         }
 
         QQC2.CheckBox {

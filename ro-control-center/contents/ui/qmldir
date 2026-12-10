@@ -16,8 +16,6 @@ DisplayPage 1.0 DisplayPage.qml
 PowerPage 1.0 PowerPage.qml
 KeyboardPage 1.0 KeyboardPage.qml
 LayoutRo 1.0 LayoutRo.qml
-LayoutCards 1.0 LayoutCards.qml
-LayoutRing 1.0 LayoutRing.qml
 HomeCards 1.0 HomeCards.qml
 HomeRing 1.0 HomeRing.qml
 LayoutSideTabs 1.0 LayoutSideTabs.qml
