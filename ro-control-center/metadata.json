@@ -135,7 +135,7 @@
             }
         ],
         "License": "GPL-2.0-or-later",
-        "Version": "0.2.1"
+        "Version": "0.3.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }
