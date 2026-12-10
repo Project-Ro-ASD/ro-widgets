@@ -121,16 +121,17 @@ Item {
 
             PC3.ScrollView {
                 id: sideScroll
-                Layout.preferredWidth: 52
+                // Sütun sekme genişliğinde; ince sütunda kaydırma çubuğu simgelerle içerik arasında şerit gibi
+                // duruyordu, gizlenir. Tekerlek ve sürükleme yine kaydırır; alttaki yarım görünen simge ipucu verir.
+                Layout.preferredWidth: 44
                 Layout.fillHeight: true
                 contentWidth: availableWidth
-                PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
+                PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AlwaysOff
                 PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
                 ColumnLayout {
                     id: sideColumn
-                    // Kaydırma çubuğu simgelerin üstüne binmesin.
-                    width: sideScroll.availableWidth - (sideScroll.effectiveScrollBarWidth > 0 ? sideScroll.effectiveScrollBarWidth : 0)
+                    width: sideScroll.availableWidth
                     spacing: 6
 
                     TabColumn {
