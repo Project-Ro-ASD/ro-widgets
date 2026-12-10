@@ -33,13 +33,22 @@ Item {
         { id: "pano", icon: "klipper-symbolic", label: i18n("Clipboard") }
     ]
 
+    // Durum sayfaları: sekme kolonunun altında ince bir ayırıcıdan sonra gelir.
+    readonly property var statusTabs: [
+        { id: "bildirim", icon: "notifications-symbolic", label: i18n("Notifications") },
+        { id: "aygit", icon: "device-notifier-symbolic", label: i18n("Disks & Devices") },
+        { id: "kdeconnect", icon: "kdeconnect-tray-symbolic", label: i18n("KDE Connect") },
+        { id: "kasa", icon: "plasmavault-symbolic", label: i18n("Vaults") },
+        { id: "ekranyap", icon: "preferences-desktop-display-randr-symbolic", label: i18n("Display Configuration") },
+        { id: "girdi", icon: "input-keyboard-virtual-symbolic", label: i18n("Input Method") }
+    ]
+
+    // StackLayout sırası: sekmeler, ardından durum sayfaları.
+    readonly property var pageList: tabList.map(tab => tab.id).concat(statusTabs.map(tab => tab.id))
+
     function tabIndex(id) {
-        for (let i = 0; i < tabList.length; ++i) {
-            if (tabList[i].id === id) {
-                return i
-            }
-        }
-        return 0
+        const index = pageList.indexOf(id)
+        return index < 0 ? 0 : index
     }
 
     component PillToggle: Rectangle {
@@ -106,62 +115,88 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            // Sabit 300 sekmeler ve Rahatsız etme düğmesine yetmiyordu; alt düğmelerin üstüne taşıyordu.
-            Layout.preferredHeight: Math.max(sideColumn.implicitHeight, 360)
+            // Kolon uzasa da popup büyümesin; sekme kolonu kendi içinde kayar.
+            Layout.preferredHeight: 360
             spacing: 8
 
-            ColumnLayout {
-                id: sideColumn
-                Layout.preferredWidth: 48
+            PC3.ScrollView {
+                id: sideScroll
+                Layout.preferredWidth: 52
                 Layout.fillHeight: true
-                spacing: 6
+                contentWidth: availableWidth
+                PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
+                PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
-                TabColumn {
-                    Layout.alignment: Qt.AlignHCenter
-                    tabs: root.tabList
-                    current: root.currentTab
-                    onSelected: id => root.currentTab = id
-                }
+                ColumnLayout {
+                    id: sideColumn
+                    // Kaydırma çubuğu simgelerin üstüne binmesin.
+                    width: sideScroll.availableWidth - (sideScroll.effectiveScrollBarWidth > 0 ? sideScroll.effectiveScrollBarWidth : 0)
+                    spacing: 6
 
-                Item {
-                    Layout.fillHeight: true
-                }
-
-                Rectangle {
-                    id: dndButton
-                    readonly property bool dndActive: root.backend ? root.backend.dndEnabled : false
-
-                    Layout.preferredWidth: 44
-                    Layout.preferredHeight: 44
-                    Layout.alignment: Qt.AlignHCenter
-                    radius: st.radiusCard
-                    color: dndActive ? st.accent : (dndMouse.containsMouse ? st.hover : st.glassRaised)
-                    border.width: dndActive ? 0 : st.borderWidth
-                    border.color: st.glassBorder
-
-                    Kirigami.Icon {
-                        anchors.centerIn: parent
-                        width: 20
-                        height: 20
-                        source: "notifications-disabled-symbolic"
-                        isMask: true
-                        color: dndButton.dndActive ? st.onAccent : Kirigami.Theme.textColor
+                    TabColumn {
+                        Layout.alignment: Qt.AlignHCenter
+                        tabs: root.tabList
+                        current: root.currentTab
+                        onSelected: id => root.currentTab = id
                     }
 
-                    MouseArea {
-                        id: dndMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: {
-                            if (root.backend) {
-                                root.backend.setDndEnabled(!root.backend.dndEnabled)
+                    // Durum sayfaları ince bir çizgiyle ayrılır.
+                    Rectangle {
+                        Layout.preferredWidth: 32
+                        Layout.preferredHeight: 1
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.topMargin: RoTokens.spaceXs
+                        Layout.bottomMargin: RoTokens.spaceXs
+                        color: st.glassBorder
+                    }
+
+                    TabColumn {
+                        Layout.alignment: Qt.AlignHCenter
+                        tabs: root.statusTabs
+                        current: root.currentTab
+                        onSelected: id => root.currentTab = id
+                    }
+
+                    Item {
+                        Layout.fillHeight: true
+                    }
+
+                    Rectangle {
+                        id: dndButton
+                        readonly property bool dndActive: root.backend ? root.backend.dndEnabled : false
+
+                        Layout.preferredWidth: 44
+                        Layout.preferredHeight: 44
+                        Layout.alignment: Qt.AlignHCenter
+                        radius: st.radiusCard
+                        color: dndActive ? st.accent : (dndMouse.containsMouse ? st.hover : st.glassRaised)
+                        border.width: dndActive ? 0 : st.borderWidth
+                        border.color: st.glassBorder
+
+                        Kirigami.Icon {
+                            anchors.centerIn: parent
+                            width: 20
+                            height: 20
+                            source: "notifications-disabled-symbolic"
+                            isMask: true
+                            color: dndButton.dndActive ? st.onAccent : Kirigami.Theme.textColor
+                        }
+
+                        MouseArea {
+                            id: dndMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: {
+                                if (root.backend) {
+                                    root.backend.setDndEnabled(!root.backend.dndEnabled)
+                                }
                             }
                         }
-                    }
 
-                    PC3.ToolTip.text: i18n("Do Not Disturb")
-                    PC3.ToolTip.visible: dndMouse.containsMouse
-                    PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        PC3.ToolTip.text: i18n("Do Not Disturb")
+                        PC3.ToolTip.visible: dndMouse.containsMouse
+                        PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    }
                 }
             }
 
@@ -232,6 +267,66 @@ Item {
                     Loader {
                         active: root.currentTab === "pano"
                         sourceComponent: ClipboardPage {
+                            backend: root.backend
+                        }
+                    }
+
+                    Loader {
+                        // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                        property bool visited: false
+                        active: visited || root.currentTab === "bildirim"
+                        onActiveChanged: if (active) visited = true
+                        sourceComponent: NotificationsPage {
+                            backend: root.backend
+                        }
+                    }
+
+                    Loader {
+                        // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                        property bool visited: false
+                        active: visited || root.currentTab === "aygit"
+                        onActiveChanged: if (active) visited = true
+                        sourceComponent: DevicesPage {
+                            backend: root.backend
+                        }
+                    }
+
+                    Loader {
+                        // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                        property bool visited: false
+                        active: visited || root.currentTab === "kdeconnect"
+                        onActiveChanged: if (active) visited = true
+                        sourceComponent: KdeConnectPage {
+                            backend: root.backend
+                        }
+                    }
+
+                    Loader {
+                        // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                        property bool visited: false
+                        active: visited || root.currentTab === "kasa"
+                        onActiveChanged: if (active) visited = true
+                        sourceComponent: VaultsPage {
+                            backend: root.backend
+                        }
+                    }
+
+                    Loader {
+                        // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                        property bool visited: false
+                        active: visited || root.currentTab === "ekranyap"
+                        onActiveChanged: if (active) visited = true
+                        sourceComponent: DisplayConfigPage {
+                            backend: root.backend
+                        }
+                    }
+
+                    Loader {
+                        // Durum sayfası ilk açılınca yüklenir, sonra bellekte kalır.
+                        property bool visited: false
+                        active: visited || root.currentTab === "girdi"
+                        onActiveChanged: if (active) visited = true
+                        sourceComponent: InputMethodPage {
                             backend: root.backend
                         }
                     }
