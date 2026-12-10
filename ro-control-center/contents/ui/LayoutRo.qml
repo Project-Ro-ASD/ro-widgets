@@ -400,7 +400,7 @@ Item {
                     }
                 }
 
-                // Pano yalnız sekmesi açılınca yüklenir: KDE'nin pano arka ucu (Klipper) gereksiz başlamasın.
+                // Pano yalnız sekmesi açılınca yüklenir; Klipper'ı Backend zaten çalıştırır.
                 Loader {
                     active: root.currentTab === "pano"
                     sourceComponent: ClipboardPage {

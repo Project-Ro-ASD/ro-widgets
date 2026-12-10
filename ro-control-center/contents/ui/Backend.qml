@@ -18,6 +18,7 @@ import org.kde.plasma.workspace.dbus as DBus
 import org.kde.plasma.private.batterymonitor
 import org.kde.plasma.private.battery
 import org.kde.plasma.private.volume
+import org.kde.plasma.private.clipboard as Clipboard
 import org.kde.plasma.plasma5support as Plasma5Support
 
 // KDE'nin kendi QML arka uç türleri tek yerde toplanır. Singleton'lar örneklenmez:
@@ -190,6 +191,12 @@ Item {
             adapter.powered = enable;
         });
     }
+
+    // --- Pano ---
+
+    // Ro panelinde KDE'nin pano öğesi kapalı (Ro-Theme düzeni); geçmişi Klipper tutar ve o da ancak
+    // bir KlipperInterface varken çalışır. Sayfa açılmasa da kopyalananlar kaydedilsin.
+    Clipboard.KlipperInterface {}
 
     // --- Rahatsız etme ---
 
