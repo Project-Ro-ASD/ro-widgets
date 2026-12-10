@@ -166,31 +166,35 @@ Item {
             Layout.preferredHeight: stack.children[0] ? stack.children[0].implicitHeight : 0
             onCurrentIndexChanged: root.animatePage(currentIndex)
 
-            PC3.ScrollView {
-                id: homeScroll
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                // Popup yüksekliği ana sayfanın tamamını alsın; çok küçük ekranlarda yine kaydırılabilir.
-                // İç boşluk da sayılmazsa içerik birkaç piksel taşar: alt sürgü kesilir, kaydırma çubuğu çıkar
-                implicitHeight: homeColumn.implicitHeight + topPadding + bottomPadding
-                contentWidth: availableWidth
-                PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
-                PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
+            ColumnLayout {
+                id: homePage
+                spacing: RoTokens.spaceMd
 
-                ColumnLayout {
-                    id: homeColumn
-                    // Kaydırma çubuğu satırların üstüne binmesin: görünürken onun ve bir boşluğun genişliği kadar dar
-                    width: homeScroll.availableWidth
-                        - (homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0)
-                    spacing: RoTokens.spaceMd
+                PC3.ScrollView {
+                    id: homeScroll
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    // Klasik stilde yalnız kutucuklar kayar: dört sıra görünür, gerisi kaydırılarak gelir;
+                    // güç profili, pil ve sürgüler altta sabit durur. Kartlar/halka ana kısmın tamamı kadardır.
+                    // İç boşluk da sayılmazsa içerik birkaç piksel taşar ve kaydırma çubuğu boşuna çıkar.
+                    implicitHeight: (root.homeStyle === "classic"
+                            ? Math.min(tileGrid.implicitHeight, 4 * 52 + 3 * RoTokens.spaceSm)
+                            : homeColumn.implicitHeight)
+                        + topPadding + bottomPadding
+                    contentWidth: availableWidth
+                    PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
+                    PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
                     ColumnLayout {
-                        id: homeTop
-                        visible: root.homeStyle === "classic"
-                        Layout.fillWidth: true
+                        id: homeColumn
+                        // Kaydırma çubuğu satırların üstüne binmesin: görünürken onun ve bir boşluğun genişliği kadar dar
+                        width: homeScroll.availableWidth
+                            - (homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0)
                         spacing: RoTokens.spaceMd
 
                         GridLayout {
+                            id: tileGrid
+                            visible: root.homeStyle === "classic"
                             Layout.fillWidth: true
                             columns: 2
                             columnSpacing: RoTokens.spaceSm
@@ -310,120 +314,127 @@ Item {
                             }
                         }
 
-                        ColumnLayout {
-                            visible: root.backend ? root.backend.powerProfilesAvailable : false
+                        Loader {
+                            id: homeStyleLoader
+                            visible: root.homeStyle !== "classic"
+                            active: root.homeStyle !== "classic"
                             Layout.fillWidth: true
-                            spacing: 4
+                            sourceComponent: root.homeStyle === "cards"
+                                ? homeCardsComponent
+                                : (root.homeStyle === "ring" ? homeRingComponent : null)
+                        }
+
+                        GridLayout {
+                            // Klasik stilde kutucuklar hızlı ayar ızgarasında; buradaki yalnız kartlar/halka için.
+                            visible: root.homeStyle !== "classic"
+                            Layout.fillWidth: true
+                            columns: 2
+                            columnSpacing: RoTokens.spaceSm
+                            rowSpacing: RoTokens.spaceSm
+
+                            StatusGrid {
+                                backend: root.backend
+                                onSectionRequested: id => root.section = id
+                            }
+                        }
+                    }
+                }
+
+                ColumnLayout {
+                    id: homeFixed
+                    visible: root.homeStyle === "classic"
+                    Layout.fillWidth: true
+                    spacing: RoTokens.spaceMd
+
+                    ColumnLayout {
+                        visible: root.backend ? root.backend.powerProfilesAvailable : false
+                        Layout.fillWidth: true
+                        spacing: 4
+
+                        PC3.Label {
+                            text: i18n("Power profile")
+                            font.pointSize: st.fontSmall
+                            color: st.textMuted
+                        }
+
+                        PowerSelector {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 36
+                            backend: root.backend
+                        }
+                    }
+
+                    Rectangle {
+                        visible: root.backend ? root.backend.hasBattery : false
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 40
+                        radius: st.radiusCard
+                        color: batteryMouse.containsMouse ? st.hover : st.glass
+                        border.width: st.borderWidth
+                        border.color: st.glassBorder
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 8
+                            spacing: 8
+
+                            Kirigami.Icon {
+                                Layout.preferredWidth: 16
+                                Layout.preferredHeight: 16
+                                source: root.backend && root.backend.charging ? "battery-good-charging-symbolic" : "battery-good-symbolic"
+                                isMask: true
+                                color: Kirigami.Theme.textColor
+                            }
 
                             PC3.Label {
-                                text: i18n("Power profile")
-                                font.pointSize: st.fontSmall
+                                Layout.fillWidth: true
+                                text: root.batterySummary()
+                                color: Kirigami.Theme.textColor
+                            }
+
+                            Kirigami.Icon {
+                                Layout.preferredWidth: 14
+                                Layout.preferredHeight: 14
+                                source: "go-next-symbolic"
+                                isMask: true
                                 color: st.textMuted
                             }
-
-                            PowerSelector {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 36
-                                backend: root.backend
-                            }
                         }
 
-                        Rectangle {
-                            visible: root.backend ? root.backend.hasBattery : false
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 40
-                            radius: st.radiusCard
-                            color: batteryMouse.containsMouse ? st.hover : st.glass
-                            border.width: st.borderWidth
-                            border.color: st.glassBorder
+                        MouseArea {
+                            id: batteryMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: root.section = "guc"
+                        }
+                    }
 
-                            RowLayout {
-                                anchors.fill: parent
-                                anchors.margins: 8
-                                spacing: 8
-
-                                Kirigami.Icon {
-                                    Layout.preferredWidth: 16
-                                    Layout.preferredHeight: 16
-                                    source: root.backend && root.backend.charging ? "battery-good-charging-symbolic" : "battery-good-symbolic"
-                                    isMask: true
-                                    color: Kirigami.Theme.textColor
-                                }
-
-                                PC3.Label {
-                                    Layout.fillWidth: true
-                                    text: root.batterySummary()
-                                    color: Kirigami.Theme.textColor
-                                }
-
-                                Kirigami.Icon {
-                                    Layout.preferredWidth: 14
-                                    Layout.preferredHeight: 14
-                                    source: "go-next-symbolic"
-                                    isMask: true
-                                    color: st.textMuted
-                                }
-                            }
-
-                            MouseArea {
-                                id: batteryMouse
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                onClicked: root.section = "guc"
+                    SliderRow {
+                        Layout.fillWidth: true
+                        iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+                        value: root.backend ? root.backend.volume : 0
+                        clickableIcon: true
+                        onMoved: v => {
+                            if (root.backend) {
+                                root.backend.setVolume(v)
                             }
                         }
-
-                        SliderRow {
-                            Layout.fillWidth: true
-                            iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
-                            value: root.backend ? root.backend.volume : 0
-                            clickableIcon: true
-                            onMoved: v => {
-                                if (root.backend) {
-                                    root.backend.setVolume(v)
-                                }
-                            }
-                            onIconClicked: {
-                                if (root.backend) {
-                                    root.backend.setMuted(!root.backend.muted)
-                                }
-                            }
-                        }
-
-                        SliderRow {
-                            visible: root.backend ? root.backend.brightnessAvailable : false
-                            Layout.fillWidth: true
-                            iconName: "display-brightness-symbolic"
-                            value: root.backend ? root.backend.brightness : 0
-                            onMoved: v => {
-                                if (root.backend) {
-                                    root.backend.setBrightness(v)
-                                }
+                        onIconClicked: {
+                            if (root.backend) {
+                                root.backend.setMuted(!root.backend.muted)
                             }
                         }
                     }
 
-                    Loader {
-                        id: homeStyleLoader
-                        visible: root.homeStyle !== "classic"
-                        active: root.homeStyle !== "classic"
+                    SliderRow {
+                        visible: root.backend ? root.backend.brightnessAvailable : false
                         Layout.fillWidth: true
-                        sourceComponent: root.homeStyle === "cards"
-                            ? homeCardsComponent
-                            : (root.homeStyle === "ring" ? homeRingComponent : null)
-                    }
-
-                    GridLayout {
-                        // Klasik stilde kutucuklar hızlı ayar ızgarasında; buradaki yalnız kartlar/halka için.
-                        visible: root.homeStyle !== "classic"
-                        Layout.fillWidth: true
-                        columns: 2
-                        columnSpacing: RoTokens.spaceSm
-                        rowSpacing: RoTokens.spaceSm
-
-                        StatusGrid {
-                            backend: root.backend
-                            onSectionRequested: id => root.section = id
+                        iconName: "display-brightness-symbolic"
+                        value: root.backend ? root.backend.brightness : 0
+                        onMoved: v => {
+                            if (root.backend) {
+                                root.backend.setBrightness(v)
+                            }
                         }
                     }
                 }
