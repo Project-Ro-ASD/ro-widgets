@@ -2,7 +2,7 @@
 %global ro_userunitdir %{_prefix}/lib/systemd/user
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.2.1}
+Version:        %{?ro_version}%{!?ro_version:0.3.0}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -93,6 +93,16 @@ cat plasma_applet_org.ro.controlcenter.lang >> plasma_applet_org.ro.launcher.lan
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Thu Dec 10 2026 Project Ro-ASD - 0.3.0-1
+- Ro Control Center: status pages (network, Bluetooth, audio, display, power,
+  keyboard) as quick settings tiles that open their own section with a slide
+  transition; tray icons open their section directly
+- Ro Control Center: home styles (Classic, Tiles, Ring) on the tray layout;
+  only the tiles scroll, the power row and sliders stay in place
+- Ro Control Center: Night Light toggle takes effect immediately
+- Ro Control Center: clipboard history is kept even when the KDE clipboard
+  item is not in the panel
+
 * Tue Dec 08 2026 Project Ro-ASD - 0.2.1-1
 - ro-launcher: opens and closes smoothly when Super is pressed repeatedly.
 
