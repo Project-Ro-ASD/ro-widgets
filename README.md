@@ -84,8 +84,8 @@ paketini gölgeler.
 
 - Tepsi düzeninin ana sayfası "Hızlı Ayarlar"dır. Widget ayarlarındaki "Ana sayfa stili" (`trayHomeStyle`)
   Classic (kutucuklar), Cards veya Ring olabilir; varsayılan Classic'tir.
-- Ana sayfanın altındaki "Durum ve Bildirimler" listesi Bildirimler, Diskler ve Aygıtlar, KDE Connect, Kasalar,
-  Ekran Yapılandırması ve Giriş Yöntemi sayfalarını açar.
+- Hızlı ayar kutucuklarının arasında Bildirimler, Diskler ve Aygıtlar, KDE Connect, Kasalar, Ekran
+  Yapılandırması ve Giriş Yöntemi kutucukları da vardır; dokununca kendi sayfalarını açarlar.
 - Sayfalar açılırken sağdan/soldan kayarak ve solarak girer; geri oku, Esc ve Backspace ana sayfaya döner.
 - Bildirimler: bildirim geçmişini, "Rahatsız etme" anahtarını ve tümünü temizlemeyi gösterir; bildirim ayarlarını
   Sistem Ayarları'nda açar.

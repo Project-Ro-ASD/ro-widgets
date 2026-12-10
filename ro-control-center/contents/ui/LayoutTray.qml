@@ -36,16 +36,6 @@ Item {
 
     readonly property var sectionList: ["", "ag", "bluetooth", "ses", "ekran", "guc", "pano", "klavye", "bildirim", "aygit", "kdeconnect", "kasa", "ekranyap", "girdi"]
 
-    // Ana sayfadaki durum ve bildirim listesi.
-    readonly property var statusRows: [
-        { section: "bildirim", label: i18n("Notifications"), icon: "notifications" },
-        { section: "aygit", label: i18n("Disks & Devices"), icon: "device-notifier" },
-        { section: "kdeconnect", label: i18n("KDE Connect"), icon: "kdeconnect" },
-        { section: "kasa", label: i18n("Vaults"), icon: "plasmavault" },
-        { section: "ekranyap", label: i18n("Display Configuration"), icon: "preferences-desktop-display-randr" },
-        { section: "girdi", label: i18n("Input Method"), icon: "input-keyboard-virtual" }
-    ]
-
     // Genel sekmesindeki pil özeti: "%64 · 0:52".
     function batterySummary() {
         if (!root.backend || !root.backend.hasBattery) {
@@ -180,12 +170,12 @@ Item {
                 id: homeScroll
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                // Popup yüksekliği seçilen ana sayfa yüksekliğinde kalsın; liste kaydırılarak görülür.
-                implicitHeight: root.homeStyle === "classic"
-                    ? homeTop.implicitHeight
-                    : (homeStyleLoader.item ? homeStyleLoader.item.implicitHeight : 0)
+                // Popup yüksekliği ana sayfanın tamamını alsın; çok küçük ekranlarda yine kaydırılabilir.
+                // İç boşluk da sayılmazsa içerik birkaç piksel taşar: alt sürgü kesilir, kaydırma çubuğu çıkar
+                implicitHeight: homeColumn.implicitHeight + topPadding + bottomPadding
                 contentWidth: availableWidth
                 PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
+                PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
                 ColumnLayout {
                     id: homeColumn
@@ -313,6 +303,11 @@ Item {
                                     }
                                 }
                             }
+
+                            StatusGrid {
+                                backend: root.backend
+                                onSectionRequested: id => root.section = id
+                            }
                         }
 
                         ColumnLayout {
@@ -418,68 +413,17 @@ Item {
                             : (root.homeStyle === "ring" ? homeRingComponent : null)
                     }
 
-                    ColumnLayout {
+                    GridLayout {
+                        // Klasik stilde kutucuklar hızlı ayar ızgarasında; buradaki yalnız kartlar/halka için.
+                        visible: root.homeStyle !== "classic"
                         Layout.fillWidth: true
-                        spacing: RoTokens.spaceSm
+                        columns: 2
+                        columnSpacing: RoTokens.spaceSm
+                        rowSpacing: RoTokens.spaceSm
 
-                        PC3.Label {
-                            text: i18n("Status and Notifications")
-                            font.pointSize: st.fontSmall
-                            color: st.textMuted
-                        }
-
-                        Repeater {
-                            model: root.statusRows
-
-                            delegate: Rectangle {
-                                required property var modelData
-
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 40
-                                radius: st.radiusCard
-                                color: rowMouse.containsMouse ? st.hover : st.glass
-                                border.width: st.borderWidth
-                                border.color: st.glassBorder
-
-                                Accessible.role: Accessible.Button
-                                Accessible.name: modelData.label
-                                Accessible.onPressAction: root.section = modelData.section
-
-                                RowLayout {
-                                    anchors.fill: parent
-                                    anchors.margins: 8
-                                    spacing: 8
-
-                                    Kirigami.Icon {
-                                        Layout.preferredWidth: 16
-                                        Layout.preferredHeight: 16
-                                        source: modelData.icon
-                                        isMask: true
-                                        color: Kirigami.Theme.textColor
-                                    }
-
-                                    PC3.Label {
-                                        Layout.fillWidth: true
-                                        text: modelData.label
-                                        color: Kirigami.Theme.textColor
-                                    }
-
-                                    Kirigami.Icon {
-                                        Layout.preferredWidth: 14
-                                        Layout.preferredHeight: 14
-                                        source: "go-next-symbolic"
-                                        isMask: true
-                                        color: st.textMuted
-                                    }
-                                }
-
-                                MouseArea {
-                                    id: rowMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    onClicked: root.section = modelData.section
-                                }
-                            }
+                        StatusGrid {
+                            backend: root.backend
+                            onSectionRequested: id => root.section = id
                         }
                     }
                 }

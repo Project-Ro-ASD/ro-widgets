@@ -342,10 +342,6 @@ msgstr ""
 msgid "Notifications"
 msgstr ""
 
-#: contents/ui/LayoutTray.qml:424
-msgid "Status and Notifications"
-msgstr ""
-
 #: contents/ui/ConfigGeneral.qml:64
 msgid "Cards"
 msgstr ""
