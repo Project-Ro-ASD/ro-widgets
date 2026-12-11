@@ -109,6 +109,20 @@ ColumnLayout {
             readonly property string specificPath: model.SpecificPath ?? ""
             readonly property string uuid: model.Uuid ?? ""
             readonly property int securityType: model.SecurityType ?? 0
+            // KDE'nin kablosuz simgeleri iki tonlu ve kilit rozetli; tek renge boyanınca bozuk görünüyor.
+            // Kablosuzda paneldeki tek renkli sinyal simgeleri kullanılır, kilit satırın sağında ayrıca var.
+            readonly property string signalIcon: {
+                if ((model.Type ?? -1) !== PlasmaNM.Enums.Wireless) {
+                    return model.ConnectionIcon ?? "network-wireless-symbolic";
+                }
+                const strength = model.Signal ?? 0;
+                const level = strength >= 80 ? "excellent"
+                    : strength >= 60 ? "good"
+                    : strength >= 40 ? "ok"
+                    : strength >= 20 ? "weak"
+                    : "none";
+                return "network-wireless-signal-" + level + "-symbolic";
+            }
             // KDE ConnectionItem: kayıtsız, kablosuz ve statik şifreli ağlarda satır içi şifre sorulur.
             readonly property bool staticPassword: securityType === PlasmaNM.Enums.StaticWep
                 || securityType === PlasmaNM.Enums.WpaPsk
@@ -148,7 +162,7 @@ ColumnLayout {
                     Kirigami.Icon {
                         Layout.preferredWidth: 16
                         Layout.preferredHeight: 16
-                        source: model.ConnectionIcon ?? "network-wireless-symbolic"
+                        source: netRow.signalIcon
                         isMask: true
                         color: Kirigami.Theme.textColor
                     }
