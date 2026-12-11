@@ -110,5 +110,7 @@ PlasmoidItem {
 
     fullRepresentation: CalendarPopup {
         shownDate: root.now
+        timeText: root.timeText
+        expanded: root.expanded
     }
 }

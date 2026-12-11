@@ -35,3 +35,23 @@ msgstr "Saat biçimi:"
 #: contents/ui/ConfigGeneral.qml:26
 msgid "Use locale format"
 msgstr "Yerel biçimi kullan"
+
+#: contents/ui/UpcomingCard.qml:141
+msgid "Upcoming"
+msgstr "Yaklaşan"
+
+#: contents/ui/UpcomingCard.qml:151
+msgid "+ Add event"
+msgstr "+ Etkinlik ekle"
+
+#: contents/ui/UpcomingCard.qml:157
+msgid "No events"
+msgstr "Etkinlik yok"
+
+#: contents/ui/CalendarPopup.qml:246
+msgid "Today"
+msgstr "Bugün"
+
+#: contents/ui/UpcomingCard.qml:79
+msgid "public holiday"
+msgstr "resmî tatil"

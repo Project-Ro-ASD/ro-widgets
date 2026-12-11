@@ -30,3 +30,23 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:26
 msgid "Use locale format"
 msgstr ""
+
+#: contents/ui/UpcomingCard.qml:141
+msgid "Upcoming"
+msgstr ""
+
+#: contents/ui/UpcomingCard.qml:151
+msgid "+ Add event"
+msgstr ""
+
+#: contents/ui/UpcomingCard.qml:157
+msgid "No events"
+msgstr ""
+
+#: contents/ui/CalendarPopup.qml:246
+msgid "Today"
+msgstr ""
+
+#: contents/ui/UpcomingCard.qml:79
+msgid "public holiday"
+msgstr ""

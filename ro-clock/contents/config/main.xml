@@ -26,5 +26,10 @@
       <label>Font point size</label>
       <default>13</default>
     </entry>
+    <!-- KDE sayısal saatle aynı anahtar: etkin takvim etkinlik eklentileri (virgülle ayrılmış kimlikler). -->
+    <entry name="enabledCalendarPlugins" type="StringList">
+      <label>Calendar event plugins</label>
+      <default>holidaysevents,pimevents</default>
+    </entry>
   </group>
 </kcfg>
