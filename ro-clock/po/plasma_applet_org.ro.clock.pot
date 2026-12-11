@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Project Ro-ASD
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.ro.clock\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents/ui/ConfigGeneral.qml:25
+msgid "12-hour"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:27
+msgid "24-hour"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:35
+msgid "Font family:"
+msgstr ""
+
+#: contents/config/config.qml:12
+msgid "General"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:21
+msgid "Time format:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:26
+msgid "Use locale format"
+msgstr ""

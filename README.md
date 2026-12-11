@@ -6,6 +6,7 @@ Ro Desktop'un Plasma widget'ları. Her üst düzey klasör bir Plasma widget pak
 |---|---|---|
 | `ro-launcher/` | `org.ro.launcher` | Ro panelinin uygulama başlatıcısı (Plasma Kickoff tabanlı) |
 | `ro-control-center/` | `org.ro.controlcenter` | Ro Control Center: panel tepsi simgeleri ve hızlı ayarlar popup'ı |
+| `ro-clock/` | `org.ro.clock` | Ro Saat: panel saati (12/24 saat, isteğe bağlı saniye) ve takvim popup'ı (yer tutucu) |
 
 ## Tema ile ilişki
 
