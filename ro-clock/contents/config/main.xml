@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+  <!-- KDE sayısal saatle aynı anahtarlar: panel ayarları bu widget'a kopyalanabilsin. -->
+  <group name="Appearance">
+    <entry name="use24hFormat" type="Int">
+      <label>Time format: 0 = 12-hour, 1 = locale, 2 = 24-hour</label>
+      <default>2</default>
+    </entry>
+    <entry name="showSeconds" type="Bool">
+      <label>Show seconds</label>
+      <default>false</default>
+    </entry>
+    <entry name="autoFontAndSize" type="Bool">
+      <label>Use the default font size scaled to the panel height</label>
+      <default>false</default>
+    </entry>
+    <entry name="fontFamily" type="String">
+      <label>Font family</label>
+      <default>Inter SemiBold</default>
+    </entry>
+    <entry name="fontSize" type="Int">
+      <label>Font point size</label>
+      <default>13</default>
+    </entry>
+    <!-- KDE sayısal saatle aynı anahtar: etkin takvim etkinlik eklentileri (virgülle ayrılmış kimlikler). -->
+    <entry name="enabledCalendarPlugins" type="StringList">
+      <label>Calendar event plugins</label>
+      <default>holidaysevents,pimevents</default>
+    </entry>
+  </group>
+</kcfg>

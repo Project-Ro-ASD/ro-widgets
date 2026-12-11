@@ -1,0 +1,7 @@
+singleton RoTokens 1.0 RoTokens.qml
+Style 1.0 Style.qml
+CalendarPopup 1.0 CalendarPopup.qml
+MonthGrid 1.0 MonthGrid.qml
+UpcomingCard 1.0 UpcomingCard.qml
+ConfigGeneral 1.0 ConfigGeneral.qml
+main 1.0 main.qml

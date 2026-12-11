@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.ro.clock",
+        "Name": "Ro Clock",
+        "Name[tr]": "Ro Saat",
+        "Description": "Panel clock of Ro Desktop",
+        "Description[tr]": "Ro Masaüstü panel saati",
+        "Icon": "preferences-system-time",
+        "Authors": [
+            {
+                "Name": "Project Ro-ASD"
+            }
+        ],
+        "License": "GPL-3.0-or-later",
+        "Version": "0.3.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
