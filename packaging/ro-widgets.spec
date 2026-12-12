@@ -114,6 +114,15 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
   the drive off; quick section changes no longer leave a page half-animated
 - Ro Clock: optional date line in the panel, automatic or fixed font size,
   seconds and first day of the week settings
+- Ro Control Center: in the Classic and Panel layouts a tray icon opens its
+  own tab; the edit pencil shows only on the classic home page; failed mount
+  or safe removal shows KDE's reason; Night Light turns back on after Ro
+  paused it; no "Battery health 0%" for batteries without that data; a
+  plugged-in battery says Fully Charged or Not Charging; no error while the
+  keyboard layout is unknown
+- Ro Control Center (Turkish): the theme tile says "Koyu renk" / "Açık renk"
+- Ro Clock: the font settings apply again, and the panel clock catches up
+  within seconds after resume from suspend
 - Translations for the new strings
 
 * Sat Dec 12 2026 Project Ro-ASD - 0.6.5-1
