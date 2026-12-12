@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Redigér hurtigindstillinger"
 
-msgid "Quick Settings tiles"
-msgstr "Felter i hurtigindstillinger"
-
-msgid "Tiles:"
-msgstr "Felter:"
-
-msgid "Move up"
-msgstr "Flyt op"
-
-msgid "Move down"
-msgstr "Flyt ned"
-
-msgid "Default order"
-msgstr "Standardrækkefølge"
-
 msgid "Drag tiles to reorder them."
 msgstr "Træk felterne for at ændre rækkefølgen."
 

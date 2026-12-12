@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Editar definições rápidas"
 
-msgid "Quick Settings tiles"
-msgstr "Mosaicos das definições rápidas"
-
-msgid "Tiles:"
-msgstr "Mosaicos:"
-
-msgid "Move up"
-msgstr "Mover para cima"
-
-msgid "Move down"
-msgstr "Mover para baixo"
-
-msgid "Default order"
-msgstr "Ordem predefinida"
-
 msgid "Drag tiles to reorder them."
 msgstr "Arraste os mosaicos para os reordenar."
 

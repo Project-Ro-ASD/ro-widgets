@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Redigera snabbinställningar"
 
-msgid "Quick Settings tiles"
-msgstr "Snabbinställningarnas rutor"
-
-msgid "Tiles:"
-msgstr "Rutor:"
-
-msgid "Move up"
-msgstr "Flytta upp"
-
-msgid "Move down"
-msgstr "Flytta ner"
-
-msgid "Default order"
-msgstr "Standardordning"
-
 msgid "Drag tiles to reorder them."
 msgstr "Dra rutorna för att ordna om dem."
 

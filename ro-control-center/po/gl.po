@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Editar a configuración rápida"
 
-msgid "Quick Settings tiles"
-msgstr "Teselas da configuración rápida"
-
-msgid "Tiles:"
-msgstr "Teselas:"
-
-msgid "Move up"
-msgstr "Subir"
-
-msgid "Move down"
-msgstr "Baixar"
-
-msgid "Default order"
-msgstr "Orde predeterminada"
-
 msgid "Drag tiles to reorder them."
 msgstr "Arrastre as teselas para reordenalas."
 

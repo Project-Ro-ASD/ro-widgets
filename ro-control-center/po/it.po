@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Modifica impostazioni rapide"
 
-msgid "Quick Settings tiles"
-msgstr "Riquadri delle impostazioni rapide"
-
-msgid "Tiles:"
-msgstr "Riquadri:"
-
-msgid "Move up"
-msgstr "Sposta in alto"
-
-msgid "Move down"
-msgstr "Sposta in basso"
-
-msgid "Default order"
-msgstr "Ordine predefinito"
-
 msgid "Drag tiles to reorder them."
 msgstr "Trascina i riquadri per riordinarli."
 

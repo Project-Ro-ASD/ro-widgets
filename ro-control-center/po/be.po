@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Змяніць хуткія налады"
 
-msgid "Quick Settings tiles"
-msgstr "Пліткі хуткіх наладаў"
-
-msgid "Tiles:"
-msgstr "Пліткі:"
-
-msgid "Move up"
-msgstr "Уверх"
-
-msgid "Move down"
-msgstr "Уніз"
-
-msgid "Default order"
-msgstr "Прадвызначаны парадак"
-
 msgid "Drag tiles to reorder them."
 msgstr "Перацягніце пліткі, каб змяніць парадак."
 

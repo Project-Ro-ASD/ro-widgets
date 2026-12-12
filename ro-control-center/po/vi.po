@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Sửa thiết lập nhanh"
 
-msgid "Quick Settings tiles"
-msgstr "Ô thiết lập nhanh"
-
-msgid "Tiles:"
-msgstr "Ô:"
-
-msgid "Move up"
-msgstr "Chuyển lên"
-
-msgid "Move down"
-msgstr "Chuyển xuống"
-
-msgid "Default order"
-msgstr "Thứ tự mặc định"
-
 msgid "Drag tiles to reorder them."
 msgstr "Kéo các ô để sắp xếp lại."
 

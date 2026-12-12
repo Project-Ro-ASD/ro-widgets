@@ -349,21 +349,6 @@ msgstr "Ana sayfa stili:"
 msgid "Edit Quick Settings"
 msgstr "Hızlı Ayarları düzenle"
 
-msgid "Quick Settings tiles"
-msgstr "Hızlı Ayarlar kutucukları"
-
-msgid "Tiles:"
-msgstr "Kutucuklar:"
-
-msgid "Move up"
-msgstr "Yukarı taşı"
-
-msgid "Move down"
-msgstr "Aşağı taşı"
-
-msgid "Default order"
-msgstr "Varsayılan sıra"
-
 msgid "Drag tiles to reorder them."
 msgstr "Sıralamak için kutucukları sürükleyin."
 

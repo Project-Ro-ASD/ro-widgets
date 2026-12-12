@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Kiirseadistuste muutmine"
 
-msgid "Quick Settings tiles"
-msgstr "Kiirseadistuste paanid"
-
-msgid "Tiles:"
-msgstr "Paanid:"
-
-msgid "Move up"
-msgstr "Liiguta üles"
-
-msgid "Move down"
-msgstr "Liiguta alla"
-
-msgid "Default order"
-msgstr "Vaikimisi järjestus"
-
 msgid "Drag tiles to reorder them."
 msgstr "Lohista paane järjestuse muutmiseks."
 

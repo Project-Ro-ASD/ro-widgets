@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Edytuj szybkie ustawienia"
 
-msgid "Quick Settings tiles"
-msgstr "Kafelki szybkich ustawień"
-
-msgid "Tiles:"
-msgstr "Kafelki:"
-
-msgid "Move up"
-msgstr "Przesuń w górę"
-
-msgid "Move down"
-msgstr "Przesuń w dół"
-
-msgid "Default order"
-msgstr "Domyślna kolejność"
-
 msgid "Drag tiles to reorder them."
 msgstr "Przeciągnij kafelki, aby zmienić kolejność."
 

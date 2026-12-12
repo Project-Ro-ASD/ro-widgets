@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "クイック設定を編集"
 
-msgid "Quick Settings tiles"
-msgstr "クイック設定のタイル"
-
-msgid "Tiles:"
-msgstr "タイル:"
-
-msgid "Move up"
-msgstr "上へ移動"
-
-msgid "Move down"
-msgstr "下へ移動"
-
-msgid "Default order"
-msgstr "既定の順序"
-
 msgid "Drag tiles to reorder them."
 msgstr "タイルをドラッグして並べ替えます。"
 

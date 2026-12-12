@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Taisyti sparčiuosius nustatymus"
 
-msgid "Quick Settings tiles"
-msgstr "Sparčiųjų nustatymų plytelės"
-
-msgid "Tiles:"
-msgstr "Plytelės:"
-
-msgid "Move up"
-msgstr "Perkelti aukštyn"
-
-msgid "Move down"
-msgstr "Perkelti žemyn"
-
-msgid "Default order"
-msgstr "Numatytoji tvarka"
-
 msgid "Drag tiles to reorder them."
 msgstr "Tempkite plyteles, kad pakeistumėte tvarką."
 

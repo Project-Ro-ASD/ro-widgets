@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Sunting Pengaturan Cepat"
 
-msgid "Quick Settings tiles"
-msgstr "Ubin pengaturan cepat"
-
-msgid "Tiles:"
-msgstr "Ubin:"
-
-msgid "Move up"
-msgstr "Pindah ke atas"
-
-msgid "Move down"
-msgstr "Pindah ke bawah"
-
-msgid "Default order"
-msgstr "Urutan bawaan"
-
 msgid "Drag tiles to reorder them."
 msgstr "Seret ubin untuk mengurutkan ulang."
 

@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Rediger snøggval"
 
-msgid "Quick Settings tiles"
-msgstr "Fliser i snøggval"
-
-msgid "Tiles:"
-msgstr "Fliser:"
-
-msgid "Move up"
-msgstr "Flytt opp"
-
-msgid "Move down"
-msgstr "Flytt ned"
-
-msgid "Default order"
-msgstr "Standard rekkjefølgje"
-
 msgid "Drag tiles to reorder them."
 msgstr "Dra flisene for å endra rekkjefølgja."
 

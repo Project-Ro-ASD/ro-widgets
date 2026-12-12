@@ -344,21 +344,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr ""
 
-msgid "Quick Settings tiles"
-msgstr ""
-
-msgid "Tiles:"
-msgstr ""
-
-msgid "Move up"
-msgstr ""
-
-msgid "Move down"
-msgstr ""
-
-msgid "Default order"
-msgstr ""
-
 msgid "Drag tiles to reorder them."
 msgstr ""
 

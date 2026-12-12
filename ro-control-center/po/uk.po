@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Змінити швидкі налаштування"
 
-msgid "Quick Settings tiles"
-msgstr "Плитки швидких налаштувань"
-
-msgid "Tiles:"
-msgstr "Плитки:"
-
-msgid "Move up"
-msgstr "Вгору"
-
-msgid "Move down"
-msgstr "Вниз"
-
-msgid "Default order"
-msgstr "Типовий порядок"
-
 msgid "Drag tiles to reorder them."
 msgstr "Перетягніть плитки, щоб змінити порядок."
 

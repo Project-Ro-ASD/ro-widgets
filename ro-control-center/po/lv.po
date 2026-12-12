@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Rediģēt ātros iestatījumus"
 
-msgid "Quick Settings tiles"
-msgstr "Ātro iestatījumu flīzes"
-
-msgid "Tiles:"
-msgstr "Flīzes:"
-
-msgid "Move up"
-msgstr "Pārvietot augšup"
-
-msgid "Move down"
-msgstr "Pārvietot lejup"
-
-msgid "Default order"
-msgstr "Noklusējuma secība"
-
 msgid "Drag tiles to reorder them."
 msgstr "Velciet flīzes, lai mainītu secību."
 
