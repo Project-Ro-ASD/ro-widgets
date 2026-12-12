@@ -66,6 +66,21 @@ PlasmoidItem {
         onTriggered: root.refresh()
     }
 
+    // Uykuda geçen süre tek atımlık zamanlayıcıya sayılmaz; duvar saati gösterilen dakikadan
+    // ayrılırsa uyanıştan en geç birkaç saniye sonra tazelenir.
+    Timer {
+        running: !Plasmoid.configuration.showSeconds
+        repeat: true
+        interval: 5000
+        onTriggered: {
+            const date = new Date();
+            if (date.getMinutes() !== root.now.getMinutes() || date.getHours() !== root.now.getHours()
+                    || date.getDate() !== root.now.getDate()) {
+                root.refresh();
+            }
+        }
+    }
+
     // Askıya alma/uyanma sonrası gecikmiş zamanlayıcı hemen tetiklenir ve saat doğru zamana döner;
     // panel ya da popup durumu değişince de beklemeden tazelenir.
     onExpandedChanged: root.refresh()

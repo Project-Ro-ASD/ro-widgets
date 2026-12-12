@@ -351,7 +351,7 @@ ColumnLayout {
                         && root.backend.remainingMsec === 0
                         && modelData.chargeState === 2
                     readonly property bool healthVisible: modelData.isPowerSupply
-                        && modelData.capacity !== ""
+                        && modelData.capacity > 0
                         && !batteryRow.isBroken
 
                     RowLayout {

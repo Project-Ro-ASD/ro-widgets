@@ -165,8 +165,12 @@ Item {
         case "ekran":
             return Math.round(root.backend.brightness * 100) + "%";
         case "guc":
+            // Fiş takılı ama şarj olmuyorsa KDE pil simgesi gibi "dolu" ya da "şarj olmuyor" der.
             return root.backend.batteryPercent + "% · "
-                + (root.backend.charging ? i18n("Charging") : i18n("Discharging"));
+                + (root.backend.charging ? i18n("Charging")
+                    : !root.backend.pluggedIn ? i18n("Discharging")
+                    : root.backend.batteryPercent >= 100 ? i18nd("plasma_applet_org.kde.plasma.battery", "Fully Charged")
+                    : i18nd("plasma_applet_org.kde.plasma.battery", "Not Charging"));
         case "klavye":
             return i18n("Keyboard Layout") + " · " + root.backend.currentLayoutShortName;
         case "pano":

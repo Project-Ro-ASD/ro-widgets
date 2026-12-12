@@ -231,7 +231,7 @@ Item {
                                 Layout.preferredHeight: 52
                                 iconName: "input-keyboard-symbolic"
                                 label: i18n("Keyboard Layout")
-                                status: root.backend && root.backend.keyboardLayouts.length > root.backend.currentLayout
+                                status: root.backend && root.backend.currentLayout >= 0 && root.backend.keyboardLayouts.length > root.backend.currentLayout
                                     ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
                                     : ""
                                 hasDetails: true

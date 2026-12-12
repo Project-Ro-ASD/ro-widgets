@@ -41,6 +41,8 @@ PlasmoidItem {
     function activateSection(id) {
         if (!root.expanded) {
             root._openedFromIcon = true;
+            // Aynı simgeye yeniden basınca da değişiklik sinyali gelsin; sekmeli düzenler elle değişmiş olabilir.
+            root.currentSection = "";
             root.currentSection = id;
             root.expanded = true;
         } else if (root.currentSection === id) {
@@ -93,7 +95,15 @@ PlasmoidItem {
                     if (loader.trayLayout) {
                         item.section = root.currentSection
                         item.footer = Qt.binding(() => root.trayFooter)
+                    } else {
+                        loader.showTab(root.currentSection)
                     }
+                }
+            }
+            // Klasik ve Panel düzeni bölümü sekme olarak gösterir; düzende olmayan bölümde sekme değişmez.
+            function showTab(id) {
+                if (!loader.trayLayout && loader.item && id !== "" && loader.item.pageList.indexOf(id) !== -1) {
+                    loader.item.currentTab = id;
                 }
             }
             onTrayLayoutChanged: {
@@ -109,6 +119,7 @@ PlasmoidItem {
                     if (loader.trayLayout && loader.item && loader.item.section !== root.currentSection) {
                         loader.item.section = root.currentSection;
                     }
+                    loader.showTab(root.currentSection);
                 }
             }
 
