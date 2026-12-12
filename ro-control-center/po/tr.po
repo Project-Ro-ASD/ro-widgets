@@ -94,7 +94,7 @@ msgstr "Geçerli Giriş Yöntemi"
 #: contents/ui/LayoutRo.qml:177 contents/ui/LayoutSideTabs.qml:261
 #: contents/ui/LayoutTray.qml:274
 msgid "Dark"
-msgstr "Koyu"
+msgstr "Koyu renk"
 
 #: contents/ui/DisplayPage.qml:173 contents/ui/HomeCards.qml:231
 #: contents/ui/HomeRing.qml:353 contents/ui/LayoutRo.qml:176
@@ -160,7 +160,7 @@ msgstr "Düzen:"
 #: contents/ui/LayoutRo.qml:177 contents/ui/LayoutSideTabs.qml:261
 #: contents/ui/LayoutTray.qml:274
 msgid "Light"
-msgstr "Açık"
+msgstr "Açık renk"
 
 #: contents/ui/ConfigGeneral.qml:73 contents/ui/LayoutRo.qml:30
 #: contents/ui/LayoutSideTabs.qml:28
