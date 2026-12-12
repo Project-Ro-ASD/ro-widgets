@@ -1,5 +1,8 @@
 # systemd kullanıcı birimleri klasörü; systemd-rpm-macros'a bağımlı olmamak için elle tanımlı (CI konteynerinde yok)
 %global ro_userunitdir %{_prefix}/lib/systemd/user
+# QML files keep their build time: with the default clamp every build of a day gets the same mtime and
+# plasmashell keeps running the old compiled QML from ~/.cache/plasmashell/qmlcache after an update.
+%global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
 Version:        %{?ro_version}%{!?ro_version:0.6.0}
