@@ -2,7 +2,7 @@
 %global ro_userunitdir %{_prefix}/lib/systemd/user
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.4.1}
+Version:        %{?ro_version}%{!?ro_version:0.5.0}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -96,6 +96,11 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.5.0-1
+- Ro Control Center can live inside the Ro system tray (TEP-15 unified
+  tray): it is a notification-area plasmoid, and the Classic, Tiles and Ring
+  home pages show the tray's "Diğer uygulamalar" section at the bottom
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.4.1-1
 - Ro Control Center: Tiles home gains an Airplane Mode tile and leaves no
   empty cell; Ring home dims the unselected arc
