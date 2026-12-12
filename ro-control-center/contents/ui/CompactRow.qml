@@ -45,7 +45,9 @@ Item {
         return (configured !== undefined && configured !== null) ? configured : root.allItemIds;
     }
 
-    readonly property var visibleItems: root.allItemIds.filter(id => root.configuredItems.indexOf(id) !== -1 && root.isAvailable(id))
+    // Simgeler kullanıcının sırasıyla (trayItems; Hızlı Ayarlar düzenleme kipinde sürüklenerek değişir)
+    readonly property var visibleItems: root.configuredItems
+        .filter((id, index, list) => root.allItemIds.indexOf(id) !== -1 && list.indexOf(id) === index && root.isAvailable(id))
 
     implicitWidth: loader.item ? loader.item.implicitWidth : 0
     implicitHeight: loader.item ? loader.item.implicitHeight : 0

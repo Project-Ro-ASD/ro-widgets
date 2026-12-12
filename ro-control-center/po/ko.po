@@ -393,3 +393,12 @@ msgstr "설정"
 
 msgid "Done"
 msgstr "완료"
+
+msgid "Panel icons"
+msgstr "패널 아이콘"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "아이콘을 끌어서 패널에서의 순서를 바꾸십시오."
+
+msgid "Hidden icons"
+msgstr "숨긴 아이콘"

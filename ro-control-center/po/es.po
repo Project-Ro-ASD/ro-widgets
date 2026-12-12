@@ -393,3 +393,12 @@ msgstr "Ajustes"
 
 msgid "Done"
 msgstr "Hecho"
+
+msgid "Panel icons"
+msgstr "Iconos del panel"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Arrastre los iconos para cambiar su orden en el panel."
+
+msgid "Hidden icons"
+msgstr "Iconos ocultos"

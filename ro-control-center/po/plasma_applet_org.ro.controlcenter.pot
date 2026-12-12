@@ -384,3 +384,12 @@ msgstr ""
 
 msgid "Done"
 msgstr ""
+
+msgid "Panel icons"
+msgstr ""
+
+msgid "Drag icons to change their order in the panel."
+msgstr ""
+
+msgid "Hidden icons"
+msgstr ""

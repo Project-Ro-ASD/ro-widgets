@@ -393,3 +393,12 @@ msgstr "Iestatījumi"
 
 msgid "Done"
 msgstr "Gatavs"
+
+msgid "Panel icons"
+msgstr "Paneļa ikonas"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Velciet ikonas, lai mainītu to secību panelī."
+
+msgid "Hidden icons"
+msgstr "Slēptās ikonas"

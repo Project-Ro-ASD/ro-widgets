@@ -393,3 +393,12 @@ msgstr "Innstillingar"
 
 msgid "Done"
 msgstr "Ferdig"
+
+msgid "Panel icons"
+msgstr "Panelikon"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Dra ikona for å endra rekkjefølgja i panelet."
+
+msgid "Hidden icons"
+msgstr "Gøymde ikon"

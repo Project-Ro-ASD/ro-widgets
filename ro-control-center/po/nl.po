@@ -393,3 +393,12 @@ msgstr "Instellingen"
 
 msgid "Done"
 msgstr "Gereed"
+
+msgid "Panel icons"
+msgstr "Paneelpictogrammen"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Sleep pictogrammen om hun volgorde in het paneel te wijzigen."
+
+msgid "Hidden icons"
+msgstr "Verborgen pictogrammen"

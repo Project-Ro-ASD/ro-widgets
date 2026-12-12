@@ -393,3 +393,12 @@ msgstr "設定"
 
 msgid "Done"
 msgstr "完成"
+
+msgid "Panel icons"
+msgstr "面板圖示"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "拖曳圖示以變更其在面板中的順序。"
+
+msgid "Hidden icons"
+msgstr "已隱藏的圖示"

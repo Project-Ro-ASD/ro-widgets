@@ -393,3 +393,12 @@ msgstr "Параметри"
 
 msgid "Done"
 msgstr "Готово"
+
+msgid "Panel icons"
+msgstr "Піктограми на панелі"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Перетягніть піктограми, щоб змінити їхній порядок на панелі."
+
+msgid "Hidden icons"
+msgstr "Приховані піктограми"

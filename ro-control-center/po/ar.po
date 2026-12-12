@@ -393,3 +393,12 @@ msgstr "الإعدادات"
 
 msgid "Done"
 msgstr "تمّ"
+
+msgid "Panel icons"
+msgstr "أيقونات اللوحة"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "اسحب الأيقونات لتغيير ترتيبها في اللوحة."
+
+msgid "Hidden icons"
+msgstr "الأيقونات المخفية"

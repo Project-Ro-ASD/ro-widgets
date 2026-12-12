@@ -393,3 +393,12 @@ msgstr "Ρυθμίσεις"
 
 msgid "Done"
 msgstr "Τέλος"
+
+msgid "Panel icons"
+msgstr "Εικονίδια πίνακα"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Σύρετε τα εικονίδια για να αλλάξετε τη σειρά τους στον πίνακα."
+
+msgid "Hidden icons"
+msgstr "Κρυφά εικονίδια"

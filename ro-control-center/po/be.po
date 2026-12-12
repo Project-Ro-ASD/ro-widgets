@@ -393,3 +393,12 @@ msgstr "Налады"
 
 msgid "Done"
 msgstr "Гатова"
+
+msgid "Panel icons"
+msgstr "Значкі на панэлі"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Перацягніце значкі, каб змяніць іх парадак на панэлі."
+
+msgid "Hidden icons"
+msgstr "Схаваныя значкі"
