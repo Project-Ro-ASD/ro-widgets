@@ -17,6 +17,8 @@ Item {
 
     // Durum NormalPage.powerOverlayVisible'da; bu bileşen sadece istek sinyali yollar
     property bool open: false
+    // Klavyeyle seçili düğme (NormalPage.powerKbdIndex); -1: seçim yok
+    property int kbdIndex: -1
     signal toggleRequested()
     signal closeRequested()
 
@@ -28,6 +30,15 @@ Item {
 
     Sessions.SessionManagement {
         id: session
+    }
+
+    function activate(index) {
+        for (const cap of capsuleGrid.children) {
+            if (cap.capIndex === index && cap.enabled) {
+                cap.triggered();
+                return;
+            }
+        }
     }
 
     function run(callback) {
@@ -93,6 +104,7 @@ Item {
         MouseArea { anchors.fill: parent }
 
         GridLayout {
+            id: capsuleGrid
             anchors.fill: parent
             anchors.margins: 8
             columns: 3
@@ -104,6 +116,8 @@ Item {
                 id: cap
                 property string label: ""
                 property string iconSource: ""
+                property int capIndex: -1
+                readonly property bool kbdFocused: root.open && root.kbdIndex === capIndex
                 signal triggered()
 
                 Layout.fillWidth: true
@@ -113,8 +127,9 @@ Item {
                 // Hover belirgin nötr ton ve çok küçük büyüme (kategori penceresi düğmeleriyle aynı); vurgu rengi
                 // yalnızca basılıyken. Zemin (%7,5) ile hover (%8) arasındaki fark gözle seçilmiyordu.
                 color: capMouse.pressed ? root.st.accentSoft : (capMouse.containsMouse ? root.st.pressed : root.st.glassRaised)
-                border.color: capMouse.pressed ? root.st.accentBorder : (capMouse.containsMouse ? root.st.borderStrong : "transparent")
-                border.width: root.st.borderWidth
+                border.color: cap.kbdFocused ? Kirigami.Theme.highlightColor
+                    : (capMouse.pressed ? root.st.accentBorder : (capMouse.containsMouse ? root.st.borderStrong : "transparent"))
+                border.width: cap.kbdFocused ? 2 : root.st.borderWidth
                 scale: capMouse.pressed ? 0.98 : (capMouse.containsMouse ? 1.03 : 1.0)
 
                 Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -148,36 +163,42 @@ Item {
 
             PowerCapsule {
                 label: i18nd("libkicker", "Lock")
+                capIndex: 0
                 iconSource: "system-lock-screen"
                 enabled: session.canLock
                 onTriggered: root.run(() => session.lock())
             }
             PowerCapsule {
                 label: i18nd("libkicker", "Log Out")
+                capIndex: 1
                 iconSource: "system-log-out"
                 enabled: session.canLogout
                 onTriggered: root.run(() => session.requestLogout())
             }
             PowerCapsule {
                 label: i18nd("libkicker", "Switch User")
+                capIndex: 2
                 iconSource: "system-switch-user"
                 enabled: session.canSwitchUser
                 onTriggered: root.run(() => session.switchUser())
             }
             PowerCapsule {
                 label: i18ndc("libkicker", "Suspend to RAM", "Sleep")
+                capIndex: 3
                 iconSource: "system-suspend"
                 enabled: session.canSuspend
                 onTriggered: root.run(() => session.suspend())
             }
             PowerCapsule {
                 label: i18nd("libkicker", "Restart")
+                capIndex: 4
                 iconSource: "system-reboot"
                 enabled: session.canReboot
                 onTriggered: root.run(() => session.requestReboot())
             }
             PowerCapsule {
                 label: i18nd("libkicker", "Shut Down")
+                capIndex: 5
                 iconSource: "system-shutdown"
                 enabled: session.canShutdown
                 onTriggered: root.run(() => session.requestShutdown())
