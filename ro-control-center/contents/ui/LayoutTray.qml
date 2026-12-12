@@ -187,9 +187,8 @@ Item {
 
                     ColumnLayout {
                         id: homeColumn
-                        // Kaydırma çubuğu satırların üstüne binmesin: görünürken onun ve bir boşluğun genişliği kadar dar
-                        width: homeScroll.availableWidth
-                            - (homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0)
+                        // Çubuğun yerini ScrollView zaten ayırır (availableWidth); satırlarla çubuk arasında bir boşluk kalsın
+                        width: homeScroll.availableWidth - (homeScroll.effectiveScrollBarWidth > 0 ? RoTokens.spaceSm : 0)
                         spacing: RoTokens.spaceMd
 
                         GridLayout {
@@ -354,6 +353,8 @@ Item {
                     id: homeFixed
                     visible: root.homeStyle === "classic"
                     Layout.fillWidth: true
+                    // Kaydırma çubuğu görünürken alttaki satırlar da kutucuklar kadar daralır; sağ kenarlar hizalı kalır.
+                    Layout.rightMargin: homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0
                     spacing: RoTokens.spaceMd
 
                     ColumnLayout {
