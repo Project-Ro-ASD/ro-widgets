@@ -80,7 +80,7 @@ Item {
 
     Kirigami.Theme.inherit: true
 
-    function performDrag(handler, delegateItem, iconItem, url) {
+    function performDrag(handler, delegateItem, iconItem, url, appId = "") {
         if (!kickoff?.dragSource) return;
 
         if (!handler.active) {
@@ -96,7 +96,8 @@ Item {
                 kickoff.dragSource.sourceItem = delegateItem;
                 kickoff.dragSource.Drag.imageSource = result.url;
                 kickoff.dragSource.Drag.mimeData = {
-                    "text/uri-list": [url]
+                    "text/uri-list": [url],
+                    "application/x-ro-launcher-app": appId || url
                 };
                 kickoff.dragSource.Drag.active = handler.active;
             });
@@ -115,16 +116,394 @@ Item {
 
     //BEGIN Arama klavye gezinmesi (Header'daki arama çubuğundan çağrılır)
     function moveSearchSelection(delta) {
-        if (!root.isSearching || directSearchView.count === 0) return;
-        const next = Math.max(0, Math.min(directSearchView.count - 1, directSearchView.currentIndex + delta));
-        directSearchView.currentIndex = next;
-        directSearchView.positionViewAtIndex(next, ListView.Contain);
+        if (root.isSearching) {
+            if (directSearchView.count === 0) return;
+            const next = Math.max(0, Math.min(directSearchView.count - 1, directSearchView.currentIndex + delta));
+            directSearchView.currentIndex = next;
+            directSearchView.positionViewAtIndex(next, ListView.Contain);
+            return;
+        }
+        if (delta > 0 && !root.useClassicView) {
+            root.focusFirstSection();
+        }
     }
 
     function activateSearchResult() {
         if (!root.isSearching || directSearchView.count === 0) return;
         const index = directSearchView.currentIndex >= 0 ? directSearchView.currentIndex : 0;
         root.launch(directSearchView.model, index);
+    }
+    //END
+
+    //BEGIN Modern Mod klavye gezinmesi
+    property bool kbdActive: false
+    // "search", "fav", "cat", "allApps", "power"
+    property string kbdSection: "search"
+    property int kbdFavIndex: 0
+    property int kbdCatIndex: 0
+    // -1: kategori başlığı, >= 0: kategori içi uygulama dizini
+    property int kbdCatItemIndex: -1
+    property int kbdAllAppsIndex: 0
+
+    function activeAllAppsGrid() {
+        if (root.currentTab === 1) return mostUsedGrid;
+        if (root.currentTab === 2) return recentGrid;
+        return allAppsGrid;
+    }
+
+    function hasCategories() {
+        return root.categoriesEnabled && (kickoff.categoryStore?.categories?.length ?? 0) > 0;
+    }
+
+    function categoryVisibleAppCount(catIdx) {
+        const card = catRepeater.itemAt(catIdx);
+        if (!card || card.collapsed) return 0;
+        return card.showAll ? card.appCount : Math.min(card.appCount, 2 * card.columns);
+    }
+
+    function ensureHomeItemVisible(item) {
+        if (!item || !homeFlick.contentItem) return;
+        const pos = item.mapToItem(homeFlick.contentItem, 0, 0);
+        const pad = 8;
+        if (pos.y - pad < homeFlick.contentY) {
+            homeFlick.contentY = Math.max(0, pos.y - pad);
+        } else if (pos.y + item.height + pad > homeFlick.contentY + homeFlick.height) {
+            const maxY = Math.max(0, homeFlick.contentHeight - homeFlick.height);
+            homeFlick.contentY = Math.min(maxY, pos.y + item.height + pad - homeFlick.height);
+        }
+    }
+
+    function scrollKbdFocusIntoView() {
+        if (!root.kbdActive) return;
+        if (root.kbdSection === "fav") {
+            const item = homeFavoritesGrid.itemAtIndex(root.kbdFavIndex);
+            if (item) ensureHomeItemVisible(item);
+        } else if (root.kbdSection === "cat") {
+            const card = catRepeater.itemAt(root.kbdCatIndex);
+            if (!card) return;
+            if (root.kbdCatItemIndex < 0) {
+                ensureHomeItemVisible(card);
+            } else {
+                const appItem = card.gridItemAt(root.kbdCatItemIndex);
+                if (appItem) ensureHomeItemVisible(appItem);
+            }
+        } else if (root.kbdSection === "allApps") {
+            const grid = activeAllAppsGrid();
+            if (grid && grid.count > 0) {
+                grid.currentIndex = root.kbdAllAppsIndex;
+                grid.positionViewAtIndex(root.kbdAllAppsIndex, GridView.Contain);
+            }
+        }
+    }
+
+    function enterHomeSection(section, index = 0, catItemIndex = -1) {
+        root.subPagesActive = false;
+        root.manualClosed = true;
+        root.kbdActive = true;
+        root.kbdSection = section;
+        if (section === "fav") {
+            root.kbdFavIndex = Math.max(0, Math.min(homeFavoritesGrid.count - 1, index));
+        } else if (section === "cat") {
+            const maxCat = (kickoff.categoryStore?.categories?.length ?? 1) - 1;
+            root.kbdCatIndex = Math.max(0, Math.min(maxCat, index));
+            root.kbdCatItemIndex = catItemIndex;
+        }
+        root.forceActiveFocus();
+        Qt.callLater(root.scrollKbdFocusIntoView);
+    }
+
+    function enterAllAppsSection(index = 0) {
+        root.openSubPages();
+        root.kbdActive = true;
+        root.kbdSection = "allApps";
+        const grid = activeAllAppsGrid();
+        const maxIdx = Math.max(0, (grid?.count ?? 1) - 1);
+        root.kbdAllAppsIndex = Math.max(0, Math.min(maxIdx, index));
+        root.forceActiveFocus();
+        Qt.callLater(root.scrollKbdFocusIntoView);
+    }
+
+    function enterPowerSection() {
+        root.kbdActive = true;
+        root.kbdSection = "power";
+        root.forceActiveFocus();
+    }
+
+    function enterSearchSection() {
+        root.kbdActive = false;
+        root.kbdSection = "search";
+        if (kickoff?.searchField) {
+            kickoff.searchField.forceActiveFocus();
+        }
+    }
+
+    function focusFirstSection() {
+        if (root.isExpanded) {
+            const grid = activeAllAppsGrid();
+            if (grid && grid.count > 0) {
+                enterAllAppsSection(0);
+            } else {
+                enterPowerSection();
+            }
+            return;
+        }
+        if (homeFavoritesGrid.count > 0) {
+            enterHomeSection("fav", 0);
+        } else if (hasCategories()) {
+            enterHomeSection("cat", 0, -1);
+        } else {
+            enterAllAppsSection(0);
+        }
+    }
+
+    function moveTab(forward) {
+        const order = ["search"];
+        if (homeFavoritesGrid.count > 0) order.push("fav");
+        if (hasCategories()) order.push("cat");
+        order.push("allApps");
+        order.push("power");
+
+        const cur = order.indexOf(root.kbdSection);
+        const base = cur >= 0 ? cur : 0;
+        const nextIdx = (base + (forward ? 1 : order.length - 1)) % order.length;
+        const target = order[nextIdx];
+
+        if (target === "search") {
+            enterSearchSection();
+        } else if (target === "fav") {
+            enterHomeSection("fav", 0);
+        } else if (target === "cat") {
+            enterHomeSection("cat", 0, -1);
+        } else if (target === "allApps") {
+            enterAllAppsSection(0);
+        } else if (target === "power") {
+            enterPowerSection();
+        }
+    }
+
+    function moveGridArrow(key) {
+        if (root.kbdSection === "search") {
+            if (key === Qt.Key_Down) {
+                focusFirstSection();
+                return true;
+            }
+            return false;
+        }
+
+        if (root.kbdSection === "fav") {
+            const count = homeFavoritesGrid.count;
+            if (count <= 0) return false;
+            const cols = homeFavoritesGrid.columns;
+            let idx = root.kbdFavIndex;
+            if (key === Qt.Key_Left) {
+                if (idx > 0) idx--;
+            } else if (key === Qt.Key_Right) {
+                if (idx < count - 1) idx++;
+            } else if (key === Qt.Key_Up) {
+                if (idx - cols >= 0) {
+                    idx -= cols;
+                } else {
+                    enterSearchSection();
+                    return true;
+                }
+            } else if (key === Qt.Key_Down) {
+                if (idx + cols < count) {
+                    idx += cols;
+                } else if (Math.floor(idx / cols) < Math.floor((count - 1) / cols)) {
+                    // Alt satır kısa: o satırın son öğesine in
+                    idx = count - 1;
+                } else if (hasCategories()) {
+                    enterHomeSection("cat", 0, -1);
+                    return true;
+                } else {
+                    enterPowerSection();
+                    return true;
+                }
+            }
+            root.kbdFavIndex = idx;
+            scrollKbdFocusIntoView();
+            return true;
+        }
+
+        if (root.kbdSection === "cat") {
+            const catCount = kickoff.categoryStore?.categories?.length ?? 0;
+            if (catCount <= 0) return false;
+            const card = catRepeater.itemAt(root.kbdCatIndex);
+            const cols = card ? card.columns : 1;
+            const appCount = categoryVisibleAppCount(root.kbdCatIndex);
+
+            if (root.kbdCatItemIndex < 0) {
+                if (key === Qt.Key_Down) {
+                    if (appCount > 0) {
+                        root.kbdCatItemIndex = 0;
+                    } else if (root.kbdCatIndex + 1 < catCount) {
+                        root.kbdCatIndex++;
+                        root.kbdCatItemIndex = -1;
+                    } else {
+                        enterPowerSection();
+                        return true;
+                    }
+                } else if (key === Qt.Key_Up) {
+                    if (root.kbdCatIndex > 0) {
+                        root.kbdCatIndex--;
+                        const prevApps = categoryVisibleAppCount(root.kbdCatIndex);
+                        root.kbdCatItemIndex = prevApps > 0 ? prevApps - 1 : -1;
+                    } else if (homeFavoritesGrid.count > 0) {
+                        enterHomeSection("fav", homeFavoritesGrid.count - 1);
+                        return true;
+                    } else {
+                        enterSearchSection();
+                        return true;
+                    }
+                }
+            } else {
+                if (key === Qt.Key_Left) {
+                    if (root.kbdCatItemIndex > 0) root.kbdCatItemIndex--;
+                } else if (key === Qt.Key_Right) {
+                    if (root.kbdCatItemIndex < appCount - 1) root.kbdCatItemIndex++;
+                } else if (key === Qt.Key_Up) {
+                    if (root.kbdCatItemIndex - cols >= 0) {
+                        root.kbdCatItemIndex -= cols;
+                    } else {
+                        root.kbdCatItemIndex = -1;
+                    }
+                } else if (key === Qt.Key_Down) {
+                    if (root.kbdCatItemIndex + cols < appCount) {
+                        root.kbdCatItemIndex += cols;
+                    } else if (Math.floor(root.kbdCatItemIndex / cols) < Math.floor((appCount - 1) / cols)) {
+                        root.kbdCatItemIndex = appCount - 1;
+                    } else if (root.kbdCatIndex + 1 < catCount) {
+                        root.kbdCatIndex++;
+                        root.kbdCatItemIndex = -1;
+                    } else {
+                        enterPowerSection();
+                        return true;
+                    }
+                }
+            }
+            scrollKbdFocusIntoView();
+            return true;
+        }
+
+        if (root.kbdSection === "allApps") {
+            const grid = activeAllAppsGrid();
+            const count = grid ? grid.count : 0;
+            if (count <= 0) return false;
+            const cols = grid.columns;
+            let idx = root.kbdAllAppsIndex;
+            if (key === Qt.Key_Left) {
+                if (idx > 0) idx--;
+            } else if (key === Qt.Key_Right) {
+                if (idx < count - 1) idx++;
+            } else if (key === Qt.Key_Up) {
+                if (idx - cols >= 0) {
+                    idx -= cols;
+                } else if (hasCategories()) {
+                    const lastCat = kickoff.categoryStore.categories.length - 1;
+                    enterHomeSection("cat", lastCat, -1);
+                    return true;
+                } else if (homeFavoritesGrid.count > 0) {
+                    enterHomeSection("fav", homeFavoritesGrid.count - 1);
+                    return true;
+                } else {
+                    enterSearchSection();
+                    return true;
+                }
+            } else if (key === Qt.Key_Down) {
+                if (idx + cols < count) {
+                    idx += cols;
+                } else if (Math.floor(idx / cols) < Math.floor((count - 1) / cols)) {
+                    idx = count - 1;
+                } else {
+                    enterPowerSection();
+                    return true;
+                }
+            }
+            root.kbdAllAppsIndex = idx;
+            scrollKbdFocusIntoView();
+            return true;
+        }
+
+        if (root.kbdSection === "power") {
+            if (key === Qt.Key_Up) {
+                if (root.isExpanded) {
+                    const grid = activeAllAppsGrid();
+                    enterAllAppsSection(Math.max(0, (grid?.count ?? 1) - 1));
+                } else if (hasCategories()) {
+                    const lastCat = kickoff.categoryStore.categories.length - 1;
+                    const lastApps = categoryVisibleAppCount(lastCat);
+                    enterHomeSection("cat", lastCat, lastApps > 0 ? lastApps - 1 : -1);
+                } else if (homeFavoritesGrid.count > 0) {
+                    enterHomeSection("fav", homeFavoritesGrid.count - 1);
+                } else {
+                    enterSearchSection();
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function activateKbdItem() {
+        if (!root.kbdActive) return false;
+        if (root.kbdSection === "fav") {
+            if (root.kbdFavIndex >= 0 && root.kbdFavIndex < homeFavoritesGrid.count) {
+                root.launch(homeFavoritesGrid.model, root.kbdFavIndex);
+                return true;
+            }
+        } else if (root.kbdSection === "cat") {
+            const card = catRepeater.itemAt(root.kbdCatIndex);
+            if (!card) return false;
+            if (root.kbdCatItemIndex < 0) {
+                kickoff.categoryStore.toggleCollapsed(root.kbdCatIndex);
+                return true;
+            } else if (root.kbdCatItemIndex < card.appCount) {
+                root.launch(card.catModel, root.kbdCatItemIndex);
+                return true;
+            }
+        } else if (root.kbdSection === "allApps") {
+            const grid = activeAllAppsGrid();
+            if (grid && root.kbdAllAppsIndex >= 0 && root.kbdAllAppsIndex < grid.count) {
+                root.launch(grid.model, root.kbdAllAppsIndex);
+                return true;
+            }
+        } else if (root.kbdSection === "power") {
+            root.powerOverlayVisible = !root.powerOverlayVisible;
+            return true;
+        }
+        return false;
+    }
+
+    function openKbdContextMenu() {
+        if (!root.kbdActive) return false;
+        if (root.kbdSection === "fav") {
+            const item = homeFavoritesGrid.itemAtIndex(root.kbdFavIndex);
+            if (item) {
+                item.openContextMenu();
+                return true;
+            }
+        } else if (root.kbdSection === "cat") {
+            const card = catRepeater.itemAt(root.kbdCatIndex);
+            if (!card) return false;
+            if (root.kbdCatItemIndex < 0) {
+                card.openMenu(card, 16, 36);
+                return true;
+            } else {
+                const appItem = card.gridItemAt(root.kbdCatItemIndex);
+                if (appItem) {
+                    appItem.openContextMenu();
+                    return true;
+                }
+            }
+        } else if (root.kbdSection === "allApps") {
+            const grid = activeAllAppsGrid();
+            const item = grid ? grid.itemAtIndex(root.kbdAllAppsIndex) : null;
+            if (item) {
+                item.openContextMenu();
+                return true;
+            }
+        }
+        return false;
     }
     //END
 
@@ -135,7 +514,10 @@ Item {
     }
 
     focus: true
-    Keys.forwardTo: kickoff?.searchField && !kickoff.categoryStore.dialogOpen ? [kickoff.searchField] : []
+    activeFocusOnTab: true
+    // Klavyeyle bölüm gezilirken tuşlar arama alanına gitmez: alan Aşağı/Yukarı/Enter'ı kendisi tüketirdi.
+    // Yazılan harfler aşağıdaki işleyicide yine aramaya aktarılır.
+    Keys.forwardTo: kickoff?.searchField && !kickoff.categoryStore.dialogOpen && !root.kbdActive ? [kickoff.searchField] : []
     Keys.onPressed: event => {
         // Kategori penceresi açıkken yazılan harf pencereye gider, arama başlamaz
         if (kickoff.categoryStore.dialogOpen) {
@@ -148,20 +530,67 @@ Item {
             return;
         }
         if (event.key === Qt.Key_Escape) {
-            // Güç menüsü açıksa sadece onu kapat; değilse olayı bırak, Plasma launcher'ı kapatsın
+            // Güç menüsü açıksa sadece onu kapat; bölüm odaklıysa aramaya dön; değilse launcher kapansın
             if (root.powerOverlayVisible) {
                 root.powerOverlayVisible = false;
+                event.accepted = true;
+            } else if (!root.useClassicView && root.kbdActive && root.kbdSection !== "search") {
+                root.enterSearchSection();
                 event.accepted = true;
             }
             return;
         }
+        if (!root.useClassicView && !root.isSearching && !root.powerOverlayVisible) {
+            if (event.key === Qt.Key_Tab && !(event.modifiers & Qt.ShiftModifier)) {
+                root.moveTab(true);
+                event.accepted = true;
+                return;
+            }
+            if (event.key === Qt.Key_Backtab || (event.key === Qt.Key_Tab && (event.modifiers & Qt.ShiftModifier))) {
+                root.moveTab(false);
+                event.accepted = true;
+                return;
+            }
+            if (event.key === Qt.Key_Left || event.key === Qt.Key_Right || event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
+                if (!root.kbdActive) {
+                    root.focusFirstSection();
+                    event.accepted = true;
+                    return;
+                }
+                if (root.moveGridArrow(event.key)) {
+                    event.accepted = true;
+                    return;
+                }
+            }
+            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                if (root.activateKbdItem()) {
+                    event.accepted = true;
+                    return;
+                }
+            }
+            if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && (event.modifiers & Qt.ShiftModifier))) {
+                if (root.openKbdContextMenu()) {
+                    event.accepted = true;
+                    return;
+                }
+            }
+        }
         // Tuşlar Keys.forwardTo ile arama alanına odak verilmeden gidiyor: yazınca arama başlar
-        // ama imleç yanıp sönmez. Alan tuşu kabul etmediyse metni biz ekleriz.
+        // ve odak arama alanına geçer.
         const field = kickoff?.searchField;
-        if (field && event.text.trim().length > 0) {
+        if (field && event.text.trim().length > 0 && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+            root.kbdActive = false;
+            root.kbdSection = "search";
+            field.forceActiveFocus();
             field.insert(field.cursorPosition, event.text);
             event.accepted = true;
         }
+    }
+
+    // Fare tıklamasında klavye odak halkasını gizle (üstte pasif dinleyici, çocuklara dokunmaz)
+    PointHandler {
+        acceptedDevices: PointerDevice.Mouse
+        onActiveChanged: if (active) root.kbdActive = false
     }
 
     Connections {
@@ -187,6 +616,12 @@ Item {
         root.powerOverlayVisible = false;
         root.subPagesActive = false;
         root.isMenuOpen = false;
+        root.kbdActive = false;
+        root.kbdSection = "search";
+        root.kbdFavIndex = 0;
+        root.kbdCatIndex = 0;
+        root.kbdCatItemIndex = -1;
+        root.kbdAllAppsIndex = 0;
         root.currentTab = 0;
         root.classicBottomTab = 0;
         if (classicStackView && classicAppsPage && classicStackView.currentItem !== classicAppsPage) {
@@ -268,6 +703,11 @@ Item {
         // Ana ekrandaki kategorilerde Favorilerle aynı: 48 px simge, orta kalın yazı
         property int iconSize: 44
         property int labelWeight: Font.Normal
+        property bool kbdFocused: false
+
+        function openContextMenu() {
+            root.openNativeActionMenu(delegateRoot, model, width / 2, height / 2, delegateRoot.fromSubPages);
+        }
 
         // Izgara hücreyi satıra eşit bölüştürür (sağda boşluk kalmaz); delege hücreyi doldurur
         width: parentView ? parentView.cellWidth : 90
@@ -276,12 +716,15 @@ Item {
         readonly property var view: parentView
         readonly property int index: model.index
         readonly property string itemUrl: model.url ?? ""
+        readonly property string itemFavId: model.favoriteId ?? model.url ?? ""
 
         Rectangle {
             anchors.fill: parent
             anchors.margins: 4
             radius: root.st.radiusItem
             color: mouseArea.pressed ? root.st.pressed : (mouseArea.containsMouse ? root.st.hover : "transparent")
+            border.color: delegateRoot.kbdFocused ? Kirigami.Theme.highlightColor : "transparent"
+            border.width: delegateRoot.kbdFocused ? 2 : 0
 
             Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
@@ -311,7 +754,7 @@ Item {
                 id: gDragHandler
                 acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                 target: null
-                onActiveChanged: root.performDrag(this, delegateRoot, gridIconItem, delegateRoot.itemUrl)
+                onActiveChanged: root.performDrag(this, delegateRoot, gridIconItem, delegateRoot.itemUrl, delegateRoot.itemFavId)
             }
 
             MouseArea {
@@ -350,8 +793,51 @@ Item {
         implicitHeight: cardColumn.implicitHeight + 20
         color: root.st.glass
         radius: root.st.radiusCard
-        border.color: root.st.glassBorder
-        border.width: root.st.borderWidth
+        border.color: catDropArea.dropHighlight ? Kirigami.Theme.highlightColor : root.st.glassBorder
+        border.width: catDropArea.dropHighlight ? Math.max(2, root.st.borderWidth) : root.st.borderWidth
+
+        // Sürüklenen uygulamayı bu kategoriye bırakma alanı
+        DropArea {
+            id: catDropArea
+            anchors.fill: parent
+            z: 10
+            property bool dropHighlight: false
+
+            function resolveAppId(dragObj) {
+                if (!dragObj) return "";
+                if (dragObj.source === kickoff.dragSource && kickoff.dragSource.sourceItem) {
+                    return kickoff.dragSource.sourceItem.itemFavId
+                        || kickoff.dragSource.sourceItem.favUrl
+                        || kickoff.dragSource.sourceItem.itemUrl
+                        || "";
+                }
+                return dragObj.getDataAsString("application/x-ro-launcher-app") || "";
+            }
+
+            onEntered: drag => {
+                const appId = resolveAppId(drag);
+                if (appId !== "" && kickoff.categoryStore.isAddable(appId)) {
+                    dropHighlight = !kickoff.categoryStore.contains(card.catIndex, appId);
+                    drag.accept(Qt.CopyAction);
+                } else {
+                    dropHighlight = false;
+                    drag.accepted = false;
+                }
+            }
+
+            onExited: {
+                dropHighlight = false;
+            }
+
+            onDropped: drag => {
+                dropHighlight = false;
+                const appId = resolveAppId(drag);
+                if (appId !== "" && kickoff.categoryStore.isAddable(appId)) {
+                    kickoff.categoryStore.addApp(card.catIndex, appId);
+                    drag.accept(Qt.CopyAction);
+                }
+            }
+        }
 
         function openMenu(item, x, y) {
             root.isMenuOpen = true;
@@ -359,6 +845,10 @@ Item {
             ActionMenu.menu.visualParent = item;
             ActionMenu.actionList = kickoff.categoryStore.categoryActions(card.catIndex);
             ActionMenu.menu.open(x, y);
+        }
+
+        function gridItemAt(idx) {
+            return catGrid.itemAtIndex(idx);
         }
 
         ColumnLayout {
@@ -374,11 +864,14 @@ Item {
                 id: catHeader
                 Layout.fillWidth: true
                 Layout.preferredHeight: 28
+                readonly property bool kbdHeaderFocused: root.kbdActive && root.kbdSection === "cat" && root.kbdCatIndex === card.catIndex && root.kbdCatItemIndex === -1
 
                 Rectangle {
                     anchors.fill: parent
                     radius: root.st.radiusItem
                     color: headerMouse.containsMouse ? root.st.hover : "transparent"
+                    border.color: catHeader.kbdHeaderFocused ? Kirigami.Theme.highlightColor : "transparent"
+                    border.width: catHeader.kbdHeaderFocused ? 2 : 0
                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
                 }
 
@@ -483,6 +976,7 @@ Item {
                 delegate: AppGridItemDelegate {
                     parentView: catGrid; modelRef: catGrid.model; fromSubPages: false
                     iconSize: 48; labelWeight: Font.Medium
+                    kbdFocused: root.kbdActive && root.kbdSection === "cat" && root.kbdCatIndex === card.catIndex && root.kbdCatItemIndex === index
                 }
             }
 
@@ -622,12 +1116,20 @@ Item {
                                 readonly property var view: homeFavoritesGrid
                                 readonly property int index: model.index
                                 readonly property string favUrl: model.url ?? ""
+                                readonly property string itemFavId: model.favoriteId ?? model.url ?? ""
+                                readonly property bool kbdFocused: root.kbdActive && root.kbdSection === "fav" && root.kbdFavIndex === favDelegate.index
+
+                                function openContextMenu() {
+                                    root.openNativeActionMenu(favDelegate, model, width / 2, height / 2, false);
+                                }
 
                                 Rectangle {
                                     anchors.fill: parent
                                     anchors.margins: 3
                                     radius: root.st.radiusItem
                                     color: favHov.pressed ? root.st.pressed : (favHov.containsMouse ? root.st.hover : "transparent")
+                                    border.color: favDelegate.kbdFocused ? Kirigami.Theme.highlightColor : "transparent"
+                                    border.width: favDelegate.kbdFocused ? 2 : 0
 
                                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
@@ -658,7 +1160,7 @@ Item {
                                     id: favDragHandler
                                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                                     target: null
-                                    onActiveChanged: root.performDrag(this, favDelegate, favIconItem, favDelegate.favUrl)
+                                    onActiveChanged: root.performDrag(this, favDelegate, favIconItem, favDelegate.favUrl, favDelegate.itemFavId)
                                 }
 
                                 MouseArea {
@@ -677,11 +1179,94 @@ Item {
                                     }
                                 }
                             }
+
+                            // Favorileri sürükle-bırak ile yeniden sıralama alanı
+                            DropArea {
+                                id: favDropArea
+                                anchors.fill: parent
+                                z: 10
+                                property int sourceIndex: -1
+                                property int dropIndex: -1
+
+                                function isFavoriteDrag(dragObj) {
+                                    return dragObj
+                                        && dragObj.source === kickoff.dragSource
+                                        && kickoff.dragSource.sourceItem !== null
+                                        && kickoff.dragSource.sourceItem.view === homeFavoritesGrid;
+                                }
+
+                                function indexAtPos(x, y) {
+                                    if (homeFavoritesGrid.count <= 0 || homeFavoritesGrid.cellWidth <= 0 || homeFavoritesGrid.cellHeight <= 0) {
+                                        return -1;
+                                    }
+                                    const col = Math.max(0, Math.min(homeFavoritesGrid.columns - 1, Math.floor(x / homeFavoritesGrid.cellWidth)));
+                                    const row = Math.max(0, Math.floor(y / homeFavoritesGrid.cellHeight));
+                                    return Math.max(0, Math.min(homeFavoritesGrid.count - 1, row * homeFavoritesGrid.columns + col));
+                                }
+
+                                onEntered: drag => {
+                                    if (!isFavoriteDrag(drag)) {
+                                        drag.accepted = false;
+                                        return;
+                                    }
+                                    sourceIndex = kickoff.dragSource.sourceItem.index;
+                                    dropIndex = indexAtPos(drag.x, drag.y);
+                                    drag.accept(Qt.MoveAction);
+                                }
+
+                                onPositionChanged: drag => {
+                                    if (!isFavoriteDrag(drag)) {
+                                        dropIndex = -1;
+                                        return;
+                                    }
+                                    sourceIndex = kickoff.dragSource.sourceItem.index;
+                                    dropIndex = indexAtPos(drag.x, drag.y);
+                                    drag.accept(Qt.MoveAction);
+                                }
+
+                                onExited: {
+                                    sourceIndex = -1;
+                                    dropIndex = -1;
+                                }
+
+                                onDropped: drag => {
+                                    const from = sourceIndex;
+                                    const to = dropIndex;
+                                    sourceIndex = -1;
+                                    dropIndex = -1;
+                                    if (from >= 0 && to >= 0 && from !== to && homeFavoritesGrid.model) {
+                                        homeFavoritesGrid.model.moveRow(from, to);
+                                        drag.accept(Qt.MoveAction);
+                                    }
+                                }
+                            }
+
+                            // Bırakma konumu göstergesi (sürüklenen öğe hedefe göre sol veya sağ kenarda çizgi)
+                            Rectangle {
+                                id: favDropIndicator
+                                z: 11
+                                width: 3
+                                height: homeFavoritesGrid.cellHeight - 16
+                                radius: 1.5
+                                color: Kirigami.Theme.highlightColor
+                                visible: favDropArea.containsDrag
+                                    && favDropArea.dropIndex >= 0
+                                    && favDropArea.dropIndex !== favDropArea.sourceIndex
+                                x: {
+                                    const idx = Math.max(0, favDropArea.dropIndex);
+                                    const col = idx % homeFavoritesGrid.columns;
+                                    return favDropArea.dropIndex > favDropArea.sourceIndex
+                                        ? (col + 1) * homeFavoritesGrid.cellWidth - width
+                                        : col * homeFavoritesGrid.cellWidth;
+                                }
+                                y: Math.floor(Math.max(0, favDropArea.dropIndex) / homeFavoritesGrid.columns) * homeFavoritesGrid.cellHeight + 8
+                            }
                         }
                     }
                 }
 
                 Repeater {
+                    id: catRepeater
                     model: root.categoriesEnabled ? kickoff.categoryStore.categories : []
                     delegate: CategoryCard {
                         required property int index
@@ -826,7 +1411,10 @@ Item {
                         root.rootModelRevision; // bağımlılık: yenilemede yeniden hesapla
                         return kickoff.rootModel.count > 1 ? kickoff.rootModel.modelForRow(1) : null;
                     }
-                    delegate: AppGridItemDelegate { parentView: allAppsGrid; modelRef: allAppsGrid.model }
+                    delegate: AppGridItemDelegate {
+                        parentView: allAppsGrid; modelRef: allAppsGrid.model
+                        kbdFocused: root.kbdActive && root.kbdSection === "allApps" && root.currentTab === 0 && root.kbdAllAppsIndex === index
+                    }
                 }
 
                 GridView {
@@ -837,7 +1425,10 @@ Item {
                     readonly property int columns: Math.max(1, Math.floor(width / root.minCellWidth))
                     cellWidth: Math.floor(width / columns); cellHeight: 94; clip: true
                     model: kickoff.frequentAppsModel
-                    delegate: AppGridItemDelegate { parentView: mostUsedGrid; modelRef: mostUsedGrid.model }
+                    delegate: AppGridItemDelegate {
+                        parentView: mostUsedGrid; modelRef: mostUsedGrid.model
+                        kbdFocused: root.kbdActive && root.kbdSection === "allApps" && root.currentTab === 1 && root.kbdAllAppsIndex === index
+                    }
                 }
 
                 GridView {
@@ -848,7 +1439,10 @@ Item {
                     readonly property int columns: Math.max(1, Math.floor(width / root.minCellWidth))
                     cellWidth: Math.floor(width / columns); cellHeight: 94; clip: true
                     model: kickoff.recentAppsModel
-                    delegate: AppGridItemDelegate { parentView: recentGrid; modelRef: recentGrid.model }
+                    delegate: AppGridItemDelegate {
+                        parentView: recentGrid; modelRef: recentGrid.model
+                        kbdFocused: root.kbdActive && root.kbdSection === "allApps" && root.currentTab === 2 && root.kbdAllAppsIndex === index
+                    }
                 }
             }
         }
@@ -934,6 +1528,7 @@ Item {
                 readonly property var view: directSearchView
                 readonly property int index: model.index
                 readonly property string searchItemUrl: model.url ?? ""
+                readonly property string itemFavId: model.favoriteId ?? model.url ?? ""
                 // Enter ile açılacak öğe: vurgu rengi sadece burada
                 readonly property bool isCurrent: ListView.isCurrentItem
 
@@ -985,7 +1580,7 @@ Item {
                     id: sDragHandler
                     acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
                     target: null
-                    onActiveChanged: root.performDrag(this, searchDelegate, searchIconItem, searchDelegate.searchItemUrl)
+                    onActiveChanged: root.performDrag(this, searchDelegate, searchIconItem, searchDelegate.searchItemUrl, searchDelegate.itemFavId)
                 }
 
                 MouseArea {
@@ -1090,6 +1685,23 @@ Item {
                 tabId: 1
             }
         }
+    }
+
+    // Güç düğmesi klavye odak halkası (PowerMenu sağ alt köşede 38x38, kenar boşluğu 12x8)
+    Rectangle {
+        id: powerFocusRing
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 9
+        anchors.bottomMargin: 5
+        width: 44
+        height: 44
+        radius: 22
+        z: 5
+        color: "transparent"
+        border.color: Kirigami.Theme.highlightColor
+        border.width: 2
+        visible: !root.useClassicView && root.kbdActive && root.kbdSection === "power"
     }
 
     Component.onCompleted: {
