@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "त्वरित सेटिंग संपादित करें"
+
+msgid "Quick Settings tiles"
+msgstr "त्वरित सेटिंग टाइल"
+
+msgid "Tiles:"
+msgstr "टाइल:"
+
+msgid "Move up"
+msgstr "ऊपर ले जाएँ"
+
+msgid "Move down"
+msgstr "नीचे ले जाएँ"
+
+msgid "Default order"
+msgstr "डिफ़ॉल्ट क्रम"

@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Cuir na socruithe tapa in eagar"
+
+msgid "Quick Settings tiles"
+msgstr "Tíleanna na socruithe tapa"
+
+msgid "Tiles:"
+msgstr "Tíleanna:"
+
+msgid "Move up"
+msgstr "Bog suas"
+
+msgid "Move down"
+msgstr "Bog síos"
+
+msgid "Default order"
+msgstr "Ord réamhshocraithe"

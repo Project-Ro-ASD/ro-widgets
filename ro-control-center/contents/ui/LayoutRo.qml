@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 import org.kde.coreaddons as KCoreAddons
 
 Item {
@@ -86,6 +87,18 @@ Item {
                 Layout.fillWidth: true
                 text: i18n("Quick Settings")
                 color: Kirigami.Theme.textColor
+            }
+
+            // Ayarları açar: düzen, paneldeki simgeler, kutucukların sırası
+            PC3.ToolButton {
+                flat: true
+                icon.name: "document-edit-symbolic"
+                Accessible.name: i18n("Edit Quick Settings")
+                onClicked: Plasmoid.internalAction("configure").trigger()
+
+                PC3.ToolTip.text: i18n("Edit Quick Settings")
+                PC3.ToolTip.visible: hovered
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
         }
 

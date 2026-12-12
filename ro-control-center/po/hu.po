@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Gyorsbeállítások szerkesztése"
+
+msgid "Quick Settings tiles"
+msgstr "Gyorsbeállítások csempéi"
+
+msgid "Tiles:"
+msgstr "Csempék:"
+
+msgid "Move up"
+msgstr "Mozgatás fel"
+
+msgid "Move down"
+msgstr "Mozgatás le"
+
+msgid "Default order"
+msgstr "Alapértelmezett sorrend"

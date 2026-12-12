@@ -16,15 +16,15 @@ Repeater {
 
     signal sectionRequested(string id)
 
-    // Sıra ve metinler eskisiyle aynı.
-    model: [
-        { section: "bildirim", label: i18n("Notifications"), icon: "notifications-symbolic" },
-        { section: "aygit", label: i18n("Disks & Devices"), icon: "device-notifier-symbolic" },
-        { section: "kdeconnect", label: i18n("KDE Connect"), icon: "kdeconnect-tray-symbolic" },
-        { section: "kasa", label: i18n("Vaults"), icon: "plasmavault-symbolic" },
-        { section: "ekranyap", label: i18n("Display Configuration"), icon: "preferences-desktop-display-randr-symbolic" },
-        { section: "girdi", label: i18n("Input Method"), icon: "input-keyboard-virtual-symbolic" }
-    ]
+    // Gösterilecek kutucuk kimlikleri, kullanıcının sırasıyla (TileCatalog); verilmezse hepsi varsayılan sırayla.
+    // Listede sayfa açmayan kutucuk kimlikleri de olabilir; burada yalnız durum kutucukları kurulur.
+    property var order: null
+
+    readonly property TileCatalog catalog: TileCatalog {}
+
+    model: (statusTiles.order ?? catalog.tiles.map(tile => tile.id))
+        .map(id => catalog.find(id))
+        .filter(tile => tile !== null && tile.section !== undefined)
 
     delegate: Tile {
         required property var modelData

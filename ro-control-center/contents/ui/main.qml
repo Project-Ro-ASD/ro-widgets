@@ -19,6 +19,8 @@ PlasmoidItem {
     property bool _openedFromIcon: false
     // Ro tepsisi Control Center'ı barındırınca "Diğer uygulamalar" bölümünün şablonunu buraya verir.
     property Component trayFooter: null
+    // Ro tepsisinin simge hücresi boyu; tepsideyken simgeler tepsinin kendi simgeleriyle aynı aralıkta durur (0: kendi ölçüsü).
+    property int trayCellLength: 0
 
     Backend {
         id: backend
@@ -60,6 +62,7 @@ PlasmoidItem {
 
     compactRepresentation: CompactRow {
         backend: root.sharedBackend
+        cellLength: root.trayCellLength
         onSectionActivated: id => root.activateSection(id)
     }
 
