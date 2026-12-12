@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.6.0}
+Version:        %{?ro_version}%{!?ro_version:0.6.1}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -99,6 +99,13 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.6.1-1
+- Ro Control Center: the pencil turns Quick Settings into an edit mode;
+  tiles are reordered by drag and drop, hidden with minus and brought back
+  from Hidden tiles
+- Packaging: files keep their own mtime, so plasmashell reloads updated QML
+  instead of the copy in its qmlcache
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.6.0-1
 - Ro Control Center: pencil button in the Quick Settings header opens the
   settings; the settings list every tile to show, hide or reorder; with an
