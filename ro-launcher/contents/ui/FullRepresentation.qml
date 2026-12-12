@@ -147,10 +147,19 @@ EmptyPage {
     }
 
     PowerMenu {
+        id: powerMenu
         anchors.fill: parent
         open: normalPageItem.powerOverlayVisible
+        kbdIndex: normalPageItem.powerKbdIndex
         onToggleRequested: normalPageItem.powerOverlayVisible = !normalPageItem.powerOverlayVisible
         onCloseRequested: normalPageItem.powerOverlayVisible = false
+    }
+
+    Connections {
+        target: normalPageItem
+        function onPowerKbdActivated(index) {
+            powerMenu.activate(index);
+        }
     }
 
     // Kategori adı / silme onayı (CategoryStore isteğiyle açılır)

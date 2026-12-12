@@ -58,6 +58,35 @@ Item {
 
     // Güç menüsünün kendisi FullRepresentation'da (PowerMenu); durum burada tutuluyor
     property bool powerOverlayVisible: false
+    // Açık güç menüsünde klavyeyle seçili düğme (0–5, satır satır); -1: seçim yok
+    property int powerKbdIndex: -1
+    signal powerKbdActivated(int index)
+    // Klavyeyle açılınca ilk düğme seçili gelir; fareyle açılınca ok tuşuna basılana kadar seçim yok
+    onPowerOverlayVisibleChanged: powerKbdIndex = powerOverlayVisible && kbdActive ? 0 : -1
+
+    function movePowerSelection(key) {
+        const count = 6;
+        const cols = 3;
+        if (key === Qt.Key_Return || key === Qt.Key_Enter || key === Qt.Key_Space) {
+            if (root.powerKbdIndex >= 0) {
+                root.powerKbdActivated(root.powerKbdIndex);
+            }
+            return true;
+        }
+        let step = 0;
+        if (key === Qt.Key_Right || key === Qt.Key_Tab) {
+            step = 1;
+        } else if (key === Qt.Key_Left || key === Qt.Key_Backtab) {
+            step = count - 1;
+        } else if (key === Qt.Key_Up || key === Qt.Key_Down) {
+            step = cols;
+        } else {
+            return false;
+        }
+        root.kbdActive = true;
+        root.powerKbdIndex = root.powerKbdIndex < 0 ? 0 : (root.powerKbdIndex + step) % count;
+        return true;
+    }
 
     // 0 = ana ekran (kompakt favori kartı), 1 = sekmeler/arama (tam kart). Kart yüksekliği ve
     // içeriğin kayarak/solarak gelmesi buna bağlı.
@@ -137,7 +166,7 @@ Item {
 
     //BEGIN Modern Mod klavye gezinmesi
     property bool kbdActive: false
-    // "search", "fav", "cat", "allApps", "power"
+    // "search", "fav", "cat", "allApps", "tabs" (tüm uygulamalar yan sekmeleri), "power"
     property string kbdSection: "search"
     property int kbdFavIndex: 0
     property int kbdCatIndex: 0
@@ -223,6 +252,12 @@ Item {
         Qt.callLater(root.scrollKbdFocusIntoView);
     }
 
+    function enterTabsSection() {
+        root.kbdActive = true;
+        root.kbdSection = "tabs";
+        root.forceActiveFocus();
+    }
+
     function enterPowerSection() {
         root.kbdActive = true;
         root.kbdSection = "power";
@@ -263,7 +298,7 @@ Item {
         order.push("allApps");
         order.push("power");
 
-        const cur = order.indexOf(root.kbdSection);
+        const cur = order.indexOf(root.kbdSection === "tabs" ? "allApps" : root.kbdSection);
         const base = cur >= 0 ? cur : 0;
         const nextIdx = (base + (forward ? 1 : order.length - 1)) % order.length;
         const target = order[nextIdx];
@@ -385,6 +420,23 @@ Item {
             return true;
         }
 
+        if (root.kbdSection === "tabs") {
+            // Yukarı/Aşağı sekmeyi değiştirir (ızgara hemen o sekmeye geçer); Sağ ızgaraya döner
+            if (key === Qt.Key_Up) {
+                if (root.currentTab > 0) root.currentTab--;
+            } else if (key === Qt.Key_Down) {
+                if (root.currentTab < 2) {
+                    root.currentTab++;
+                } else {
+                    enterPowerSection();
+                }
+            } else if (key === Qt.Key_Right) {
+                // Boş sekmede (ör. yeni hesapta Sık Kullanılanlar) ızgarada odaklanacak öğe yok
+                if ((activeAllAppsGrid()?.count ?? 0) > 0) enterAllAppsSection(0);
+            }
+            return true;
+        }
+
         if (root.kbdSection === "allApps") {
             const grid = activeAllAppsGrid();
             const count = grid ? grid.count : 0;
@@ -392,7 +444,12 @@ Item {
             const cols = grid.columns;
             let idx = root.kbdAllAppsIndex;
             if (key === Qt.Key_Left) {
-                if (idx > 0) idx--;
+                // Sol sütundan bir daha sola: yan sekmelere geç
+                if (idx % cols === 0) {
+                    enterTabsSection();
+                    return true;
+                }
+                idx--;
             } else if (key === Qt.Key_Right) {
                 if (idx < count - 1) idx++;
             } else if (key === Qt.Key_Up) {
@@ -467,6 +524,9 @@ Item {
                 root.launch(grid.model, root.kbdAllAppsIndex);
                 return true;
             }
+        } else if (root.kbdSection === "tabs") {
+            if ((activeAllAppsGrid()?.count ?? 0) > 0) enterAllAppsSection(0);
+            return true;
         } else if (root.kbdSection === "power") {
             root.powerOverlayVisible = !root.powerOverlayVisible;
             return true;
@@ -517,7 +577,7 @@ Item {
     activeFocusOnTab: true
     // Klavyeyle bölüm gezilirken tuşlar arama alanına gitmez: alan Aşağı/Yukarı/Enter'ı kendisi tüketirdi.
     // Yazılan harfler aşağıdaki işleyicide yine aramaya aktarılır.
-    Keys.forwardTo: kickoff?.searchField && !kickoff.categoryStore.dialogOpen && !root.kbdActive ? [kickoff.searchField] : []
+    Keys.forwardTo: kickoff?.searchField && !kickoff.categoryStore.dialogOpen && !root.kbdActive && !root.powerOverlayVisible ? [kickoff.searchField] : []
     Keys.onPressed: event => {
         // Kategori penceresi açıkken yazılan harf pencereye gider, arama başlamaz
         if (kickoff.categoryStore.dialogOpen) {
@@ -539,6 +599,13 @@ Item {
                 event.accepted = true;
             }
             return;
+        }
+        if (root.powerOverlayVisible) {
+            const key = event.key === Qt.Key_Tab && (event.modifiers & Qt.ShiftModifier) ? Qt.Key_Backtab : event.key;
+            if (root.movePowerSelection(key)) {
+                event.accepted = true;
+                return;
+            }
         }
         if (!root.useClassicView && !root.isSearching && !root.powerOverlayVisible) {
             if (event.key === Qt.Key_Tab && !(event.modifiers & Qt.ShiftModifier)) {
@@ -1340,12 +1407,15 @@ Item {
                     property string iconName: ""
                     property int tabIndex: 0
                     readonly property bool selected: root.currentTab === tabIndex
+                    readonly property bool kbdFocused: selected && root.kbdActive && root.kbdSection === "tabs"
 
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: root.st.radiusItem
                     // Seçili sekme: yumuşak vurgu zemini; hover: nötr ton
                     color: selected ? root.st.accentSoft : (tMouse.containsMouse ? root.st.hover : "transparent")
+                    border.color: kbdFocused ? Kirigami.Theme.highlightColor : "transparent"
+                    border.width: kbdFocused ? 2 : 0
 
                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
