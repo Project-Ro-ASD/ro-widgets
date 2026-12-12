@@ -11,9 +11,9 @@ import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 
-// Hızlı Ayarlar'ın düzenleme kipi: kutucuklar ve paneldeki simgeler sürüklenerek sıralanır,
-// "–" ile gizlenir, gizliler alttan "+" ile geri eklenir. Değişiklik hemen ayarlara yazılır
-// (kutucuklar: tileOrder, tileHidden; panel simgeleri: trayItems, sırasıyla).
+// Hızlı Ayarlar'ın düzenleme kipi. Üstte panelin küçük bir kopyası: simgeler sürüklenerek
+// sıralanır, köşedeki "×" ile gizlenir (trayItems). Altta kutucuklar: sürüklenerek sıralanır,
+// "–" ile gizlenir (tileOrder, tileHidden). Gizliler "+" ile geri eklenir; değişiklik hemen yazılır.
 ColumnLayout {
     id: editor
 
@@ -28,7 +28,6 @@ ColumnLayout {
     }
 
     readonly property real tileHeight: 52
-    readonly property real iconChipHeight: 40
 
     // Kutucuklar
     readonly property var order: catalog.ordered(Plasmoid.configuration.tileOrder)
@@ -70,15 +69,13 @@ ColumnLayout {
         Plasmoid.configuration.tileHidden = editor.hidden.filter(other => other !== id);
     }
 
-    // Sürükle-bırak ızgarası: ids sırasıyla dizilir; bırakınca yeni sıra reordered ile döner.
+    // Kutucukların sürükle-bırak ızgarası: ids sırasıyla dizilir; bırakınca yeni sıra reordered ile döner.
     component ReorderGrid: GridView {
         id: reorderGrid
 
         property var ids: []
         property int columnCount: 2
         property real itemHeight: editor.tileHeight
-        // Yalnız simge gösterilir (panel simgeleri); kutucuklarda simge ve ad
-        property bool iconOnly: false
         property var infoFor: id => null
 
         signal reordered(var ids)
@@ -148,9 +145,9 @@ ColumnLayout {
 
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: reorderGrid.iconOnly ? 6 : 10
+                        anchors.leftMargin: 10
                         anchors.rightMargin: 2
-                        spacing: reorderGrid.iconOnly ? 0 : 8
+                        spacing: 8
 
                         Kirigami.Icon {
                             Layout.preferredWidth: 20
@@ -162,14 +159,9 @@ ColumnLayout {
 
                         PC3.Label {
                             Layout.fillWidth: true
-                            visible: !reorderGrid.iconOnly
                             text: cell.info ? cell.info.label : cell.modelData
                             color: Kirigami.Theme.textColor
                             elide: Text.ElideRight
-                        }
-
-                        Item {
-                            Layout.fillWidth: reorderGrid.iconOnly
                         }
 
                         RemoveButton {
@@ -210,7 +202,6 @@ ColumnLayout {
         property var ids: []
         property int columnCount: 2
         property real itemHeight: editor.tileHeight
-        property bool iconOnly: false
         property var infoFor: id => null
 
         signal addRequested(string id)
@@ -240,9 +231,9 @@ ColumnLayout {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: hiddenGrid.iconOnly ? 6 : 10
+                    anchors.leftMargin: 10
                     anchors.rightMargin: 2
-                    spacing: hiddenGrid.iconOnly ? 0 : 8
+                    spacing: 8
 
                     Kirigami.Icon {
                         Layout.preferredWidth: 20
@@ -255,15 +246,10 @@ ColumnLayout {
 
                     PC3.Label {
                         Layout.fillWidth: true
-                        visible: !hiddenGrid.iconOnly
                         opacity: 0.6
                         text: hiddenCard.info ? hiddenCard.info.label : hiddenCard.modelData
                         color: Kirigami.Theme.textColor
                         elide: Text.ElideRight
-                    }
-
-                    Item {
-                        Layout.fillWidth: hiddenGrid.iconOnly
                     }
 
                     RemoveButton {
@@ -317,6 +303,242 @@ ColumnLayout {
 
     PC3.Label {
         Layout.fillWidth: true
+        text: i18n("Panel icons")
+        color: Kirigami.Theme.textColor
+        font.weight: Font.DemiBold
+    }
+
+    PC3.Label {
+        Layout.fillWidth: true
+        text: i18n("Drag icons to change their order in the panel.")
+        color: st.textMuted
+        font.pointSize: st.fontSmall
+        wrapMode: Text.WordWrap
+    }
+
+    // Panelin küçük bir kopyası: simgeler panelde durdukları gibi yan yana, sürüklenerek yer değiştirir.
+    // Üzerine gelince köşede çıkan "×" simgeyi gizler.
+    Rectangle {
+        id: strip
+
+        Layout.fillWidth: true
+        Layout.preferredHeight: 44
+        radius: st.radiusCard
+        color: st.glass
+        border.width: st.borderWidth
+        border.color: st.glassBorder
+
+        readonly property int cellLength: Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2
+
+        ListView {
+            id: stripList
+
+            anchors.centerIn: parent
+            width: Math.min(parent.width - RoTokens.spaceSm * 2, count * strip.cellLength)
+            height: parent.height
+            orientation: ListView.Horizontal
+            interactive: false
+            displaced: Transition {
+                NumberAnimation {
+                    properties: "x"
+                    duration: st.durationShort
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            model: DelegateModel {
+                id: stripModel
+
+                model: editor.panelShownIds
+
+                delegate: DropArea {
+                    id: slot
+
+                    required property string modelData
+                    readonly property int visualIndex: DelegateModel.itemsIndex
+                    readonly property var info: editor.panelInfo(modelData)
+
+                    width: strip.cellLength
+                    height: stripList.height
+
+                    onEntered: drag => stripModel.items.move(drag.source.visualIndex, slot.visualIndex)
+
+                    Rectangle {
+                        id: chip
+
+                        readonly property int visualIndex: slot.visualIndex
+
+                        width: slot.width
+                        height: slot.height - RoTokens.spaceSm
+                        y: RoTokens.spaceSm / 2
+                        z: chipMouse.drag.active ? 10 : 0
+                        radius: st.radiusItem
+                        color: chipMouse.drag.active ? st.accentSoft : (chipMouse.containsMouse ? st.hover : "transparent")
+
+                        Drag.active: chipMouse.drag.active
+                        Drag.source: chip
+                        Drag.hotSpot.x: width / 2
+                        Drag.hotSpot.y: height / 2
+
+                        states: State {
+                            when: chipMouse.drag.active
+
+                            ParentChange {
+                                target: chip
+                                parent: stripList
+                            }
+                        }
+
+                        Kirigami.Icon {
+                            anchors.centerIn: parent
+                            width: Kirigami.Units.iconSizes.smallMedium
+                            height: width
+                            source: slot.info ? slot.info.icon : ""
+                            isMask: true
+                            color: Kirigami.Theme.textColor
+                        }
+
+                        MouseArea {
+                            id: chipMouse
+
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: drag.active ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                            drag.target: chip
+                            drag.axis: Drag.XAxis
+                            onReleased: {
+                                if (drag.active) {
+                                    const ids = [];
+                                    for (let i = 0; i < stripModel.items.count; ++i) {
+                                        ids.push(stripModel.items.get(i).model.modelData);
+                                    }
+                                    Plasmoid.configuration.trayItems = ids;
+                                }
+                            }
+                        }
+
+                        // Gizle rozeti: yalnız üzerine gelince, sağ üst köşede
+                        Rectangle {
+                            visible: (chipMouse.containsMouse || badgeMouse.containsMouse) && !chipMouse.drag.active
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: -2
+                            width: 14
+                            height: 14
+                            radius: 7
+                            color: badgeMouse.containsMouse ? st.danger : st.surfaceSolid
+                            border.width: st.borderWidth
+                            border.color: st.borderStrong
+
+                            Kirigami.Icon {
+                                anchors.centerIn: parent
+                                width: 10
+                                height: 10
+                                source: "window-close-symbolic"
+                                isMask: true
+                                color: badgeMouse.containsMouse ? st.onDanger : Kirigami.Theme.textColor
+                            }
+
+                            MouseArea {
+                                id: badgeMouse
+                                anchors.fill: parent
+                                anchors.margins: -3
+                                hoverEnabled: true
+                                Accessible.role: Accessible.Button
+                                Accessible.name: i18n("Hide %1", slot.info ? slot.info.label : slot.modelData)
+                                onClicked: Plasmoid.configuration.trayItems = editor.panelShownIds.filter(other => other !== slot.modelData)
+                            }
+                        }
+
+                        PC3.ToolTip.text: slot.info ? slot.info.label : ""
+                        PC3.ToolTip.visible: chipMouse.containsMouse && !chipMouse.drag.active
+                        PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+                    }
+                }
+            }
+        }
+    }
+
+    PC3.Label {
+        visible: editor.panelHiddenIds.length > 0
+        Layout.fillWidth: true
+        text: i18n("Hidden icons")
+        color: st.textMuted
+        font.pointSize: st.fontSmall
+    }
+
+    // Gizli panel simgeleri: kesik çerçeveli küçük simgeler; tıklayınca panelin sonuna eklenir.
+    Flow {
+        visible: editor.panelHiddenIds.length > 0
+        Layout.fillWidth: true
+        spacing: RoTokens.spaceSm
+
+        Repeater {
+            model: editor.panelHiddenIds
+
+            delegate: Rectangle {
+                id: hiddenIcon
+
+                required property string modelData
+                readonly property var info: editor.panelInfo(modelData)
+
+                width: 52
+                height: 36
+                radius: st.radiusItem
+                color: addMouse.containsMouse ? st.hover : "transparent"
+                border.width: st.borderWidth
+                border.color: st.glassBorder
+
+                Accessible.role: Accessible.Button
+                Accessible.name: i18n("Show %1", hiddenIcon.info ? hiddenIcon.info.label : hiddenIcon.modelData)
+                Accessible.onPressAction: addMouse.clicked(null)
+
+                Kirigami.Icon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: 8
+                    width: Kirigami.Units.iconSizes.small
+                    height: width
+                    opacity: 0.6
+                    source: hiddenIcon.info ? hiddenIcon.info.icon : ""
+                    isMask: true
+                    color: Kirigami.Theme.textColor
+                }
+
+                Kirigami.Icon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right
+                    anchors.rightMargin: 6
+                    width: 12
+                    height: 12
+                    source: "list-add-symbolic"
+                    isMask: true
+                    color: Kirigami.Theme.textColor
+                }
+
+                MouseArea {
+                    id: addMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onClicked: Plasmoid.configuration.trayItems = editor.panelShownIds.concat([hiddenIcon.modelData])
+                }
+
+                PC3.ToolTip.text: hiddenIcon.Accessible.name
+                PC3.ToolTip.visible: addMouse.containsMouse
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+            }
+        }
+    }
+
+    PC3.Label {
+        Layout.fillWidth: true
+        Layout.topMargin: RoTokens.spaceSm
+        text: i18n("Quick Settings")
+        color: Kirigami.Theme.textColor
+        font.weight: Font.DemiBold
+    }
+
+    PC3.Label {
+        Layout.fillWidth: true
         text: i18n("Drag tiles to reorder them.")
         color: st.textMuted
         font.pointSize: st.fontSmall
@@ -342,48 +564,5 @@ ColumnLayout {
         ids: editor.hiddenIds
         infoFor: id => catalog.find(id)
         onAddRequested: id => editor.showTile(id)
-    }
-
-    PC3.Label {
-        Layout.fillWidth: true
-        Layout.topMargin: RoTokens.spaceSm
-        text: i18n("Panel icons")
-        color: Kirigami.Theme.textColor
-        font.weight: Font.DemiBold
-    }
-
-    PC3.Label {
-        Layout.fillWidth: true
-        text: i18n("Drag icons to change their order in the panel.")
-        color: st.textMuted
-        font.pointSize: st.fontSmall
-        wrapMode: Text.WordWrap
-    }
-
-    ReorderGrid {
-        ids: editor.panelShownIds
-        columnCount: 4
-        itemHeight: editor.iconChipHeight
-        iconOnly: true
-        infoFor: id => editor.panelInfo(id)
-        onReordered: ids => Plasmoid.configuration.trayItems = ids
-        onRemoveRequested: id => Plasmoid.configuration.trayItems = editor.panelShownIds.filter(other => other !== id)
-    }
-
-    PC3.Label {
-        visible: editor.panelHiddenIds.length > 0
-        Layout.fillWidth: true
-        text: i18n("Hidden icons")
-        color: st.textMuted
-        font.pointSize: st.fontSmall
-    }
-
-    HiddenGrid {
-        ids: editor.panelHiddenIds
-        columnCount: 4
-        itemHeight: editor.iconChipHeight
-        iconOnly: true
-        infoFor: id => editor.panelInfo(id)
-        onAddRequested: id => Plasmoid.configuration.trayItems = editor.panelShownIds.concat([id])
     }
 }
