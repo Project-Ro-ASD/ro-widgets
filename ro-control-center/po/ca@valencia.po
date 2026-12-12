@@ -393,3 +393,12 @@ msgstr "Configuració"
 
 msgid "Done"
 msgstr "Fet"
+
+msgid "Panel icons"
+msgstr "Icones del plafó"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Arrossegueu les icones per a canviar-ne l'orde en el plafó."
+
+msgid "Hidden icons"
+msgstr "Icones ocultes"

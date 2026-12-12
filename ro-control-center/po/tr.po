@@ -389,3 +389,12 @@ msgstr "Ayarlar"
 
 msgid "Done"
 msgstr "Bitti"
+
+msgid "Panel icons"
+msgstr "Paneldeki simgeler"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Paneldeki sırayı değiştirmek için simgeleri sürükleyin."
+
+msgid "Hidden icons"
+msgstr "Gizli simgeler"

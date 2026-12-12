@@ -393,3 +393,12 @@ msgstr "Configurări"
 
 msgid "Done"
 msgstr "Gata"
+
+msgid "Panel icons"
+msgstr "Pictogramele panoului"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Trageți pictogramele pentru a le schimba ordinea în panou."
+
+msgid "Hidden icons"
+msgstr "Pictograme ascunse"

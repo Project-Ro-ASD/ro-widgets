@@ -393,3 +393,12 @@ msgstr "Поставке"
 
 msgid "Done"
 msgstr "Готово"
+
+msgid "Panel icons"
+msgstr "Иконице на панелу"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Превуците иконице да промијените њихов редослијед на панелу."
+
+msgid "Hidden icons"
+msgstr "Скривене иконице"

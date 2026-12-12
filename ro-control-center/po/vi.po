@@ -393,3 +393,12 @@ msgstr "Thiết lập"
 
 msgid "Done"
 msgstr "Xong"
+
+msgid "Panel icons"
+msgstr "Biểu tượng bảng"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Kéo các biểu tượng để đổi thứ tự trên bảng."
+
+msgid "Hidden icons"
+msgstr "Biểu tượng bị ẩn"

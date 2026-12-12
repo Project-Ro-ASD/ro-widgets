@@ -393,3 +393,12 @@ msgstr "Socruithe"
 
 msgid "Done"
 msgstr "Déanta"
+
+msgid "Panel icons"
+msgstr "Deilbhíní an phainéil"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Tarraing na deilbhíní chun a n-ord ar an bpainéal a athrú."
+
+msgid "Hidden icons"
+msgstr "Deilbhíní folaithe"

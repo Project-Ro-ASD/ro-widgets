@@ -343,8 +343,10 @@ Item {
                 PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
 
-            PC3.Button {
+            PC3.ToolButton {
                 visible: root.editing
+                flat: true
+                display: PC3.AbstractButton.TextBesideIcon
                 text: i18n("Done")
                 icon.name: "dialog-ok-apply-symbolic"
                 onClicked: root.editing = false

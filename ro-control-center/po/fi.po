@@ -393,3 +393,12 @@ msgstr "Asetukset"
 
 msgid "Done"
 msgstr "Valmis"
+
+msgid "Panel icons"
+msgstr "Paneelin kuvakkeet"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Muuta kuvakkeiden järjestystä paneelissa vetämällä."
+
+msgid "Hidden icons"
+msgstr "Piilotetut kuvakkeet"

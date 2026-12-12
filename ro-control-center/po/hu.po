@@ -393,3 +393,12 @@ msgstr "Beállítások"
 
 msgid "Done"
 msgstr "Kész"
+
+msgid "Panel icons"
+msgstr "Panelikonok"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Húzza az ikonokat a panelen belüli sorrend módosításához."
+
+msgid "Hidden icons"
+msgstr "Rejtett ikonok"

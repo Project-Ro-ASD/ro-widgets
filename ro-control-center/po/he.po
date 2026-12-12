@@ -393,3 +393,12 @@ msgstr "הגדרות"
 
 msgid "Done"
 msgstr "סיום"
+
+msgid "Panel icons"
+msgstr "סמלים בלוח"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "יש לגרור סמלים כדי לשנות את סדרם בלוח."
+
+msgid "Hidden icons"
+msgstr "סמלים מוסתרים"

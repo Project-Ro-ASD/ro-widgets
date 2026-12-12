@@ -393,3 +393,12 @@ msgstr "सेटिंग"
 
 msgid "Done"
 msgstr "हो गया"
+
+msgid "Panel icons"
+msgstr "पटल प्रतीक"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "पटल में क्रम बदलने के लिए प्रतीक खींचें।"
+
+msgid "Hidden icons"
+msgstr "छिपे प्रतीक"

@@ -393,3 +393,12 @@ msgstr "Nastavitve"
 
 msgid "Done"
 msgstr "Končano"
+
+msgid "Panel icons"
+msgstr "Ikone na pultu"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Povlecite ikone, da spremenite njihov vrstni red na pultu."
+
+msgid "Hidden icons"
+msgstr "Skrite ikone"

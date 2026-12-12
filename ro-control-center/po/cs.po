@@ -393,3 +393,12 @@ msgstr "Nastavení"
 
 msgid "Done"
 msgstr "Hotovo"
+
+msgid "Panel icons"
+msgstr "Ikony na panelu"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Přetažením ikon změníte jejich pořadí na panelu."
+
+msgid "Hidden icons"
+msgstr "Skryté ikony"

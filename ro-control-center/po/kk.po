@@ -393,3 +393,12 @@ msgstr "Баптаулар"
 
 msgid "Done"
 msgstr "Дайын"
+
+msgid "Panel icons"
+msgstr "Панельдегі таңбашалар"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Панельдегі ретін өзгерту үшін таңбашаларды сүйреңіз."
+
+msgid "Hidden icons"
+msgstr "Жасырын таңбашалар"

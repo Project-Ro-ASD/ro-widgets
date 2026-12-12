@@ -393,3 +393,12 @@ msgstr "Pengaturan"
 
 msgid "Done"
 msgstr "Selesai"
+
+msgid "Panel icons"
+msgstr "Ikon panel"
+
+msgid "Drag icons to change their order in the panel."
+msgstr "Seret ikon untuk mengubah urutannya di panel."
+
+msgid "Hidden icons"
+msgstr "Ikon tersembunyi"
