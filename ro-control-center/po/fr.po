@@ -387,3 +387,15 @@ msgstr "Faites glisser les icônes pour changer leur ordre dans le tableau de bo
 
 msgid "Hidden icons"
 msgstr "Icônes masquées"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Applications"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Microphone"

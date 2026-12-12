@@ -1,0 +1,97 @@
+# SPDX-FileCopyrightText: 2026 Project Ro-ASD
+# SPDX-License-Identifier: GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_applet_org.ro.weather\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 21:12+0300\n"
+"PO-Revision-Date: 2026-12-11 17:30+0300\n"
+"Last-Translator: Project Ro-ASD\n"
+"Language-Team: Project Ro-ASD\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: contents/ui/ConfigGeneral.qml:107
+#, kde-format
+msgid "Location:"
+msgstr "Konum:"
+
+#: contents/ui/ConfigGeneral.qml:108
+#, kde-format
+msgid "Search for a city"
+msgstr "Şehir ara"
+
+#: contents/ui/ConfigGeneral.qml:145
+#, kde-format
+msgid "Temperature unit:"
+msgstr "Sıcaklık birimi:"
+
+#: contents/ui/ConfigGeneral.qml:149
+#, kde-format
+msgid "Celsius (°C)"
+msgstr "Santigrat (°C)"
+
+#: contents/ui/ConfigGeneral.qml:150
+#, kde-format
+msgid "Fahrenheit (°F)"
+msgstr "Fahrenheit (°F)"
+
+#: contents/ui/main.qml:31
+#, kde-format
+msgctxt "@label temperature with degree sign"
+msgid "%1°"
+msgstr "%1°"
+
+#: contents/ui/main.qml:117
+#, kde-format
+msgid "Choose a location to see the weather."
+msgstr "Hava durumunu görmek için bir konum seçin."
+
+#: contents/ui/main.qml:122
+#, kde-format
+msgid "Choose Location…"
+msgstr "Konum Seç…"
+
+#: contents/config/config.qml:12
+#, kde-format
+msgid "General"
+msgstr "Genel"
+
+#~ msgid "12-hour"
+#~ msgstr "12 saatlik biçim"
+
+#~ msgid "24-hour"
+#~ msgstr "24 saatlik biçim"
+
+#~ msgid "Font family:"
+#~ msgstr "Yazı tipi ailesi:"
+
+#~ msgid "Time format:"
+#~ msgstr "Saat biçimi:"
+
+#~ msgid "Use locale format"
+#~ msgstr "Yerel biçimi kullan"
+
+#~ msgid "Upcoming"
+#~ msgstr "Yaklaşan"
+
+#~ msgid "+ Add event"
+#~ msgstr "+ Etkinlik ekle"
+
+#~ msgid "No events"
+#~ msgstr "Etkinlik yok"
+
+#~ msgid "Today"
+#~ msgstr "Bugün"
+
+#~ msgid "public holiday"
+#~ msgstr "resmî tatil"
+
+#~ msgid "Previous month"
+#~ msgstr "Önceki ay"
+
+#~ msgid "Next month"
+#~ msgstr "Sonraki ay"

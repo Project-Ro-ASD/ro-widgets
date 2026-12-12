@@ -61,3 +61,55 @@ msgstr "Önceki ay"
 
 msgid "Next month"
 msgstr "Sonraki ay"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Show seconds:"
+msgstr "Saniyeleri göster:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Show date in panel:"
+msgstr "Panelde tarihi göster:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Automatic font size:"
+msgstr "Otomatik yazı boyutu:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Font size:"
+msgstr "Yazı boyutu:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "First day of week:"
+msgstr "Haftanın ilk günü:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Use locale setting"
+msgstr "Bölge ayarını kullan"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Monday"
+msgstr "Pazartesi"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Tuesday"
+msgstr "Salı"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Thursday"
+msgstr "Perşembe"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Friday"
+msgstr "Cuma"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Sunday"
+msgstr "Pazar"

@@ -108,6 +108,10 @@ ColumnLayout {
 
                 readonly property bool connected: Boolean(model.Connected)
                 readonly property string devName: model.DeviceFullName ?? model.Name ?? ""
+                // BluezQt.Device.battery null olabilir; piller yalnızca bağlıyken ve yüzde geçerliyken gösterilir.
+                readonly property var battery: (model.Device && model.Device.battery) ? model.Device.battery : null
+                readonly property int batteryPercent: battery ? battery.percentage : -1
+                readonly property bool batteryKnown: connected && battery !== null && batteryPercent >= 0
 
                 color: connected ? st.accentSoft : (devMouse.containsMouse ? st.hover : "transparent")
 
@@ -136,6 +140,40 @@ ColumnLayout {
                         text: devRow.connected ? i18n("Connected") : i18n("Not connected")
                         color: st.textMuted
                         font.pointSize: st.fontSmall
+                    }
+
+                    // KDE bluedevil DeviceItem.qml'deki gibi küçük pil rozeti; pil yoksa hiç yer kaplamaz.
+                    Rectangle {
+                        id: batteryBadge
+                        visible: devRow.batteryKnown
+                        implicitWidth: batteryRow.implicitWidth + 10
+                        implicitHeight: batteryRow.implicitHeight + 4
+                        radius: st.radiusItem
+                        color: st.glassRaised
+
+                        RowLayout {
+                            id: batteryRow
+                            anchors.centerIn: parent
+                            spacing: 3
+
+                            Kirigami.Icon {
+                                Layout.preferredWidth: 14
+                                Layout.preferredHeight: 14
+                                source: devRow.batteryPercent > 90 ? "battery-full-symbolic"
+                                    : devRow.batteryPercent > 65 ? "battery-good-symbolic"
+                                    : devRow.batteryPercent > 40 ? "battery-medium-symbolic"
+                                    : devRow.batteryPercent > 10 ? "battery-low-symbolic"
+                                    : "battery-caution-symbolic"
+                                isMask: true
+                                color: Kirigami.Theme.textColor
+                            }
+
+                            PC3.Label {
+                                text: i18nc("@info:status Battery percentage", "%1%", devRow.batteryPercent)
+                                color: st.textMuted
+                                font.pointSize: st.fontSmall
+                            }
+                        }
                     }
                 }
 

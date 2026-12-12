@@ -18,6 +18,11 @@ PlasmoidItem {
     property date now: new Date()
 
     readonly property string fullDate: Qt.locale().toString(root.now, "dddd d MMMM yyyy")
+    // Panelde tarih satırı için kısa tarih: "d MMM" ("12 Ara"); yerel biçim boşsa kısa yerel biçime düşer.
+    readonly property string shortDate: {
+        const short = Qt.locale().toString(root.now, "d MMM");
+        return short.length > 0 ? short : Qt.locale().toString(root.now, Locale.ShortFormat);
+    }
 
     // KDE sayısal saatin anahtarları: 0 = 12-hour, 1 = locale, 2 = 24-hour.
     readonly property string timeFormatString: {
@@ -76,24 +81,79 @@ PlasmoidItem {
         }
     }
 
-    compactRepresentation: PC3.Label {
-        id: clockLabel
+    compactRepresentation: Item {
+        id: clockItem
 
-        text: root.timeText
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
-        Layout.preferredWidth: implicitWidth + Kirigami.Units.smallSpacing * 2
+        readonly property bool showDate: Plasmoid.configuration.showDate
+        readonly property string dateText: root.shortDate
+
+        Layout.preferredWidth: clockColumn.implicitWidth + Kirigami.Units.smallSpacing * 2
+        // Tarih kapalıyken bugünkü görünüm: saatin tam yüksekliği, dikeyde ortalanır.
+        Layout.preferredHeight: clockItem.showDate ? clockColumn.implicitHeight : clockItem.implicitHeight
         Layout.fillHeight: true
 
-        font.family: Plasmoid.configuration.autoFontAndSize
-            ? Kirigami.Theme.defaultFont.family
-            : Plasmoid.configuration.fontFamily
-        font.pointSize: Plasmoid.configuration.autoFontAndSize
-            ? -1
-            : Plasmoid.configuration.fontSize
-        font.pixelSize: Plasmoid.configuration.autoFontAndSize
-            ? Math.max(1, Math.round((root.height > 0 ? root.height : Kirigami.Units.gridUnit * 2) * 0.7))
-            : -1
+        Column {
+            id: clockColumn
+
+            anchors.centerIn: parent
+            // Tarih satırı iki metin çizgisinin hemen altına bitsin, panel kenarına yapışmasın.
+            anchors.verticalCenterOffset: -Math.round(Kirigami.Units.smallSpacing / 2)
+            spacing: 0
+
+            PC3.Label {
+                id: clockLabel
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.timeText
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+
+                font.family: Plasmoid.configuration.autoFontAndSize
+                    ? Kirigami.Theme.defaultFont.family
+                    : Plasmoid.configuration.fontFamily
+                // QFont uyarısını önlemek için punta yalnızca otomatik değilken bağlanır (aksi halde -1 gider).
+                Binding {
+                    target: clockLabel.font
+                    property: "pointSize"
+                    when: !Plasmoid.configuration.autoFontAndSize
+                    value: Plasmoid.configuration.fontSize
+                    restoreMode: Binding.RestoreBindingOrValue
+                }
+                // Otomatik yazı boyutunda piksel boyutu panel yüksekliğine göre ölçeklenir.
+                Binding {
+                    target: clockLabel.font
+                    property: "pixelSize"
+                    when: Plasmoid.configuration.autoFontAndSize
+                    // Tarih satırı da sığsın diye iki satırda saat daha küçük.
+                    value: Math.max(1, Math.round((clockItem.height > 0
+                        ? clockItem.height : Kirigami.Units.gridUnit * 2) * (clockItem.showDate ? 0.45 : 0.7)))
+                    restoreMode: Binding.RestoreNone
+                }
+            }
+
+            // Tarih satırı açıksa saatin altında, daha küçük punto ile; kapalıysa hiç yer kaplamaz.
+            PC3.Label {
+                id: dateLabel
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: clockItem.showDate
+                text: clockItem.dateText
+                color: Kirigami.Theme.textColor
+                opacity: 0.7
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+
+                // Punto otomatik modda -1 olabildiği için saatin etkin boyutundan türetilir.
+                readonly property int clockSize: clockLabel.font.pointSize > 0
+                    ? clockLabel.font.pointSize
+                    : Math.max(1, Math.round((clockItem.height > 0
+                        ? clockItem.height : Kirigami.Units.gridUnit * 2) * 0.7 * 0.75))
+
+                font.family: clockLabel.font.family
+                font.pointSize: Math.max(1, Math.round(clockSize * 0.55))
+                font.weight: Font.Normal
+            }
+        }
 
         TapHandler {
             onTapped: root.expanded = !root.expanded

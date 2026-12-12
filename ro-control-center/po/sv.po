@@ -387,3 +387,15 @@ msgstr "Dra ikonerna för att ändra ordningen i panelen."
 
 msgid "Hidden icons"
 msgstr "Dolda ikoner"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Program"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

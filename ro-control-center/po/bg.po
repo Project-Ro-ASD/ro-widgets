@@ -387,3 +387,15 @@ msgstr "Плъзнете иконите, за да промените реда �
 
 msgid "Hidden icons"
 msgstr "Скрити икони"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Приложения"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Микрофон"

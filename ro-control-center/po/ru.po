@@ -387,3 +387,15 @@ msgstr "Перетащите значки, чтобы изменить их по
 
 msgid "Hidden icons"
 msgstr "Скрытые значки"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Программы"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Микрофон"

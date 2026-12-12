@@ -55,6 +55,10 @@ ColumnLayout {
         return percent
     }
 
+    MediaCard {
+        backend: root.backend
+    }
+
     ColumnLayout {
         Layout.fillWidth: true
         spacing: RoTokens.spaceSm

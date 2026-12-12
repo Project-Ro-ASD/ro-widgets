@@ -387,3 +387,15 @@ msgstr "გადაათრიეთ ხატულები პანელ�
 
 msgid "Hidden icons"
 msgstr "დამალული ხატულები"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "პროგრამები"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "მიკროფონი"

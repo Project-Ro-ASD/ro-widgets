@@ -387,3 +387,15 @@ msgstr "Arrastatu ikonoak panelean duten ordena aldatzeko."
 
 msgid "Hidden icons"
 msgstr "Ezkutuko ikonoak"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplikazioak"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofonoa"

@@ -387,3 +387,15 @@ msgstr "Przeciągnij ikony, aby zmienić ich kolejność na panelu."
 
 msgid "Hidden icons"
 msgstr "Ukryte ikony"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Programy"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

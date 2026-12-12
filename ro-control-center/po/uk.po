@@ -387,3 +387,15 @@ msgstr "Перетягніть піктограми, щоб змінити їх�
 
 msgid "Hidden icons"
 msgstr "Приховані піктограми"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Програми"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Мікрофон"

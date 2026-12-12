@@ -60,15 +60,75 @@ ColumnLayout {
         }
     }
 
-    SliderRow {
+    // Parlaklık: destekleyen her ekran için bir kaydırıcı (KDE parlaklık applet'i gibi).
+    // Tek ekranda etiket yok, görünüm eskisiyle aynı; çok ekranda satırın üstünde ekran adı var.
+    // 3'ten fazla ekranda liste sabit yükseklikte kalır ve kendi kaydırma çubuğuyla kaydırılır.
+    Flickable {
+        id: brightnessList
+
         visible: root.backend ? root.backend.brightnessAvailable : false
         Layout.fillWidth: true
-        iconName: "display-brightness-symbolic"
-        value: root.backend ? root.backend.brightness : 0
-        onMoved: v => {
-            if (root.backend) {
-                root.backend.setBrightness(v)
+        Layout.preferredHeight: Math.min(contentHeight, maxListHeight)
+        contentWidth: width
+        contentHeight: brightnessColumn.implicitHeight
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        interactive: contentHeight > height
+
+        // İlk üç satırın yüksekliği; fazlası alanı büyütmez.
+        // children[0] Repeater'ın kendisi; satır yüksekliği ilk gerçek satırdan alınır.
+        readonly property real maxListHeight: {
+            const row = brightnessRepeater.count > 0 ? brightnessRepeater.itemAt(0) : null;
+            return row ? row.implicitHeight * 3 + brightnessColumn.spacing * 2 : 0;
+        }
+
+        ColumnLayout {
+            id: brightnessColumn
+            // Kaydırıcı çubuğu yüzde etiketinin üstüne binmesin diye yer ayrılır.
+            width: brightnessList.width - (brightnessList.contentHeight > brightnessList.height
+                ? brightnessScrollBar.implicitWidth
+                : 0)
+            spacing: 8
+
+            Repeater {
+                id: brightnessRepeater
+                model: root.backend ? root.backend.displays.length : 0
+
+                delegate: ColumnLayout {
+                    id: displayRow
+                    readonly property var displayData: root.backend && index < root.backend.displays.length
+                        ? root.backend.displays[index]
+                        : null
+                    readonly property bool showLabel: root.backend ? root.backend.displays.length > 1 : false
+
+                    Layout.fillWidth: true
+                    spacing: 2
+
+                    PC3.Label {
+                        visible: displayRow.showLabel && displayRow.displayData !== null
+                        Layout.fillWidth: true
+                        text: displayRow.displayData ? displayRow.displayData.label : ""
+                        color: st.textMuted
+                        font.pointSize: Kirigami.Theme.smallFont.pointSize
+                    }
+
+                    SliderRow {
+                        Layout.fillWidth: true
+                        iconName: "display-brightness-symbolic"
+                        value: displayRow.displayData ? displayRow.displayData.brightness : 0
+                        onMoved: v => {
+                            if (root.backend && displayRow.displayData) {
+                                root.backend.setDisplayBrightness(displayRow.displayData.displayName, v)
+                            }
+                        }
+                    }
+                }
             }
+        }
+
+        PC3.ScrollBar.vertical: PC3.ScrollBar {
+            id: brightnessScrollBar
+            policy: PC3.ScrollBar.AsNeeded
         }
     }
 

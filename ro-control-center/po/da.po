@@ -387,3 +387,15 @@ msgstr "Træk ikonerne for at ændre rækkefølgen i panelet."
 
 msgid "Hidden icons"
 msgstr "Skjulte ikoner"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Programmer"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

@@ -387,3 +387,15 @@ msgstr "Trageți pictogramele pentru a le schimba ordinea în panou."
 
 msgid "Hidden icons"
 msgstr "Pictograme ascunse"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplicații"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Microfon"

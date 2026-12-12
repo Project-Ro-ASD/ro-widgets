@@ -387,3 +387,15 @@ msgstr "Kéo các biểu tượng để đổi thứ tự trên bảng."
 
 msgid "Hidden icons"
 msgstr "Biểu tượng bị ẩn"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr ""

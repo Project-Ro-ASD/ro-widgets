@@ -387,3 +387,15 @@ msgstr "Přetažením ikon změníte jejich pořadí na panelu."
 
 msgid "Hidden icons"
 msgstr "Skryté ikony"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplikace"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

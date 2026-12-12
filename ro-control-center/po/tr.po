@@ -383,3 +383,15 @@ msgstr "Paneldeki sırayı değiştirmek için simgeleri sürükleyin."
 
 msgid "Hidden icons"
 msgstr "Gizli simgeler"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Uygulamalar"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr "Ses çalan uygulama yok"
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

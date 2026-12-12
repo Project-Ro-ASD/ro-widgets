@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.6.5}
+Version:        %{?ro_version}%{!?ro_version:0.7.0}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -81,13 +81,16 @@ ln -s ../ro-launcher-servicemenu.path "%{buildroot}%{ro_userunitdir}/default.tar
 %find_lang plasma_applet_org.ro.launcher
 %find_lang plasma_applet_org.ro.controlcenter
 %find_lang plasma_applet_org.ro.clock
+%find_lang plasma_applet_org.ro.weather
 cat plasma_applet_org.ro.controlcenter.lang >> plasma_applet_org.ro.launcher.lang
 cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
+cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 
 %files -f plasma_applet_org.ro.launcher.lang
 %{_datadir}/plasma/plasmoids/org.ro.launcher
 %{_datadir}/plasma/plasmoids/org.ro.controlcenter
 %{_datadir}/plasma/plasmoids/org.ro.clock
+%{_datadir}/plasma/plasmoids/org.ro.weather
 %{_datadir}/icons/hicolor/scalable/apps/ro-start.svg
 %dir %{_libexecdir}/ro-widgets
 %{_libexecdir}/ro-widgets/ro-launcher-add-to-category
@@ -99,6 +102,20 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.7.0-1
+- New Ro Weather widget (org.ro.weather): current conditions and a four day
+  forecast from KDE's weather engine in a fixed-size card, °C or °F
+- Ro Control Center: "Now playing" card on the home page with previous,
+  play/pause and next; the popup keeps its height when a player appears
+- Ro Control Center: Audio page lists applications playing audio with their
+  own volume, plus a microphone row; Display page shows one brightness
+  slider per screen; Bluetooth devices show their battery level
+- Ro Control Center: Disks & Devices follows hotplug and safe removal powers
+  the drive off; quick section changes no longer leave a page half-animated
+- Ro Clock: optional date line in the panel, automatic or fixed font size,
+  seconds and first day of the week settings
+- Translations for the new strings
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.6.5-1
 - Ro Control Center: the tile list is removed from the settings window; tiles
   are ordered and hidden from the Quick Settings edit mode

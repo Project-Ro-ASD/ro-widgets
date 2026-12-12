@@ -387,3 +387,15 @@ msgstr "Húzza az ikonokat a panelen belüli sorrend módosításához."
 
 msgid "Hidden icons"
 msgstr "Rejtett ikonok"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Alkalmazások"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

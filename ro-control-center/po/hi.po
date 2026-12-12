@@ -387,3 +387,15 @@ msgstr "पटल में क्रम बदलने के लिए प्
 
 msgid "Hidden icons"
 msgstr "छिपे प्रतीक"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "अनुप्रयोग"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"

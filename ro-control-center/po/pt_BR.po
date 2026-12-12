@@ -387,3 +387,15 @@ msgstr "Arraste os ícones para alterar a ordem no painel."
 
 msgid "Hidden icons"
 msgstr "Ícones ocultos"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplicativos"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Microfone"

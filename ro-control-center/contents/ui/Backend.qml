@@ -19,6 +19,7 @@ import org.kde.plasma.private.batterymonitor
 import org.kde.plasma.private.battery
 import org.kde.plasma.private.volume
 import org.kde.plasma.private.clipboard as Clipboard
+import org.kde.plasma.private.mpris as Mpris
 import org.kde.plasma.plasma5support as Plasma5Support
 
 // KDE'nin kendi QML arka uç türleri tek yerde toplanır. Singleton'lar örneklenmez:
@@ -423,6 +424,43 @@ Item {
         defaultSink.muted = enable;
     }
 
+    // Uygulama ses akışları. SinkInput, PulseAudio'da çıkışa ses gönderen akışların adıdır.
+    SinkInputModel { id: paSinkInputModel }
+    PulseObjectFilterModel {
+        id: paSinkInputFilterModel
+        // KDE ses widget'ındaki filtre: sanal akışlar ve libcanberra olay sesleri listelenmez.
+        filters: [
+            { role: "VirtualStream", value: false },
+            { role: "Client", value: (client) => !client || client.name !== "libcanberra" },
+        ]
+        sourceModel: paSinkInputModel
+    }
+
+    // Yalnız gerçek oynatma akışları (uygulamalar sayfasının modeli).
+    property alias appStreamModel: paSinkInputFilterModel
+
+    // Mikrofon: varsayılan giriş cihazı. KDE ses widget'ı gibi PreferredDevice.source okunur.
+    SourceModel { id: paSourceModel }
+
+    readonly property var defaultSource: PreferredDevice.source ? PreferredDevice.source : null
+    readonly property bool micAvailable: paSourceModel.count > 0 && defaultSource !== null
+    readonly property real micVolume: defaultSource ? Math.max(0, Math.min(1, defaultSource.volume / PulseAudio.NormalVolume)) : 0
+    readonly property bool micMuted: defaultSource ? defaultSource.muted : false
+
+    function setMicVolume(value) {
+        if (!defaultSource) {
+            return;
+        }
+        defaultSource.volume = Math.round(PulseAudio.NormalVolume * Math.max(0, Math.min(1, value)));
+    }
+
+    function setMicMuted(enable) {
+        if (!defaultSource) {
+            return;
+        }
+        defaultSource.muted = enable;
+    }
+
     // --- Parlaklık ---
 
     ScreenBrightnessControl { id: screenBrightnessControl }
@@ -432,7 +470,7 @@ Item {
 
     function _refreshDisplays() {
         const displays = screenBrightnessControl.displays;
-        const roleIds = ["displayName", "isInternal", "brightness", "maxBrightness"]
+        const roleIds = ["displayName", "isInternal", "brightness", "maxBrightness", "label"]
             .map(name => displays.KItemModels.KRoleNames.role(name));
         _displaysInfo = [...Array(displays.rowCount()).keys()].map(i => {
             const modelIndex = displays.index(i, 0);
@@ -441,6 +479,7 @@ Item {
                 isInternal: displays.data(modelIndex, roleIds[1]),
                 brightness: displays.data(modelIndex, roleIds[2]),
                 maxBrightness: displays.data(modelIndex, roleIds[3]),
+                label: displays.data(modelIndex, roleIds[4]),
             };
         });
     }
@@ -471,6 +510,17 @@ Item {
         return _displaysInfo.length > 0 ? _displaysInfo[0] : null;
     }
 
+    // Parlaklık destekleyen her ekran (KDE'nin parlaklık applet'i gibi): görüntü sayfası
+    // her biri için ayrı bir kaydırıcı çizer. Değerler 0..1 aralığına indirgenir.
+    readonly property var displays: _displaysInfo.map(display => ({
+        displayName: display.displayName,
+        label: display.label || display.displayName,
+        brightness: display.maxBrightness > 0
+            ? Math.max(0, Math.min(1, display.brightness / display.maxBrightness))
+            : 0,
+        isInternal: display.isInternal,
+    }))
+
     readonly property real brightness: {
         const display = _mainDisplay;
         return (display && display.maxBrightness > 0)
@@ -478,15 +528,27 @@ Item {
             : 0;
     }
 
-    function setBrightness(value) {
-        const display = _mainDisplay;
-        if (!display || !brightnessAvailable) {
+    function setDisplayBrightness(displayName, value) {
+        if (!brightnessAvailable) {
+            return;
+        }
+        const display = _displaysInfo.find(item => item.displayName === displayName);
+        if (!display || display.maxBrightness <= 0) {
             return;
         }
         // OSD gereksiz: değişiklik arayüzde görünüyor (KDE'nin isSilent bayrağı).
         screenBrightnessControl.isSilent = true;
-        screenBrightnessControl.setBrightness(display.displayName,
+        screenBrightnessControl.setBrightness(displayName,
             Math.round(display.maxBrightness * Math.max(0, Math.min(1, value))));
+    }
+
+    // Ana ekranın kaydırıcısı; diğer sayfalar ve panel tekerleği bu API'yi kullanır.
+    function setBrightness(value) {
+        const display = _mainDisplay;
+        if (!display) {
+            return;
+        }
+        setDisplayBrightness(display.displayName, value);
     }
 
     // --- Klavye arka ışığı ve rengi ---
@@ -587,6 +649,39 @@ Item {
             inhibitionControl.inhibit(i18nd("plasma_applet_org.kde.plasma.battery", "The battery applet has enabled suppressing sleep and screen locking"));
         } else {
             inhibitionControl.uninhibit();
+        }
+    }
+
+    // --- Medya oynatıcı ---
+
+    // KDE'nin medya denetleyicisiyle aynı model: etkin oynatıcıyı ve parçasını verir.
+    Mpris.Mpris2Model { id: mprisModel }
+
+    // Etkin oynatıcı yokken null olur; parça adı boşsa da kart gösterilmez.
+    readonly property var mediaPlayer: mprisModel.currentPlayer
+    readonly property bool mediaAvailable: !!mediaPlayer && !!mediaPlayer.track
+    readonly property string mediaTitle: mediaAvailable ? mediaPlayer.track : ""
+    readonly property string mediaArtist: mediaAvailable ? mediaPlayer.artist : ""
+    readonly property string mediaArtUrl: mediaAvailable ? mediaPlayer.artUrl : ""
+    readonly property bool mediaPlaying: mediaAvailable && mediaPlayer.playbackStatus === Mpris.PlaybackStatus.Playing
+    readonly property bool mediaCanGoNext: mediaAvailable && mediaPlayer.canGoNext
+    readonly property bool mediaCanGoPrevious: mediaAvailable && mediaPlayer.canGoPrevious
+
+    function mediaPlayPause() {
+        if (mediaAvailable) {
+            mediaPlayer.PlayPause();
+        }
+    }
+
+    function mediaNext() {
+        if (mediaAvailable) {
+            mediaPlayer.Next();
+        }
+    }
+
+    function mediaPrevious() {
+        if (mediaAvailable) {
+            mediaPlayer.Previous();
         }
     }
 }

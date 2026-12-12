@@ -387,3 +387,15 @@ msgstr "Arrossegueu les icones per a canviar-ne l'orde en el plafó."
 
 msgid "Hidden icons"
 msgstr "Icones ocultes"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplicacions"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Micròfon"

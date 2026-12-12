@@ -77,6 +77,12 @@ Item {
         if (!page) {
             return
         }
+        // Süren animasyonu durdur; yoksa start() boş döner ve yeni sayfa soluk kalır.
+        pageSlideAnimation.stop()
+        if (pageSlideAnimation.page) {
+            pageSlideAnimation.page.x = 0
+            pageSlideAnimation.page.opacity = 1
+        }
         if (Kirigami.Units.longDuration === 0) {
             page.x = 0
             page.opacity = 1
@@ -150,6 +156,18 @@ Item {
     TileCatalog {
         id: tileCatalog
     }
+
+    // Medya kartı kaydırma alanının içinde durur; kart ve aralığı kadar pay kaydırma
+    // yüksekliğinden düşülür ki oynatıcı açılıp kapanınca popup boyu değişmesin.
+    readonly property real mediaCardSlot: 56 + RoTokens.spaceMd
+    // Düzenleme kipinde klasik kart gizlenir; kartlar düzeninde HomeCards yüklü kalır.
+    readonly property bool classicMediaCard: !root.editing && root.homeStyle === "classic"
+        && (root.backend ? root.backend.mediaAvailable : false)
+    readonly property bool cardsMediaCard: root.homeStyle === "cards"
+        && (root.backend ? root.backend.mediaAvailable : false)
+    // homeColumn içeriğine giren kart payı (düzenlemede HomeCards yer almaz).
+    readonly property real mediaCardContentSlot: (root.classicMediaCard || (!root.editing && root.cardsMediaCard))
+        ? root.mediaCardSlot : 0
 
     // Gösterilen kutucuklar, sırasıyla; klavye düzeni kutucuğu tek düzen varken anlamsız olduğundan düşer.
     readonly property var shownTiles: tileCatalog.shown(Plasmoid.configuration.tileOrder, Plasmoid.configuration.tileHidden)
@@ -375,9 +393,13 @@ Item {
                     // güç profili, pil ve sürgüler altta sabit durur. Döşemeler/Halka'da ana kısım ve durum
                     // kutucuklarının ilk sırası görünür, kalan kutucuklar kaydırılarak gelir.
                     // İç boşluk da sayılmazsa içerik birkaç piksel taşar ve kaydırma çubuğu boşuna çıkar.
-                    implicitHeight: Math.min(homeColumn.implicitHeight, root.homeStyle === "classic"
+                    // Medya kartının payı kaydırma yüksekliğinden düşülür: kart içerikte yer kaplar ama popup büyümez.
+                    implicitHeight: Math.min(homeColumn.implicitHeight - root.mediaCardContentSlot,
+                            root.homeStyle === "classic"
                             ? 4 * 52 + 3 * RoTokens.spaceSm
-                            : (homeStyleLoader.item ? homeStyleLoader.item.implicitHeight : 0) + RoTokens.spaceMd + 52)
+                            : (homeStyleLoader.item
+                                ? homeStyleLoader.item.implicitHeight - (root.cardsMediaCard ? root.mediaCardSlot : 0)
+                                : 0) + RoTokens.spaceMd + 52)
                         + topPadding + bottomPadding
                     contentWidth: availableWidth
                     PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
@@ -388,6 +410,11 @@ Item {
                         // Çubuğun yerini ScrollView zaten ayırır (availableWidth); satırlarla çubuk arasında bir boşluk kalsın
                         width: homeScroll.availableWidth - (homeScroll.effectiveScrollBarWidth > 0 ? RoTokens.spaceSm : 0)
                         spacing: RoTokens.spaceMd
+
+                        MediaCard {
+                            visible: root.classicMediaCard
+                            backend: root.backend
+                        }
 
                         GridLayout {
                             id: tileGrid

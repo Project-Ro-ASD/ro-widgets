@@ -387,3 +387,15 @@ msgstr "Σύρετε τα εικονίδια για να αλλάξετε τη �
 
 msgid "Hidden icons"
 msgstr "Κρυφά εικονίδια"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Εφαρμογές"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Μικρόφωνο"

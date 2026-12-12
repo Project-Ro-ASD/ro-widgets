@@ -387,3 +387,15 @@ msgstr "Tempkite piktogramas, kad pakeistumėte jų tvarką skydelyje."
 
 msgid "Hidden icons"
 msgstr "Paslėptos piktogramos"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Programos"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofonas"

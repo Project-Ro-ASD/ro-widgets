@@ -387,3 +387,15 @@ msgstr "Arrastre as iconas para cambiar a orde no panel."
 
 msgid "Hidden icons"
 msgstr "Iconas agochadas"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplicacións"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Micrófono"

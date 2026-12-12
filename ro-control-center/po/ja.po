@@ -387,3 +387,15 @@ msgstr "アイコンをドラッグしてパネルでの順序を変更します
 
 msgid "Hidden icons"
 msgstr "隠したアイコン"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "アプリケーション"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "マイク"

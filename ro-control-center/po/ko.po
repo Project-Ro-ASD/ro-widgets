@@ -387,3 +387,15 @@ msgstr "아이콘을 끌어서 패널에서의 순서를 바꾸십시오."
 
 msgid "Hidden icons"
 msgstr "숨긴 아이콘"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "앱"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "마이크"
