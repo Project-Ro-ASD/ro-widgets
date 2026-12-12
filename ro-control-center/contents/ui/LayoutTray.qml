@@ -19,6 +19,8 @@ Item {
     property var backend
     // "" genel sayfa; diğer değerler LayoutRo'daki sekme kimlikleri.
     property string section: ""
+    // Ro tepsisinin "Diğer uygulamalar" bölümü; Control Center tepsinin içindeyken ana sayfanın en altında kurulur.
+    property Component footer: null
     // Ana sayfa görünümü düzen seçiminden gelir: Döşemeler (kartlar) ve Halka bu düzenin ana sayfa stilleridir.
     readonly property string homeStyle: ({ kartlar: "cards", halka: "ring" })[Plasmoid.configuration.layout] ?? "classic"
 
@@ -334,6 +336,16 @@ Item {
                                 backend: root.backend
                                 onSectionRequested: id => root.section = id
                             }
+                        }
+
+                        Loader {
+                            id: footerLoader
+                            Layout.fillWidth: true
+                            active: root.footer !== null
+                            visible: active
+                            // Listede öğe yoksa bölüm kendini gizler; boş yer kalmasın.
+                            Layout.preferredHeight: item && item.visible ? item.implicitHeight : 0
+                            sourceComponent: root.footer
                         }
                     }
                 }
