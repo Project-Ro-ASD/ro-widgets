@@ -2,7 +2,7 @@
 %global ro_userunitdir %{_prefix}/lib/systemd/user
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.3.0}
+Version:        %{?ro_version}%{!?ro_version:0.4.0}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -96,6 +96,14 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.4.0-1
+- New widget Ro Clock (org.ro.clock): panel clock with a calendar popup,
+  navy date header, ISO week numbers, holiday and event marks and an
+  Upcoming card (TEP-04 B1+B3); Turkish translation included
+- Ro Clock: the calendar fills the popup frame instead of sitting in it as
+  a second bordered card; the Upcoming card uses the glass surface
+- Ro Control Center: network list signal icons are monochrome
+
 * Thu Dec 10 2026 Project Ro-ASD - 0.3.0-1
 - Ro Control Center: status pages (network, Bluetooth, audio, display, power,
   keyboard) as quick settings tiles that open their own section with a slide
