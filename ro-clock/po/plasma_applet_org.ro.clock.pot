@@ -50,3 +50,9 @@ msgstr ""
 #: contents/ui/UpcomingCard.qml:79
 msgid "public holiday"
 msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Next month"
+msgstr ""
