@@ -7,6 +7,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import QtCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.extras as PlasmaExtras
@@ -38,6 +39,32 @@ Item {
 
     // Kullanıcı kategorileri açıksa ana ekran popup'ın tamamını kullanır (kaydırılabilir alan)
     readonly property bool categoriesEnabled: kickoff.categoryStore?.enabled ?? false
+    readonly property bool showRecentFiles: Plasmoid.configuration.showRecentFiles ?? true
+    readonly property string userHomePath: {
+        let p = String(StandardPaths.writableLocation(StandardPaths.HomeLocation) ?? "");
+        if (p.startsWith("file://")) p = p.slice(7);
+        return p.endsWith("/") && p.length > 1 ? p.slice(0, -1) : p;
+    }
+
+    function recentFileSubtitle(urlVal, descVal) {
+        const raw = String(urlVal ?? descVal ?? "");
+        if (!raw) return "";
+        let path = raw;
+        if (path.startsWith("file://")) {
+            path = path.slice(7);
+        }
+        try {
+            path = decodeURIComponent(path);
+        } catch (e) {
+        }
+        const slash = path.lastIndexOf("/");
+        if (slash < 0) return String(descVal ?? path);
+        let folder = slash === 0 ? "/" : path.slice(0, slash);
+        if (root.userHomePath && (folder === root.userHomePath || folder.startsWith(root.userHomePath + "/"))) {
+            folder = "~" + folder.slice(root.userHomePath.length);
+        }
+        return folder;
+    }
 
     function withAlpha(c, factor) {
         return Qt.rgba(c.r, c.g, c.b, c.a * factor);
@@ -166,9 +193,10 @@ Item {
 
     //BEGIN Modern Mod klavye gezinmesi
     property bool kbdActive: false
-    // "search", "fav", "cat", "allApps", "tabs" (tüm uygulamalar yan sekmeleri), "power"
+    // "search", "fav", "recent", "cat", "allApps", "tabs" (tüm uygulamalar yan sekmeleri), "power"
     property string kbdSection: "search"
     property int kbdFavIndex: 0
+    property int kbdRecentIndex: 0
     property int kbdCatIndex: 0
     // -1: kategori başlığı, >= 0: kategori içi uygulama dizini
     property int kbdCatItemIndex: -1
@@ -182,6 +210,14 @@ Item {
 
     function hasCategories() {
         return root.categoriesEnabled && (kickoff.categoryStore?.categories?.length ?? 0) > 0;
+    }
+
+    function hasRecentFiles() {
+        return root.showRecentFiles && (kickoff.recentDocsModel?.count ?? 0) > 0;
+    }
+
+    function recentFilesVisibleCount() {
+        return Math.min(3, kickoff.recentDocsModel?.count ?? 0);
     }
 
     function categoryVisibleAppCount(catIdx) {
@@ -206,6 +242,9 @@ Item {
         if (!root.kbdActive) return;
         if (root.kbdSection === "fav") {
             const item = homeFavoritesGrid.itemAtIndex(root.kbdFavIndex);
+            if (item) ensureHomeItemVisible(item);
+        } else if (root.kbdSection === "recent") {
+            const item = recentFilesRepeater.itemAt(root.kbdRecentIndex);
             if (item) ensureHomeItemVisible(item);
         } else if (root.kbdSection === "cat") {
             const card = catRepeater.itemAt(root.kbdCatIndex);
@@ -232,6 +271,9 @@ Item {
         root.kbdSection = section;
         if (section === "fav") {
             root.kbdFavIndex = Math.max(0, Math.min(homeFavoritesGrid.count - 1, index));
+        } else if (section === "recent") {
+            const maxRecent = Math.max(0, recentFilesVisibleCount() - 1);
+            root.kbdRecentIndex = Math.max(0, Math.min(maxRecent, index));
         } else if (section === "cat") {
             const maxCat = (kickoff.categoryStore?.categories?.length ?? 1) - 1;
             root.kbdCatIndex = Math.max(0, Math.min(maxCat, index));
@@ -284,6 +326,8 @@ Item {
         }
         if (homeFavoritesGrid.count > 0) {
             enterHomeSection("fav", 0);
+        } else if (hasRecentFiles()) {
+            enterHomeSection("recent", 0);
         } else if (hasCategories()) {
             enterHomeSection("cat", 0, -1);
         } else {
@@ -294,6 +338,7 @@ Item {
     function moveTab(forward) {
         const order = ["search"];
         if (homeFavoritesGrid.count > 0) order.push("fav");
+        if (hasRecentFiles()) order.push("recent");
         if (hasCategories()) order.push("cat");
         order.push("allApps");
         order.push("power");
@@ -307,6 +352,8 @@ Item {
             enterSearchSection();
         } else if (target === "fav") {
             enterHomeSection("fav", 0);
+        } else if (target === "recent") {
+            enterHomeSection("recent", 0);
         } else if (target === "cat") {
             enterHomeSection("cat", 0, -1);
         } else if (target === "allApps") {
@@ -347,6 +394,9 @@ Item {
                 } else if (Math.floor(idx / cols) < Math.floor((count - 1) / cols)) {
                     // Alt satır kısa: o satırın son öğesine in
                     idx = count - 1;
+                } else if (hasRecentFiles()) {
+                    enterHomeSection("recent", 0);
+                    return true;
                 } else if (hasCategories()) {
                     enterHomeSection("cat", 0, -1);
                     return true;
@@ -356,6 +406,34 @@ Item {
                 }
             }
             root.kbdFavIndex = idx;
+            scrollKbdFocusIntoView();
+            return true;
+        }
+
+        if (root.kbdSection === "recent") {
+            const count = recentFilesVisibleCount();
+            if (count <= 0) return false;
+            if (key === Qt.Key_Up) {
+                if (root.kbdRecentIndex > 0) {
+                    root.kbdRecentIndex--;
+                } else if (homeFavoritesGrid.count > 0) {
+                    enterHomeSection("fav", homeFavoritesGrid.count - 1);
+                    return true;
+                } else {
+                    enterSearchSection();
+                    return true;
+                }
+            } else if (key === Qt.Key_Down) {
+                if (root.kbdRecentIndex + 1 < count) {
+                    root.kbdRecentIndex++;
+                } else if (hasCategories()) {
+                    enterHomeSection("cat", 0, -1);
+                    return true;
+                } else {
+                    enterPowerSection();
+                    return true;
+                }
+            }
             scrollKbdFocusIntoView();
             return true;
         }
@@ -383,6 +461,9 @@ Item {
                         root.kbdCatIndex--;
                         const prevApps = categoryVisibleAppCount(root.kbdCatIndex);
                         root.kbdCatItemIndex = prevApps > 0 ? prevApps - 1 : -1;
+                    } else if (hasRecentFiles()) {
+                        enterHomeSection("recent", recentFilesVisibleCount() - 1);
+                        return true;
                     } else if (homeFavoritesGrid.count > 0) {
                         enterHomeSection("fav", homeFavoritesGrid.count - 1);
                         return true;
@@ -459,6 +540,9 @@ Item {
                     const lastCat = kickoff.categoryStore.categories.length - 1;
                     enterHomeSection("cat", lastCat, -1);
                     return true;
+                } else if (hasRecentFiles()) {
+                    enterHomeSection("recent", recentFilesVisibleCount() - 1);
+                    return true;
                 } else if (homeFavoritesGrid.count > 0) {
                     enterHomeSection("fav", homeFavoritesGrid.count - 1);
                     return true;
@@ -490,6 +574,8 @@ Item {
                     const lastCat = kickoff.categoryStore.categories.length - 1;
                     const lastApps = categoryVisibleAppCount(lastCat);
                     enterHomeSection("cat", lastCat, lastApps > 0 ? lastApps - 1 : -1);
+                } else if (hasRecentFiles()) {
+                    enterHomeSection("recent", recentFilesVisibleCount() - 1);
                 } else if (homeFavoritesGrid.count > 0) {
                     enterHomeSection("fav", homeFavoritesGrid.count - 1);
                 } else {
@@ -506,6 +592,11 @@ Item {
         if (root.kbdSection === "fav") {
             if (root.kbdFavIndex >= 0 && root.kbdFavIndex < homeFavoritesGrid.count) {
                 root.launch(homeFavoritesGrid.model, root.kbdFavIndex);
+                return true;
+            }
+        } else if (root.kbdSection === "recent") {
+            if (root.kbdRecentIndex >= 0 && root.kbdRecentIndex < recentFilesVisibleCount()) {
+                root.launch(kickoff.recentDocsModel, root.kbdRecentIndex);
                 return true;
             }
         } else if (root.kbdSection === "cat") {
@@ -538,6 +629,12 @@ Item {
         if (!root.kbdActive) return false;
         if (root.kbdSection === "fav") {
             const item = homeFavoritesGrid.itemAtIndex(root.kbdFavIndex);
+            if (item) {
+                item.openContextMenu();
+                return true;
+            }
+        } else if (root.kbdSection === "recent") {
+            const item = recentFilesRepeater.itemAt(root.kbdRecentIndex);
             if (item) {
                 item.openContextMenu();
                 return true;
@@ -1327,6 +1424,119 @@ Item {
                                         : col * homeFavoritesGrid.cellWidth;
                                 }
                                 y: Math.floor(Math.max(0, favDropArea.dropIndex) / homeFavoritesGrid.columns) * homeFavoritesGrid.cellHeight + 8
+                            }
+                        }
+                    }
+                }
+
+                // Son dosyalar kartı: son açılan en fazla 3 belge
+                Rectangle {
+                    id: recentFilesCard
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: recentColumn.implicitHeight + 20
+                    visible: root.hasRecentFiles()
+                    color: root.st.glass
+                    radius: root.st.radiusCard
+                    border.color: root.st.glassBorder
+                    border.width: root.st.borderWidth
+
+                    // ActionMenu'nun beklediği view.model arayüzü
+                    readonly property var model: kickoff.recentDocsModel
+
+                    ColumnLayout {
+                        id: recentColumn
+                        anchors.fill: parent
+                        anchors.margins: 10
+                        spacing: 4
+
+                        PlasmaComponents.Label {
+                            text: i18n("Recent Files")
+                            font.pointSize: root.st.fontSmall
+                            font.weight: Font.DemiBold
+                            color: root.st.textMuted
+                            Layout.leftMargin: 6
+                            Layout.topMargin: 2
+                        }
+
+                        Repeater {
+                            id: recentFilesRepeater
+                            model: kickoff.recentDocsModel
+
+                            delegate: Item {
+                                id: recentDelegate
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: visible ? 48 : 0
+                                visible: index < 3
+
+                                readonly property var view: recentFilesCard
+                                readonly property int index: model.index
+                                readonly property bool kbdFocused: root.kbdActive && root.kbdSection === "recent" && root.kbdRecentIndex === recentDelegate.index
+
+                                function openContextMenu() {
+                                    root.openNativeActionMenu(recentDelegate, model, width / 2, height / 2, false);
+                                }
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 2
+                                    radius: root.st.radiusItem
+                                    color: recentHov.pressed ? root.st.pressed : (recentHov.containsMouse ? root.st.hover : "transparent")
+                                    border.color: recentDelegate.kbdFocused ? Kirigami.Theme.highlightColor : "transparent"
+                                    border.width: recentDelegate.kbdFocused ? 2 : 0
+
+                                    Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+
+                                    RowLayout {
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 8
+                                        anchors.rightMargin: 8
+                                        spacing: 10
+
+                                        Kirigami.Icon {
+                                            Layout.preferredWidth: 28
+                                            Layout.preferredHeight: 28
+                                            source: model.decoration ?? model.icon ?? "text-x-generic"
+                                        }
+
+                                        ColumnLayout {
+                                            Layout.fillWidth: true
+                                            spacing: 1
+
+                                            PlasmaComponents.Label {
+                                                Layout.fillWidth: true
+                                                text: model.display ?? ""
+                                                font.pointSize: root.st.fontSmall
+                                                font.weight: Font.Medium
+                                                elide: Text.ElideRight
+                                            }
+
+                                            PlasmaComponents.Label {
+                                                Layout.fillWidth: true
+                                                readonly property string sub: root.recentFileSubtitle(model.url ?? model.favoriteId, model.description)
+                                                visible: sub.length > 0
+                                                text: sub
+                                                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                                                color: root.st.textMuted
+                                                elide: Text.ElideMiddle
+                                            }
+                                        }
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: recentHov
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: mouse => {
+                                        if (mouse.button === Qt.RightButton) {
+                                            root.openNativeActionMenu(recentDelegate, model, mouse.x, mouse.y, false);
+                                        } else {
+                                            root.launch(kickoff.recentDocsModel, recentDelegate.index);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }

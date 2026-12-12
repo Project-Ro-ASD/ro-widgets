@@ -104,3 +104,9 @@ msgstr "Ro Launcher לא נמצא בלוח."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "להציג את הכפתור + לקטגוריות חדשות"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

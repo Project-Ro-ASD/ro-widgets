@@ -108,3 +108,37 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml
 msgid "Sunday"
 msgstr ""
+
+msgctxt "time offset in hours relative to local time"
+msgid "%1 h"
+msgstr ""
+
+msgid "+ City"
+msgstr ""
+
+msgid "Add city"
+msgstr ""
+
+msgid "Add…"
+msgstr ""
+
+msgid "Cities:"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Search city or time zone…"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "World Clocks"
+msgstr ""
+
+msgid "World clocks"
+msgstr ""

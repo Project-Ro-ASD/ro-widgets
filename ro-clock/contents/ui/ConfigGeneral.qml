@@ -5,9 +5,11 @@
 */
 
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
+import org.kde.plasma.private.digitalclock as DigitalClock
 
 KCM.SimpleKCM {
     id: root
@@ -19,6 +21,36 @@ KCM.SimpleKCM {
     property int cfg_fontSize
     property bool cfg_showDate
     property int cfg_firstDayOfWeek
+    property var cfg_worldClockZones: []
+
+    function addWorldClockZone(zoneId) {
+        if (!zoneId) {
+            return;
+        }
+        const current = Array.from(root.cfg_worldClockZones || []);
+        if (current.indexOf(zoneId) === -1) {
+            current.push(zoneId);
+            root.cfg_worldClockZones = current;
+        }
+    }
+
+    function removeWorldClockZone(index) {
+        const current = Array.from(root.cfg_worldClockZones || []);
+        if (index >= 0 && index < current.length) {
+            current.splice(index, 1);
+            root.cfg_worldClockZones = current;
+        }
+    }
+
+    DigitalClock.TimeZoneModel {
+        id: timeZoneModel
+    }
+
+    DigitalClock.TimeZoneFilterProxy {
+        id: timeZoneProxy
+        sourceModel: timeZoneModel
+        filterString: zoneSearchField.text
+    }
 
     Kirigami.FormLayout {
         QQC2.ComboBox {
@@ -102,6 +134,98 @@ KCM.SimpleKCM {
             // Anahtar 1 = Pazartesi ... 7 = Pazar, -1 = yerel ayar.
             Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_firstDayOfWeek))
             onActivated: root.cfg_firstDayOfWeek = currentValue
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("World clocks")
+        }
+
+        ColumnLayout {
+            Kirigami.FormData.label: i18n("Cities:")
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+
+            Repeater {
+                model: root.cfg_worldClockZones || []
+
+                delegate: RowLayout {
+                    required property int index
+                    required property string modelData
+
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing
+
+                    QQC2.Label {
+                        Layout.fillWidth: true
+                        readonly property string cityName: DigitalClock.TimeZonesI18n.i18nCity(modelData) || modelData
+                        text: cityName !== modelData ? (cityName + " (" + modelData + ")") : modelData
+                        elide: Text.ElideRight
+                    }
+
+                    QQC2.ToolButton {
+                        icon.name: "list-remove"
+                        QQC2.ToolTip.text: i18n("Remove")
+                        QQC2.ToolTip.visible: hovered
+                        onClicked: root.removeWorldClockZone(index)
+                    }
+                }
+            }
+
+            QQC2.Button {
+                icon.name: "list-add"
+                text: i18n("Add…")
+                onClicked: {
+                    zoneSearchField.text = "";
+                    addZoneDialog.open();
+                    zoneSearchField.forceActiveFocus();
+                }
+            }
+        }
+    }
+
+    QQC2.Dialog {
+        id: addZoneDialog
+        title: i18n("Add city")
+        modal: true
+        standardButtons: QQC2.Dialog.Cancel
+        anchors.centerIn: QQC2.Overlay.overlay
+        width: Math.min(root.width - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 24)
+        height: Math.min(root.height - Kirigami.Units.gridUnit * 2, Kirigami.Units.gridUnit * 22)
+
+        contentItem: ColumnLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            Kirigami.SearchField {
+                id: zoneSearchField
+                Layout.fillWidth: true
+                placeholderText: i18n("Search city or time zone…")
+            }
+
+            QQC2.ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ListView {
+                    id: zoneListView
+                    clip: true
+                    model: timeZoneProxy
+
+                    delegate: QQC2.ItemDelegate {
+                        required property string timeZoneId
+                        required property string city
+                        required property string region
+
+                        width: zoneListView.width
+                        text: city + (region ? (" — " + region) : "")
+                        enabled: (root.cfg_worldClockZones || []).indexOf(timeZoneId) === -1
+                        onClicked: {
+                            root.addWorldClockZone(timeZoneId);
+                            addZoneDialog.close();
+                        }
+                    }
+                }
+            }
         }
     }
 }

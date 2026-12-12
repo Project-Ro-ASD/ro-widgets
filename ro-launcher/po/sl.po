@@ -104,3 +104,9 @@ msgstr "Ro Launcherja ni bilo mogoče najti na pultu."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Pokaži gumb + za nove kategorije"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

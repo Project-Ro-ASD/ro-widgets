@@ -41,5 +41,10 @@
       <label>Calendar event plugins</label>
       <default>holidaysevents,pimevents</default>
     </entry>
+    <!-- Dünya saatleri kartında gösterilecek IANA saat dilimi kimlikleri. -->
+    <entry name="worldClockZones" type="StringList">
+      <label>World clock time zones</label>
+      <default></default>
+    </entry>
   </group>
 </kcfg>

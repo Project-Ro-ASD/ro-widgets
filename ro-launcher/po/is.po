@@ -104,3 +104,9 @@ msgstr "Ro Launcher fannst ekki á spjaldinu."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Sýna +-hnappinn fyrir nýja flokka"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

@@ -104,3 +104,9 @@ msgstr "Ro Launcher wurde in der Kontrollleiste nicht gefunden."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Schaltfläche + für neue Kategorien anzeigen"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

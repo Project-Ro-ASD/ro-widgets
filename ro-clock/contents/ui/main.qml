@@ -203,6 +203,7 @@ PlasmoidItem {
             anchors.bottomMargin: -popupItem.frameBottom
             shownDate: root.now
             timeText: root.timeText
+            timeFormatString: root.timeFormatString
             expanded: root.expanded
         }
     }

@@ -104,3 +104,9 @@ msgstr "Không tìm thấy Ro Launcher trên bảng điều khiển."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Hiện nút + cho phân loại mới"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

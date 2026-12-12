@@ -104,3 +104,9 @@ msgstr "在面板中找不到 Ro Launcher。"
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "顯示新增分類的 + 按鈕"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

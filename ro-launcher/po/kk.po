@@ -104,3 +104,9 @@ msgstr "Панельден Ro Launcher табылмады."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Жаңа санаттар үшін + түймесін көрсету"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

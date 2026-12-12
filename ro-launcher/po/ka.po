@@ -104,3 +104,9 @@ msgstr "Ro Launcher პანელზე ვერ მოიძებნა."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "ახალი კატეგორიებისთვის + ღილაკის ჩვენება"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

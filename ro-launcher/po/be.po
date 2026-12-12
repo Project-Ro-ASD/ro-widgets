@@ -104,3 +104,9 @@ msgstr "Ro Launcher не знойдзены на панэлі."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Паказваць кнопку + для новых катэгорый"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

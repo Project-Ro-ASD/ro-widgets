@@ -104,3 +104,9 @@ msgstr "A Ro Launcher nem található a panelen."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "A + gomb megjelenítése új kategóriákhoz"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

@@ -104,3 +104,9 @@ msgstr "Ro Launcher ne troviĝis en la panelo."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Montri la butonon + por novaj kategorioj"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

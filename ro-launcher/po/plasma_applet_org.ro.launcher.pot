@@ -104,3 +104,9 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr ""
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

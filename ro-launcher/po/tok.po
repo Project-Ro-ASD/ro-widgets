@@ -104,3 +104,9 @@ msgstr "Ro Launcher li lon ala supa."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "o lukin e nena + tawa kulupu sin"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""
