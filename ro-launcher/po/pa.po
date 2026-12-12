@@ -104,3 +104,9 @@ msgstr "ਪੈਨਲ ਵਿੱਚ Ro Launcher ਨਹੀਂ ਲੱਭਿਆ।"
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "ਨਵੀਂ ਸ਼੍ਰੇਣੀਆਂ ਲਈ + ਬਟਨ ਵੇਖਾਓ"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

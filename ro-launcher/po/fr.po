@@ -104,3 +104,9 @@ msgstr "Ro Launcher est introuvable dans le tableau de bord."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Afficher le bouton + pour les nouvelles catégories"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

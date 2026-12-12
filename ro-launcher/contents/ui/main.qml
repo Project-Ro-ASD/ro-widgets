@@ -142,6 +142,14 @@ PlasmoidItem {
         ordering: 1 // Popular / Frequently Used
         shownItems: Kicker.RecentUsageModel.OnlyApps
     }
+
+    // Modern moddaki "Son Dosyalar" kartı: sadece belgeler
+    readonly property alias recentDocsModel: recentDocsModel
+    Kicker.RecentUsageModel {
+        id: recentDocsModel
+        favoritesModel: kickoff.rootModel.favoritesModel
+        shownItems: Kicker.RecentUsageModel.OnlyDocs
+    }
     //END
 
 

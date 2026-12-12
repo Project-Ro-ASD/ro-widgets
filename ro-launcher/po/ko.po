@@ -104,3 +104,9 @@ msgstr "패널에서 Ro Launcher를 찾을 수 없습니다."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "새 분류용 + 단추 표시"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

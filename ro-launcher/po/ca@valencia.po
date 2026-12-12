@@ -104,3 +104,9 @@ msgstr "No s'ha trobat el Ro Launcher al plafó."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Mostra el botó + per a categories noves"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

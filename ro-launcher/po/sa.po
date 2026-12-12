@@ -104,3 +104,9 @@ msgstr "फलके Ro Launcher न प्राप्तम्।"
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "नूतनवर्गेभ्यः + कीलं दर्शयतु"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

@@ -104,3 +104,9 @@ msgstr "Το Ro Launcher δεν βρέθηκε στον πίνακα."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Εμφάνιση του κουμπιού + για νέες κατηγορίες"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

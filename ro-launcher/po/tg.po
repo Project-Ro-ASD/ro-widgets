@@ -104,3 +104,9 @@ msgstr "Ro Launcher дар лавҳа ёфт нашуд."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Намоиши тугмаи + барои категорияҳои нав"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

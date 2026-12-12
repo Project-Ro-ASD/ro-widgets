@@ -104,3 +104,9 @@ msgstr "പാനലിൽ Ro Launcher കണ്ടെത്തിയില്�
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "പുതിയ വിഭാഗങ്ങൾക്കുള്ള + ബട്ടൺ കാണിക്കുക"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

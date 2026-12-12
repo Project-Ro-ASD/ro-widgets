@@ -104,3 +104,9 @@ msgstr "لم يُعثر على Ro Launcher في اللوحة."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "إظهار زر + للفئات الجديدة"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

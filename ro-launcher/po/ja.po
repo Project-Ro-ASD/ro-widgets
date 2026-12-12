@@ -104,3 +104,9 @@ msgstr "パネルに Ro Launcher が見つかりません。"
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "新しいカテゴリ用の + ボタンを表示"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

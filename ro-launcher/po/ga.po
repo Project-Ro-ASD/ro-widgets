@@ -104,3 +104,9 @@ msgstr "Níor aimsíodh Ro Launcher ar an bpainéal."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Taispeáin an cnaipe + do chatagóirí nua"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

@@ -104,3 +104,9 @@ msgstr "பலகத்தில் Ro Launcher கண்டுபிடிக�
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "புதிய வகைகளுக்கான + பொத்தானைக் காட்டு"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

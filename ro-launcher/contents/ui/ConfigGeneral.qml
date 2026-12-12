@@ -42,6 +42,7 @@ KCM.SimpleKCM {
     property alias cfg_useClassicCategoriesView: useClassicCategoriesViewCheckbox.checked
     property alias cfg_showCustomCategories: showCustomCategoriesCheckbox.checked
     property alias cfg_showAddCategoryButton: showAddCategoryButtonCheckbox.checked
+    property alias cfg_showRecentFiles: showRecentFilesCheckbox.checked
 
     Kirigami.FormLayout {
         QQC2.Button {
@@ -209,6 +210,11 @@ KCM.SimpleKCM {
             id: showAddCategoryButtonCheckbox
             enabled: showCustomCategoriesCheckbox.checked
             text: i18n("Show the + button for new categories")
+        }
+
+        QQC2.CheckBox {
+            id: showRecentFilesCheckbox
+            text: i18n("Show recent files")
         }
 
         QQC2.Button {

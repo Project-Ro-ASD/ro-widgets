@@ -104,3 +104,9 @@ msgstr "Ro Launcher lett sik nich in't Paneel finnen."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "De +-Knopp för nieg Kategorien wiesen"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

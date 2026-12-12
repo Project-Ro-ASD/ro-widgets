@@ -104,3 +104,9 @@ msgstr "Non se atopou Ro Launcher no panel."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Mostrar o botón + para categorías novas"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

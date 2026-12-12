@@ -104,3 +104,9 @@ msgstr "Ro Launcher sa na paneli nenašiel."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Zobraziť tlačidlo + pre nové kategórie"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

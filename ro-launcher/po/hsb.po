@@ -104,3 +104,9 @@ msgstr "Ro Launcher njeje so na panelu namakał."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Tłóčatko + za nowe kategorije pokazać"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""

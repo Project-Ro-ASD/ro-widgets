@@ -104,3 +104,9 @@ msgstr "Skydelyje nerasta Ro Launcher."
 #: contents/ui/ConfigGeneral.qml
 msgid "Show the + button for new categories"
 msgstr "Rodyti + mygtuką naujoms kategorijoms"
+
+msgid "Recent Files"
+msgstr ""
+
+msgid "Show recent files"
+msgstr ""
