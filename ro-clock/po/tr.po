@@ -113,3 +113,37 @@ msgstr "Cumartesi"
 #: contents/ui/ConfigGeneral.qml
 msgid "Sunday"
 msgstr "Pazar"
+
+msgctxt "time offset in hours relative to local time"
+msgid "%1 h"
+msgstr "%1 sa"
+
+msgid "+ City"
+msgstr "+ Şehir"
+
+msgid "Add city"
+msgstr "Şehir ekle"
+
+msgid "Add…"
+msgstr "Ekle…"
+
+msgid "Cities:"
+msgstr "Şehirler:"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Search city or time zone…"
+msgstr "Şehir ya da saat dilimi ara…"
+
+msgid "Tomorrow"
+msgstr "Yarın"
+
+msgid "Yesterday"
+msgstr "Dün"
+
+msgid "World Clocks"
+msgstr "Dünya Saatleri"
+
+msgid "World clocks"
+msgstr "Dünya saatleri"

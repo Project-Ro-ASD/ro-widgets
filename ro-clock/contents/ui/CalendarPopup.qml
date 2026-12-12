@@ -18,6 +18,7 @@ Rectangle {
 
     property date shownDate: new Date()
     property string timeText: ""
+    property string timeFormatString: "HH:mm"
     property bool expanded: false
     property date selectedDate: new Date()
 
@@ -276,10 +277,22 @@ Rectangle {
 
             UpcomingCard {
                 Layout.fillWidth: true
+                visibleRows: worldClocks.visible ? 2 : 4
                 calendar: calendar
                 selectedDate: root.selectedDate
                 today: root.today
                 onAddEventRequested: root.addEvent()
+            }
+
+            WorldClocksCard {
+                id: worldClocks
+                Layout.fillWidth: true
+                visible: (Plasmoid.configuration.worldClockZones?.length ?? 0) > 0
+                zones: Plasmoid.configuration.worldClockZones || []
+                now: root.shownDate
+                timeFormatString: root.timeFormatString
+                showSeconds: Plasmoid.configuration.showSeconds
+                onAddCityRequested: Plasmoid.internalAction("configure").trigger()
             }
         }
     }

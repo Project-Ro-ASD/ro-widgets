@@ -27,7 +27,8 @@ Rectangle {
 
     // Liste en çok bu kadar etkinlik tutar; kart dört satır boyunda sabittir, fazlası kart içinde kayar.
     readonly property int maxEvents: 20
-    readonly property int visibleRows: 4
+    // Dünya saatleri kartı açıkken popup ekrana sığsın diye CalendarPopup bunu 2 yapar
+    property int visibleRows: 4
     readonly property real eventRowHeight: Kirigami.Units.gridUnit * 2.1
 
     readonly property var upcomingEvents: {
