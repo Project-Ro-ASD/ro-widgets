@@ -10,6 +10,7 @@ import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCMUtils
 import org.kde.config as KConfig
+import org.kde.plasma.private.volume
 
 ColumnLayout {
     // Renk seti popup'tan açıkça kalıtılsın; yazılmayınca Style örnekleri Kirigami.Theme'i siyah okuyor (ro-launcher ile aynı sorun).
@@ -103,7 +104,8 @@ ColumnLayout {
         id: sinkList
         Layout.fillWidth: true
         Layout.fillHeight: true
-        Layout.minimumHeight: 160
+        // Uygulamalar ve mikrofon bölümleri de aynı sayfaya sığsın diye çıkış listesi daha erken daralabilir.
+        Layout.minimumHeight: 96
         clip: true
         spacing: 4
         model: root.backend ? root.backend.sinkModel : null
@@ -158,6 +160,128 @@ ColumnLayout {
                     if (model.PulseObject) {
                         model.PulseObject.default = true
                     }
+                }
+            }
+        }
+    }
+
+    // --- Uygulamalar ---
+
+    PC3.Label {
+        Layout.fillWidth: true
+        text: i18n("Applications")
+        font.pointSize: st.fontSmall
+        color: st.textMuted
+    }
+
+    // Sabit yükseklik: uygulama sayısı değişince popup boyu değişmesin; fazlası alanın içinde kayar.
+    Item {
+        Layout.fillWidth: true
+        Layout.preferredHeight: 104
+
+        ListView {
+            id: appList
+            anchors.fill: parent
+            clip: true
+            spacing: 4
+            model: root.backend ? root.backend.appStreamModel : null
+
+            PC3.ScrollBar.vertical: PC3.ScrollBar {
+                policy: PC3.ScrollBar.AsNeeded
+            }
+
+            delegate: RowLayout {
+                id: appRow
+                width: appList.width
+                height: 32
+                spacing: 8
+
+                // KDE'nin akış satırındaki gibi önce istemci (uygulama) adı, yoksa akış adı.
+                readonly property string streamName: {
+                    if (model.Client && model.Client.name && model.Client.name !== "pipewire-media-session") {
+                        return model.Client.name;
+                    }
+                    return model.Name || "";
+                }
+
+                // Uygulamanın kendi (renkli) simgesi; kaydırıcıdaki simge sessize alma düğmesidir.
+                Kirigami.Icon {
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                    source: model.IconName || "audio-volume-high-symbolic"
+                    fallback: "audio-volume-high-symbolic"
+                }
+
+                PC3.Label {
+                    Layout.preferredWidth: 76
+                    text: appRow.streamName
+                    color: Kirigami.Theme.textColor
+                    elide: Text.ElideRight
+                }
+
+                SliderRow {
+                    Layout.fillWidth: true
+                    iconName: model.Muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+                    value: model.Volume ? Math.max(0, Math.min(1, model.Volume / PulseAudio.NormalVolume)) : 0
+                    clickableIcon: true
+                    onMoved: v => {
+                        if (model.PulseObject) {
+                            model.PulseObject.volume = Math.round(PulseAudio.NormalVolume * Math.max(0, Math.min(1, v)));
+                        }
+                    }
+                    onIconClicked: {
+                        if (model.PulseObject) {
+                            model.PulseObject.muted = !model.PulseObject.muted;
+                        }
+                    }
+                }
+            }
+        }
+
+        PC3.Label {
+            anchors.fill: parent
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            visible: appList.count === 0
+            text: i18n("No applications playing audio")
+            color: st.textMuted
+        }
+    }
+
+    // --- Mikrofon ---
+
+    Rectangle {
+        Layout.fillWidth: true
+        Layout.preferredHeight: 1
+        visible: root.backend ? root.backend.micAvailable : false
+        color: st.glassBorder
+    }
+
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 4
+        visible: root.backend ? root.backend.micAvailable : false
+
+        PC3.Label {
+            Layout.fillWidth: true
+            text: i18n("Microphone")
+            font.pointSize: st.fontSmall
+            color: st.textMuted
+        }
+
+        SliderRow {
+            Layout.fillWidth: true
+            iconName: root.backend && root.backend.micMuted ? "audio-input-microphone-muted-symbolic" : "audio-input-microphone-symbolic"
+            value: root.backend ? root.backend.micVolume : 0
+            clickableIcon: true
+            onMoved: v => {
+                if (root.backend) {
+                    root.backend.setMicVolume(v)
+                }
+            }
+            onIconClicked: {
+                if (root.backend) {
+                    root.backend.setMicMuted(!root.backend.micMuted)
                 }
             }
         }

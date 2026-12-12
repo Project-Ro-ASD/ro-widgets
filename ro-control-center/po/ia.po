@@ -387,3 +387,15 @@ msgstr ""
 
 msgid "Hidden icons"
 msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Applicationes"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Microphono"

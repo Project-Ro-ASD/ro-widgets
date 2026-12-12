@@ -387,3 +387,15 @@ msgstr "Trascina le icone per cambiarne l'ordine nel pannello."
 
 msgid "Hidden icons"
 msgstr "Icone nascoste"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Applicazioni"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Microfono"

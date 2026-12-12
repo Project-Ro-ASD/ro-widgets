@@ -387,3 +387,15 @@ msgstr "Превуците иконице да промените њихов р�
 
 msgid "Hidden icons"
 msgstr "Скривене иконице"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Програми"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Микрофон"

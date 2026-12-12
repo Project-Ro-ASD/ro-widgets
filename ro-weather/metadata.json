@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.ro.weather",
+        "Name": "Ro Weather",
+        "Name[tr]": "Ro Hava Durumu",
+        "Description": "Current weather and four-day forecast of Ro Desktop",
+        "Description[tr]": "Ro Masaüstü için güncel hava durumu ve dört günlük tahmin",
+        "Icon": "weather-few-clouds",
+        "Authors": [
+            {
+                "Name": "Project Ro-ASD"
+            }
+        ],
+        "License": "GPL-3.0-or-later",
+        "Version": "0.7.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

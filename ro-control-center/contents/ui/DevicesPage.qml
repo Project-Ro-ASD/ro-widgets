@@ -140,13 +140,16 @@ ColumnLayout {
                             if (deviceRow.blockDevice === "") {
                                 return;
                             }
+                            // Aygıt yolu tek tırnak içinde; yoldaki tırnak kaçırılır.
+                            const device = root.shellQuote(deviceRow.blockDevice);
                             if (!deviceRow.mounted) {
-                                root.runDeviceCommand("udisksctl mount -b " + deviceRow.blockDevice);
+                                root.runDeviceCommand("udisksctl mount -b " + device);
                             } else if (deviceRow.removable) {
-                                // Çıkarılabilir aygıtı güvenle çıkar: bağlantıyı kesip gücü kapat.
-                                root.runDeviceCommand("udisksctl power-off -b " + deviceRow.blockDevice);
+                                // Çıkarılabilir aygıtı güvenle çıkar: önce bağlantıyı kes,
+                                // ancak başarılıysa gücü kapat (bağlıyken power-off reddedilir).
+                                root.runDeviceCommand("udisksctl unmount -b " + device + " && udisksctl power-off -b " + device);
                             } else {
-                                root.runDeviceCommand("udisksctl unmount -b " + deviceRow.blockDevice);
+                                root.runDeviceCommand("udisksctl unmount -b " + device);
                             }
                         }
 
@@ -200,6 +203,11 @@ ColumnLayout {
         commandSource.connectSource(command);
     }
 
+    // Kabuk komutunda yol tek tırnakla sarılır; yoldaki tek tırnaklar kaçırılır.
+    function shellQuote(path) {
+        return "'" + String(path).replace(/'/g, "'\\''") + "'";
+    }
+
     // Çıkarılabilir aygıtlar hotplug, ayrıntılar soliddevice motorundan (KDE devicenotifier).
     P5Support.DataSource {
         id: hotplugSource
@@ -210,7 +218,6 @@ ColumnLayout {
         onSourceAdded: function (source) {
             disconnectSource(source);
             connectSource(source);
-            solidSource.connectedSources = hotplugSource.sources;
         }
         onSourceRemoved: function (source) {
             disconnectSource(source);
@@ -220,6 +227,9 @@ ColumnLayout {
     P5Support.DataSource {
         id: solidSource
         engine: "soliddevice"
+        // KDE devicenotifier gibi hotplug kaynaklarını izle; sayfa açılmadan takılı
+        // aygıtlar da böylece bağlanır (bildirimsel bağ, sonradan eklenen/silinen de kapsanır).
+        connectedSources: hotplugSource.sources
         interval: 0
 
         onSourceAdded: function (source) {

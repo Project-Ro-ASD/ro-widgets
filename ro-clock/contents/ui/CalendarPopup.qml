@@ -141,8 +141,10 @@ Rectangle {
 
         days: 7
         weeks: 6
-        // ISO hafta ızgarası pazartesi başlangıçlıdır; bazı yerellerde ilk gün pazar olabilir.
-        firstDayOfWeek: 1
+        // Ayarlarda seçili ilk gün (1 = Pazartesi ... 7 = Pazar); -1 ise yerel ayardan gelir.
+        firstDayOfWeek: Plasmoid.configuration.firstDayOfWeek >= 1
+            ? Plasmoid.configuration.firstDayOfWeek
+            : (Qt.locale().firstDayOfWeek === 0 ? 7 : Qt.locale().firstDayOfWeek) // QML Locale'da pazar 0
         today: root.shownDate
 
         Component.onCompleted: daysModel.setPluginsManager(eventPluginsManager)

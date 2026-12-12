@@ -387,3 +387,15 @@ msgstr "Trenu piktogramojn por ŝanĝi ilian ordon en la panelo."
 
 msgid "Hidden icons"
 msgstr "Kaŝitaj piktogramoj"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Aplikoj"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofono"

@@ -10,6 +10,7 @@ TileCatalog 1.0 TileCatalog.qml
 TileEditor 1.0 TileEditor.qml
 PowerSelector 1.0 PowerSelector.qml
 SliderRow 1.0 SliderRow.qml
+MediaCard 1.0 MediaCard.qml
 TabColumn 1.0 TabColumn.qml
 NetworkPage 1.0 NetworkPage.qml
 BluetoothPage 1.0 BluetoothPage.qml

@@ -387,3 +387,15 @@ msgstr "יש לגרור סמלים כדי לשנות את סדרם בלוח."
 
 msgid "Hidden icons"
 msgstr "סמלים מוסתרים"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "יישומים"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "מיקרופון"

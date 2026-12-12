@@ -387,3 +387,15 @@ msgstr "Velciet ikonas, lai mainītu to secību panelī."
 
 msgid "Hidden icons"
 msgstr "Slēptās ikonas"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Programmas"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofons"

@@ -56,3 +56,55 @@ msgstr ""
 
 msgid "Next month"
 msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Show seconds:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Show date in panel:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Automatic font size:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Font size:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "First day of week:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Use locale setting"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Monday"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Tuesday"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Wednesday"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Thursday"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Friday"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Saturday"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Sunday"
+msgstr ""
