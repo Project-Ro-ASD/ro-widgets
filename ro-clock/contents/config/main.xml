@@ -26,6 +26,25 @@
       <label>Font point size</label>
       <default>13</default>
     </entry>
+    <!-- Panelde saatin altında kısa tarih satırı gösterilsin mi. -->
+    <entry name="showDate" type="Bool">
+      <label>Show date under the time</label>
+      <default>false</default>
+    </entry>
+    <!-- Takvimin ilk günü: -1 = yerel ayar, 1..7 = Pazartesi..Pazar (Qt.DayOfWeek). -->
+    <entry name="firstDayOfWeek" type="Int">
+      <label>First day of week: -1 = locale, 1 = Monday ... 7 = Sunday</label>
+      <default>-1</default>
+    </entry>
+    <entry name="showDate" type="Bool">
+      <label>Show the date under the time in the panel</label>
+      <default>false</default>
+    </entry>
+    <!-- Takvimin ilk günü: -1 = yerel ayardan (Qt.locale().firstDayOfWeek). -->
+    <entry name="firstDayOfWeek" type="Int">
+      <label>First day of week: -1 = locale, 1 = Monday, ..., 7 = Sunday</label>
+      <default>-1</default>
+    </entry>
     <!-- KDE sayısal saatle aynı anahtar: etkin takvim etkinlik eklentileri (virgülle ayrılmış kimlikler). -->
     <entry name="enabledCalendarPlugins" type="StringList">
       <label>Calendar event plugins</label>

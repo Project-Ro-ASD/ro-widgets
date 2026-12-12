@@ -387,3 +387,15 @@ msgstr "Панельдегі ретін өзгерту үшін таңбашал
 
 msgid "Hidden icons"
 msgstr "Жасырын таңбашалар"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr ""

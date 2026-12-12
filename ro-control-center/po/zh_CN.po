@@ -387,3 +387,15 @@ msgstr "拖动图标以更改其在面板中的顺序。"
 
 msgid "Hidden icons"
 msgstr "已隐藏的图标"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "应用程序"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "麦克风"

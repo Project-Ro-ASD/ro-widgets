@@ -387,3 +387,15 @@ msgstr "拖曳圖示以變更其在面板中的順序。"
 
 msgid "Hidden icons"
 msgstr "已隱藏的圖示"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "應用程式"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "麥克風"

@@ -387,3 +387,15 @@ msgstr "Muuta kuvakkeiden järjestystä paneelissa vetämällä."
 
 msgid "Hidden icons"
 msgstr "Piilotetut kuvakkeet"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Sovellukset"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofoni"

@@ -387,3 +387,15 @@ msgstr "Povlecite ikone, da spremenite njihov vrstni red na pultu."
 
 msgid "Hidden icons"
 msgstr "Skrite ikone"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Programi"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

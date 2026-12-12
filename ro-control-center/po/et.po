@@ -387,3 +387,15 @@ msgstr "Lohista ikoone, et muuta nende järjestust paneelil."
 
 msgid "Hidden icons"
 msgstr "Peidetud ikoonid"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Rakendused"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

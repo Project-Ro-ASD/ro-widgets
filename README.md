@@ -7,6 +7,7 @@ Ro Desktop'un Plasma widget'ları. Her üst düzey klasör bir Plasma widget pak
 | `ro-launcher/` | `org.ro.launcher` | Ro panelinin uygulama başlatıcısı (Plasma Kickoff tabanlı) |
 | `ro-control-center/` | `org.ro.controlcenter` | Ro Control Center: panel tepsi simgeleri ve hızlı ayarlar popup'ı |
 | `ro-clock/` | `org.ro.clock` | Ro Saat: panel saati (12/24 saat, isteğe bağlı saniye) ve takvim popup'ı (yer tutucu) |
+| `ro-weather/` | `org.ro.weather` | Ro Hava Durumu: güncel hava ve dört günlük tahmin (KDE hava durumu motoru, BBC verisi) |
 
 ## Tema ile ilişki
 
@@ -37,7 +38,7 @@ python3 -m unittest discover -s tests # servis menüsü betiği birim testleri
 tools/sync-tokens                   # Ro-Theme token'ları değişince: RoTokens.qml kopyalarını ../Ro-Theme'den güncelle
 tools/sync-tokens --check           # kopyalar Ro-Theme main ile aynı mı (CI'da uyarı)
 tools/project-ci                    # CI: sözleşme + QML sözdizimi + RPM (Fedora 44 konteyneri)
-tools/build-rpm 0.6.5 noarch out/   # ro-widgets RPM ve SRPM
+tools/build-rpm 0.7.0 noarch out/   # ro-widgets RPM ve SRPM
 ```
 
 Yerel deneme (yalnız kendi kullanıcınız):

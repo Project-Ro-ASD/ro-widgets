@@ -387,3 +387,15 @@ msgstr "Tarraing na deilbhíní chun a n-ord ar an bpainéal a athrú."
 
 msgid "Hidden icons"
 msgstr "Deilbhíní folaithe"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr ""

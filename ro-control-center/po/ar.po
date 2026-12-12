@@ -387,3 +387,15 @@ msgstr "اسحب الأيقونات لتغيير ترتيبها في اللوح�
 
 msgid "Hidden icons"
 msgstr "الأيقونات المخفية"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "التّطبيقات"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "الميكروفون"

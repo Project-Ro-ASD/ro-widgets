@@ -387,3 +387,15 @@ msgstr "Sleep pictogrammen om hun volgorde in het paneel te wijzigen."
 
 msgid "Hidden icons"
 msgstr "Verborgen pictogrammen"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Toepassingen"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Microfoon"

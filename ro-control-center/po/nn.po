@@ -387,3 +387,15 @@ msgstr "Dra ikona for å endra rekkjefølgja i panelet."
 
 msgid "Hidden icons"
 msgstr "Gøymde ikon"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Program"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"

@@ -387,3 +387,15 @@ msgstr "Symbole ziehen, um ihre Reihenfolge in der Kontrollleiste zu ändern."
 
 msgid "Hidden icons"
 msgstr "Ausgeblendete Symbole"
+
+#: contents/ui/AudioPage.qml
+msgid "Applications"
+msgstr "Anwendungen"
+
+#: contents/ui/AudioPage.qml
+msgid "No applications playing audio"
+msgstr ""
+
+#: contents/ui/AudioPage.qml
+msgid "Microphone"
+msgstr "Mikrofon"
