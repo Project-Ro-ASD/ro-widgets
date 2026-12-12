@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.7.1}
+Version:        %{?ro_version}%{!?ro_version:0.7.2}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,12 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sun Dec 13 2026 Project Ro-ASD - 0.7.2-1
+- Ro Launcher (Modern): the power menu works from the keyboard; arrows and
+  Tab move between its buttons, Enter or Space runs the selected one
+- Ro Launcher (Modern): Left from the first column of all apps moves to the
+  side tabs; Up and Down switch tabs, Right returns to the grid
+
 * Sun Dec 13 2026 Project Ro-ASD - 0.7.1-1
 - Ro Launcher (Modern): favourites reorder by drag and drop with a drop
   line, and an app dropped on a custom category card is added to it
