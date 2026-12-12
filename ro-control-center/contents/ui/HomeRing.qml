@@ -137,6 +137,9 @@ ColumnLayout {
 
             readonly property real volVal: root.backend ? root.backend.volume : 0
             readonly property real brtVal: root.backend ? root.backend.brightness : 0
+            // Seçili halka vurgu renginde, öbürü soluk; iki halka aynı renkte olunca hangisinin ne olduğu anlaşılmıyordu.
+            readonly property color volColor: root.activeRing === "brightness" ? st.withAlpha(st.accent, 0.35) : st.accent
+            readonly property color brtColor: root.activeRing === "brightness" ? st.accent : st.withAlpha(st.accent, 0.35)
 
             Shape {
                 anchors.fill: parent
@@ -144,15 +147,15 @@ ColumnLayout {
 
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: st.glassRaised
-                    strokeWidth: 10
+                    strokeColor: st.border
+                    strokeWidth: 8
                     capStyle: ShapePath.RoundCap
 
                     PathAngleArc {
                         centerX: 75
                         centerY: 75
-                        radiusX: 66
-                        radiusY: 66
+                        radiusX: 68
+                        radiusY: 68
                         startAngle: 135
                         sweepAngle: 270
                     }
@@ -160,15 +163,15 @@ ColumnLayout {
 
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: st.accent
-                    strokeWidth: 10
+                    strokeColor: ringItem.volColor
+                    strokeWidth: 8
                     capStyle: ShapePath.RoundCap
 
                     PathAngleArc {
                         centerX: 75
                         centerY: 75
-                        radiusX: 66
-                        radiusY: 66
+                        radiusX: 68
+                        radiusY: 68
                         startAngle: 135
                         sweepAngle: 270 * ringItem.volVal
                     }
@@ -176,15 +179,15 @@ ColumnLayout {
 
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: st.glassRaised
-                    strokeWidth: 10
+                    strokeColor: st.border
+                    strokeWidth: 8
                     capStyle: ShapePath.RoundCap
 
                     PathAngleArc {
                         centerX: 75
                         centerY: 75
-                        radiusX: 50
-                        radiusY: 50
+                        radiusX: 52
+                        radiusY: 52
                         startAngle: 135
                         sweepAngle: 270
                     }
@@ -192,15 +195,15 @@ ColumnLayout {
 
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: st.accent
-                    strokeWidth: 10
+                    strokeColor: ringItem.brtColor
+                    strokeWidth: 8
                     capStyle: ShapePath.RoundCap
 
                     PathAngleArc {
                         centerX: 75
                         centerY: 75
-                        radiusX: 50
-                        radiusY: 50
+                        radiusX: 52
+                        radiusY: 52
                         startAngle: 135
                         sweepAngle: 270 * ringItem.brtVal
                     }

@@ -157,6 +157,19 @@ ColumnLayout {
     }
 
     GridLayout {
+        id: tileGrid
+
+        // Görünen kutucuk sayısı tekse son kutucuk iki sütuna yayılır; ızgarada boş hücre kalmaz.
+        readonly property int visibleTiles: {
+            let count = 0;
+            for (let i = 0; i < children.length; ++i) {
+                if (children[i].visible) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
         Layout.fillWidth: true
         columns: 2
         columnSpacing: RoTokens.spaceSm
@@ -258,6 +271,21 @@ ColumnLayout {
 
         Tile {
             Layout.fillWidth: true
+            Layout.preferredHeight: 52
+            iconName: "airplane-mode-symbolic"
+            label: i18n("Airplane Mode")
+            status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.airplaneMode : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setAirplaneMode(!root.backend.airplaneMode)
+                }
+            }
+        }
+
+        Tile {
+            Layout.fillWidth: true
+            Layout.columnSpan: tileGrid.visibleTiles % 2 === 1 ? 2 : 1
             Layout.preferredHeight: 52
             iconName: "power-profile-balanced-symbolic"
             label: i18n("Power Profile")
