@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.6.3}
+Version:        %{?ro_version}%{!?ro_version:0.6.4}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -99,6 +99,13 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.6.4-1
+- Ro Control Center: notification bodies are rendered as rich text instead
+  of showing the raw <?xml?><html> wrapper, and full-colour app icons keep
+  their colours; Notifications, Disks & Devices, KDE Connect, Vaults,
+  Display Configuration and Input Method can be added to the panel from
+  the edit mode
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.6.3-1
 - Ro Control Center: panel icon tooltips open in Plasma's tooltip window
   above the panel instead of covering the neighbouring icons; the edit mode
