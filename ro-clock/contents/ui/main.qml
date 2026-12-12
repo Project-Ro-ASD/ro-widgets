@@ -108,9 +108,34 @@ PlasmoidItem {
         PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
     }
 
-    fullRepresentation: CalendarPopup {
-        shownDate: root.now
-        timeText: root.timeText
-        expanded: root.expanded
+    // Takvim popup çerçevesinin kenar boşluklarına taşar; yoksa çerçevenin içinde ikinci bir kart gibi durur.
+    fullRepresentation: Item {
+        id: popupItem
+
+        readonly property real frameLeft: popupItem.Window.window?.leftPadding ?? 0
+        readonly property real frameRight: popupItem.Window.window?.rightPadding ?? 0
+        readonly property real frameTop: popupItem.Window.window?.topPadding ?? 0
+        readonly property real frameBottom: popupItem.Window.window?.bottomPadding ?? 0
+
+        Layout.minimumWidth: calendarPopup.implicitWidth - frameLeft - frameRight
+        Layout.minimumHeight: calendarPopup.implicitHeight - frameTop - frameBottom
+        Layout.preferredWidth: Layout.minimumWidth
+        Layout.preferredHeight: Layout.minimumHeight
+        // Kayıtlı popup boyutu (popupHeight) içerikten büyükse altta boşluk kalmasın.
+        Layout.maximumWidth: Layout.minimumWidth
+        Layout.maximumHeight: Layout.minimumHeight
+
+        CalendarPopup {
+            id: calendarPopup
+
+            anchors.fill: parent
+            anchors.leftMargin: -popupItem.frameLeft
+            anchors.rightMargin: -popupItem.frameRight
+            anchors.topMargin: -popupItem.frameTop
+            anchors.bottomMargin: -popupItem.frameBottom
+            shownDate: root.now
+            timeText: root.timeText
+            expanded: root.expanded
+        }
     }
 }
