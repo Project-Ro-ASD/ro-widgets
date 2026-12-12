@@ -37,7 +37,13 @@ Item {
         ? root.cellLength
         : Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2
 
-    readonly property var allItemIds: ["ag", "bluetooth", "ses", "ekran", "guc", "klavye", "pano"]
+    // Sayfa açan durum kutucukları da panele alınabilir; varsayılan trayItems'ta yer almazlar
+    readonly property var sectionItemIds: ["bildirim", "aygit", "kdeconnect", "kasa", "ekranyap", "girdi"]
+    readonly property var allItemIds: ["ag", "bluetooth", "ses", "ekran", "guc", "klavye", "pano"].concat(root.sectionItemIds)
+
+    TileCatalog {
+        id: catalog
+    }
 
     readonly property var configuredItems: {
         const configured = Plasmoid.configuration.trayItems;
@@ -76,7 +82,7 @@ Item {
         case "pano":
             return true;
         }
-        return false;
+        return root.sectionItemIds.indexOf(id) !== -1;
     }
 
     function iconFor(id) {
@@ -123,8 +129,11 @@ Item {
             return "";
         case "pano":
             return "edit-paste-symbolic";
+        case "bildirim":
+            return root.backend.dndEnabled ? "notifications-disabled-symbolic" : "notification-active-symbolic";
         }
-        return "";
+        const tile = catalog.find(id);
+        return tile ? tile.icon : "";
     }
 
     function labelFor(id) {
@@ -162,8 +171,11 @@ Item {
             return i18n("Keyboard Layout") + " · " + root.backend.currentLayoutShortName;
         case "pano":
             return i18n("Clipboard");
+        case "bildirim":
+            return i18n("Notifications") + (root.backend.dndEnabled ? " · " + i18n("Do Not Disturb") : "");
         }
-        return "";
+        const tile = catalog.find(id);
+        return tile ? tile.label : "";
     }
 
     function activate(id) {

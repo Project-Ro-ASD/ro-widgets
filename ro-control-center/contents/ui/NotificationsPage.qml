@@ -207,7 +207,8 @@ ColumnLayout {
                         Layout.preferredWidth: 18
                         Layout.preferredHeight: 18
                         source: notificationRow.applicationIconName || "notifications"
-                        isMask: true
+                        // Only symbolic icons are recoloured; a full-colour app icon would become a blob
+                        isMask: String(source).endsWith("-symbolic")
                         color: Kirigami.Theme.textColor
                     }
 
@@ -229,8 +230,13 @@ ColumnLayout {
                         PC3.Label {
                             Layout.fillWidth: true
                             visible: !notificationRow.isGroup && text !== ""
+                            // NotificationManager gives the body as sanitised rich text wrapped in
+                            // "<?xml ...?><html>…</html>"; the wrapper is dropped and the rest rendered
                             text: notificationRow.body
-                            textFormat: Text.PlainText
+                                .replace(/^\s*<\?xml[^>]*\?>/, "")
+                                .replace(/^\s*<html>/, "")
+                                .replace(/<\/html>\s*$/, "")
+                            textFormat: Text.StyledText
                             color: Kirigami.Theme.textColor
                             elide: Text.ElideRight
                             wrapMode: Text.Wrap

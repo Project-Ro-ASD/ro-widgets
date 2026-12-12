@@ -44,7 +44,7 @@ ColumnLayout {
         { id: "guc", label: i18n("Battery"), icon: "battery-good-symbolic" },
         { id: "klavye", label: i18n("Keyboard Layout"), icon: "input-keyboard-symbolic" },
         { id: "pano", label: i18n("Clipboard"), icon: "edit-paste-symbolic" }
-    ]
+    ].concat(["bildirim", "aygit", "kdeconnect", "kasa", "ekranyap", "girdi"].map(id => catalog.find(id)))
     readonly property var panelShownIds: (Plasmoid.configuration.trayItems ?? [])
         .filter((id, index, list) => editor.panelInfo(id) !== null && list.indexOf(id) === index)
     readonly property var panelHiddenIds: editor.panelIcons.map(icon => icon.id)
