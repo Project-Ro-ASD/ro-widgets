@@ -270,7 +270,7 @@ Item {
         Tile {
             iconName: "input-keyboard-symbolic"
             label: i18n("Keyboard Layout")
-            status: root.backend && root.backend.keyboardLayouts.length > root.backend.currentLayout
+            status: root.backend && root.backend.currentLayout >= 0 && root.backend.keyboardLayouts.length > root.backend.currentLayout
                 ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
                 : ""
             hasDetails: true
@@ -337,8 +337,9 @@ Item {
             }
 
             // Kalem düzenleme kipini açar; kip içinde dişli tüm ayarları, "Bitti" kipi kapatır.
+            // Döşemeler ve Halka ana sayfası sabit kutucuk gösterir; düzenleme yalnız klasik ana sayfada.
             PC3.ToolButton {
-                visible: !root.editing
+                visible: !root.editing && root.homeStyle === "classic"
                 flat: true
                 icon.name: "document-edit-symbolic"
                 Accessible.name: i18n("Edit Quick Settings")

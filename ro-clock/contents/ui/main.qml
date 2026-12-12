@@ -66,6 +66,21 @@ PlasmoidItem {
         onTriggered: root.refresh()
     }
 
+    // Uykuda geçen süre tek atımlık zamanlayıcıya sayılmaz; duvar saati gösterilen dakikadan
+    // ayrılırsa uyanıştan en geç birkaç saniye sonra tazelenir.
+    Timer {
+        running: !Plasmoid.configuration.showSeconds
+        repeat: true
+        interval: 5000
+        onTriggered: {
+            const date = new Date();
+            if (date.getMinutes() !== root.now.getMinutes() || date.getHours() !== root.now.getHours()
+                    || date.getDate() !== root.now.getDate()) {
+                root.refresh();
+            }
+        }
+    }
+
     // Askıya alma/uyanma sonrası gecikmiş zamanlayıcı hemen tetiklenir ve saat doğru zamana döner;
     // panel ya da popup durumu değişince de beklemeden tazelenir.
     onExpandedChanged: root.refresh()
@@ -108,27 +123,20 @@ PlasmoidItem {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
 
-                font.family: Plasmoid.configuration.autoFontAndSize
-                    ? Kirigami.Theme.defaultFont.family
-                    : Plasmoid.configuration.fontFamily
-                // QFont uyarısını önlemek için punta yalnızca otomatik değilken bağlanır (aksi halde -1 gider).
-                Binding {
-                    target: clockLabel.font
-                    property: "pointSize"
-                    when: !Plasmoid.configuration.autoFontAndSize
-                    value: Plasmoid.configuration.fontSize
-                    restoreMode: Binding.RestoreBindingOrValue
-                }
-                // Otomatik yazı boyutunda piksel boyutu panel yüksekliğine göre ölçeklenir.
-                Binding {
-                    target: clockLabel.font
-                    property: "pixelSize"
-                    when: Plasmoid.configuration.autoFontAndSize
-                    // Tarih satırı da sığsın diye iki satırda saat daha küçük.
-                    value: Math.max(1, Math.round((clockItem.height > 0
-                        ? clockItem.height : Kirigami.Units.gridUnit * 2) * (clockItem.showDate ? 0.45 : 0.7)))
-                    restoreMode: Binding.RestoreNone
-                }
+                // Yazı tek parça font değeri olarak kurulur (Binding bir font alanını hedef alamaz).
+                // Otomatikte piksel boyu panel yüksekliğine göre ölçeklenir; tarih satırı da sığsın diye
+                // iki satırda saat daha küçük. Elle ayarda seçilen aile ve punto kullanılır.
+                font: Plasmoid.configuration.autoFontAndSize
+                    ? Qt.font({
+                        family: Kirigami.Theme.defaultFont.family,
+                        pixelSize: Math.max(1, Math.round((clockItem.height > 0
+                            ? clockItem.height : Kirigami.Units.gridUnit * 2) * (clockItem.showDate ? 0.45 : 0.7)))
+                    })
+                    : Qt.font({
+                        family: Plasmoid.configuration.fontFamily || Kirigami.Theme.defaultFont.family,
+                        pointSize: Plasmoid.configuration.fontSize > 0
+                            ? Plasmoid.configuration.fontSize : Kirigami.Theme.defaultFont.pointSize
+                    })
             }
 
             // Tarih satırı açıksa saatin altında, daha küçük punto ile; kapalıysa hiç yer kaplamaz.

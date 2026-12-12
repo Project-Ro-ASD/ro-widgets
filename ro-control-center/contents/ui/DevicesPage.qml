@@ -67,6 +67,15 @@ ColumnLayout {
         color: st.glassBorder
     }
 
+    Kirigami.InlineMessage {
+        Layout.fillWidth: true
+        type: Kirigami.MessageType.Error
+        text: root.errorText
+        visible: root.errorText !== ""
+        showCloseButton: true
+        onVisibleChanged: if (!visible) root.errorText = ""
+    }
+
     Item {
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -196,10 +205,22 @@ ColumnLayout {
         connectedSources: []
         onNewData: (source, data) => {
             commandSource.disconnectSource(source);
+            // udisks reddederse KDE devicenotifier'ın metniyle sebebi göster.
+            if (Number(data["exit code"]) !== 0) {
+                const stderr = String(data["stderr"] || "");
+                root.errorText = /busy|meşgul/i.test(stderr)
+                    ? i18nd("plasma_applet_org.kde.plasma.devicenotifier", "One or more files on this device are open within an application.")
+                    : source.indexOf("udisksctl mount") === 0
+                        ? i18nd("plasma_applet_org.kde.plasma.devicenotifier", "Could not mount this device.")
+                        : i18nd("plasma_applet_org.kde.plasma.devicenotifier", "Could not remove this device.");
+            }
         }
     }
 
+    property string errorText: ""
+
     function runDeviceCommand(command) {
+        root.errorText = "";
         commandSource.connectSource(command);
     }
 

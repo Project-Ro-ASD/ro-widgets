@@ -346,7 +346,13 @@ Item {
 
     function toggleNightLight() {
         if (!nightLightActive) {
-            if (nightLightControl.enabled && nightLightControl.running && nightLightControl.inhibited) {
+            // Engel Ro'dan konduysa önce kaldırılır; KWin engelliyken running=false verebilir.
+            if (nightLightControl.inhibited && nightLightControl.inhibitedFromApplet) {
+                NightLightInhibitor.toggleInhibition();
+                if (!nightLightControl.enabled) {
+                    _setNightLightNow();
+                }
+            } else if (nightLightControl.enabled && nightLightControl.running && nightLightControl.inhibited) {
                 // KWin çalışıyor ama bir süreç engellemiş: engeli kaldır.
                 NightLightInhibitor.toggleInhibition();
             } else {
