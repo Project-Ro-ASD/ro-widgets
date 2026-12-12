@@ -2,7 +2,7 @@
 %global ro_userunitdir %{_prefix}/lib/systemd/user
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.5.0}
+Version:        %{?ro_version}%{!?ro_version:0.6.0}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -96,6 +96,14 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.6.0-1
+- Ro Control Center: pencil button in the Quick Settings header opens the
+  settings; the settings list every tile to show, hide or reorder; with an
+  odd number of tiles the last one spans both columns; rows stay aligned
+  while the tiles scroll; inside the Ro tray the icons use the tray's cells
+- Ro Clock: the popup keeps its size (six weeks, four-row Upcoming list that
+  scrolls); Previous, Today and Next share one flat button style
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.5.0-1
 - Ro Control Center can live inside the Ro system tray (TEP-15 unified
   tray): it is a notification-area plasmoid, and the Classic, Tiles and Ring
