@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Upraviť rýchle nastavenia"
 
-msgid "Quick Settings tiles"
-msgstr "Dlaždice rýchlych nastavení"
-
-msgid "Tiles:"
-msgstr "Dlaždice:"
-
-msgid "Move up"
-msgstr "Posunúť nahor"
-
-msgid "Move down"
-msgstr "Posunúť nadol"
-
-msgid "Default order"
-msgstr "Predvolené poradie"
-
 msgid "Drag tiles to reorder them."
 msgstr "Ťahaním dlaždíc zmeníte poradie."
 

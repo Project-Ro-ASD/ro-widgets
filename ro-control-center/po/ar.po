@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "حرّر الإعدادات السريعة"
 
-msgid "Quick Settings tiles"
-msgstr "مربعات الإعدادات السريعة"
-
-msgid "Tiles:"
-msgstr "المربعات:"
-
-msgid "Move up"
-msgstr "انقل لأعلى"
-
-msgid "Move down"
-msgstr "انقل لأسفل"
-
-msgid "Default order"
-msgstr "الترتيب المبدئي"
-
 msgid "Drag tiles to reorder them."
 msgstr "اسحب المربعات لإعادة ترتيبها."
 

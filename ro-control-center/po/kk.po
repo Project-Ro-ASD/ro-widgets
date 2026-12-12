@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Жылдам баптауларды өңдеу"
 
-msgid "Quick Settings tiles"
-msgstr "Жылдам баптаулар тақташалары"
-
-msgid "Tiles:"
-msgstr "Тақташалар:"
-
-msgid "Move up"
-msgstr "Жоғары жылжыту"
-
-msgid "Move down"
-msgstr "Төмен жылжыту"
-
-msgid "Default order"
-msgstr "Әдепкі реті"
-
 msgid "Drag tiles to reorder them."
 msgstr "Ретін өзгерту үшін тақташаларды сүйреңіз."
 

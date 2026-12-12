@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Rediger hurtiginnstillinger"
 
-msgid "Quick Settings tiles"
-msgstr "Fliser i hurtiginnstillinger"
-
-msgid "Tiles:"
-msgstr "Fliser:"
-
-msgid "Move up"
-msgstr "Flytt opp"
-
-msgid "Move down"
-msgstr "Flytt ned"
-
-msgid "Default order"
-msgstr "Standard rekkefølge"
-
 msgid "Drag tiles to reorder them."
 msgstr "Dra flisene for å endre rekkefølgen."
 

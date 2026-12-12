@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Cəld ayarları düzəlt"
 
-msgid "Quick Settings tiles"
-msgstr "Cəld ayarlar lövhəcikləri"
-
-msgid "Tiles:"
-msgstr "Lövhəciklər:"
-
-msgid "Move up"
-msgstr "Yuxarı köçür"
-
-msgid "Move down"
-msgstr "Aşağı köçür"
-
-msgid "Default order"
-msgstr "Standart sıra"
-
 msgid "Drag tiles to reorder them."
 msgstr "Sıranı dəyişmək üçün lövhəcikləri sürüşdürün."
 

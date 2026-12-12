@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "עריכת הגדרות מהירות"
 
-msgid "Quick Settings tiles"
-msgstr "אריחי הגדרות מהירות"
-
-msgid "Tiles:"
-msgstr "אריחים:"
-
-msgid "Move up"
-msgstr "הזזה למעלה"
-
-msgid "Move down"
-msgstr "הזזה למטה"
-
-msgid "Default order"
-msgstr "סדר ברירת מחדל"
-
 msgid "Drag tiles to reorder them."
 msgstr "יש לגרור אריחים כדי לסדר אותם מחדש."
 

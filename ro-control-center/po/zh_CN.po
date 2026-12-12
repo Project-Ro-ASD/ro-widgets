@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "编辑快速设置"
 
-msgid "Quick Settings tiles"
-msgstr "快速设置磁贴"
-
-msgid "Tiles:"
-msgstr "磁贴："
-
-msgid "Move up"
-msgstr "上移"
-
-msgid "Move down"
-msgstr "下移"
-
-msgid "Default order"
-msgstr "默认顺序"
-
 msgid "Drag tiles to reorder them."
 msgstr "拖动磁贴以重新排序。"
 

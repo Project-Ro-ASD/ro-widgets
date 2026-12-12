@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Snelle instellingen bewerken"
 
-msgid "Quick Settings tiles"
-msgstr "Tegels van snelle instellingen"
-
-msgid "Tiles:"
-msgstr "Tegels:"
-
-msgid "Move up"
-msgstr "Omhoog"
-
-msgid "Move down"
-msgstr "Omlaag"
-
-msgid "Default order"
-msgstr "Standaardvolgorde"
-
 msgid "Drag tiles to reorder them."
 msgstr "Sleep tegels om ze te herschikken."
 

@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "編輯快速設定"
 
-msgid "Quick Settings tiles"
-msgstr "快速設定磚塊"
-
-msgid "Tiles:"
-msgstr "磚塊："
-
-msgid "Move up"
-msgstr "上移"
-
-msgid "Move down"
-msgstr "下移"
-
-msgid "Default order"
-msgstr "預設順序"
-
 msgid "Drag tiles to reorder them."
 msgstr "拖曳磚塊以重新排序。"
 

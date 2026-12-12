@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Redakti rapidajn agordojn"
 
-msgid "Quick Settings tiles"
-msgstr "Kaheloj de rapidaj agordoj"
-
-msgid "Tiles:"
-msgstr "Kaheloj:"
-
-msgid "Move up"
-msgstr "Movi supren"
-
-msgid "Move down"
-msgstr "Movi suben"
-
-msgid "Default order"
-msgstr "Defaŭlta ordo"
-
 msgid "Drag tiles to reorder them."
 msgstr "Trenu kahelojn por reordigi ilin."
 

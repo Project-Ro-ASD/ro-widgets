@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Schnelleinstellungen bearbeiten"
 
-msgid "Quick Settings tiles"
-msgstr "Kacheln der Schnelleinstellungen"
-
-msgid "Tiles:"
-msgstr "Kacheln:"
-
-msgid "Move up"
-msgstr "Nach oben"
-
-msgid "Move down"
-msgstr "Nach unten"
-
-msgid "Default order"
-msgstr "Standardreihenfolge"
-
 msgid "Drag tiles to reorder them."
 msgstr "Kacheln zum Sortieren ziehen."
 

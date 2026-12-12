@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "Уреди брзе поставке"
 
-msgid "Quick Settings tiles"
-msgstr "Плочице брзих поставки"
-
-msgid "Tiles:"
-msgstr "Плочице:"
-
-msgid "Move up"
-msgstr "Помери нагоре"
-
-msgid "Move down"
-msgstr "Помери надоле"
-
-msgid "Default order"
-msgstr "Подразумевани редослед"
-
 msgid "Drag tiles to reorder them."
 msgstr "Превуците плочице да промените редослед."
 

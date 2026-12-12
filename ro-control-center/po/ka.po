@@ -353,21 +353,6 @@ msgstr ""
 msgid "Edit Quick Settings"
 msgstr "სწრაფი პარამეტრების ჩასწორება"
 
-msgid "Quick Settings tiles"
-msgstr "სწრაფი პარამეტრების ფილები"
-
-msgid "Tiles:"
-msgstr "ფილები:"
-
-msgid "Move up"
-msgstr "ზემოთ აწევა"
-
-msgid "Move down"
-msgstr "ქვემოთ ჩამოწევა"
-
-msgid "Default order"
-msgstr "ნაგულისხმები მიმდევრობა"
-
 msgid "Drag tiles to reorder them."
 msgstr "გადაათრიეთ ფილები მიმდევრობის შესაცვლელად."
 
