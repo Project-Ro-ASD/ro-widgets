@@ -8,7 +8,6 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.workspace.components as WorkspaceComponents
 
@@ -259,27 +258,29 @@ Item {
                 color: Kirigami.Theme.highlightColor
             }
 
-            MouseArea {
-                id: mouseArea
+            // Plasma's own tooltip window, as for the tray's icons: a Qt ToolTip would open inside the panel
+            // window and cover the neighbouring icons
+            PlasmaCore.ToolTipArea {
                 anchors.fill: parent
-                hoverEnabled: true
-                acceptedButtons: Qt.LeftButton | Qt.MiddleButton
-                onClicked: mouse => {
-                    if (mouse.button === Qt.MiddleButton) {
-                        if (cell.itemId === "ses" && root.backend) {
-                            root.backend.setMuted(!root.backend.muted);
-                        }
-                        return;
-                    }
-                    root.activate(cell.itemId);
-                }
-                onWheel: wheel => root.handleWheel(cell.itemId, wheel.angleDelta.y)
-            }
+                mainText: root.tooltipFor(cell.itemId)
+                location: Plasmoid.location
 
-            PC3.ToolTip {
-                text: root.tooltipFor(cell.itemId)
-                visible: mouseArea.containsMouse
-                delay: Kirigami.Units.toolTipDelay
+                MouseArea {
+                    id: mouseArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+                    onClicked: mouse => {
+                        if (mouse.button === Qt.MiddleButton) {
+                            if (cell.itemId === "ses" && root.backend) {
+                                root.backend.setMuted(!root.backend.muted);
+                            }
+                            return;
+                        }
+                        root.activate(cell.itemId);
+                    }
+                    onWheel: wheel => root.handleWheel(cell.itemId, wheel.angleDelta.y)
+                }
             }
         }
     }

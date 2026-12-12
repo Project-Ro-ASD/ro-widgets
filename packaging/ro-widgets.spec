@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.6.2}
+Version:        %{?ro_version}%{!?ro_version:0.6.3}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -99,6 +99,12 @@ cat plasma_applet_org.ro.clock.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 12 2026 Project Ro-ASD - 0.6.3-1
+- Ro Control Center: panel icon tooltips open in Plasma's tooltip window
+  above the panel instead of covering the neighbouring icons; the edit mode
+  starts with a small copy of the panel where icons are dragged into place,
+  hidden with the corner badge and brought back from the row below
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.6.2-1
 - Ro Control Center: the edit mode also arranges the panel icons (drag to
   reorder, minus to hide, plus to bring back); the panel row follows that
