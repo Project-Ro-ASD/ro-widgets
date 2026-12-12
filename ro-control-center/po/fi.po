@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Muokkaa pika-asetuksia"
+
+msgid "Quick Settings tiles"
+msgstr "Pika-asetusten ruudut"
+
+msgid "Tiles:"
+msgstr "Ruudut:"
+
+msgid "Move up"
+msgstr "Siirrä ylös"
+
+msgid "Move down"
+msgstr "Siirrä alas"
+
+msgid "Default order"
+msgstr "Oletusjärjestys"

@@ -11,5 +11,12 @@
     <entry name="trayItems" type="StringList">
       <default>ag,bluetooth,ses,ekran,guc,klavye,pano</default>
     </entry>
+    <!-- Hızlı Ayarlar kutucuklarının sırası ve gizlenenler (TileCatalog.qml) -->
+    <entry name="tileOrder" type="StringList">
+      <default>wifi,bluetooth,dnd,gece,tema,klavye,ucak,bildirim,aygit,kdeconnect,kasa,ekranyap,girdi</default>
+    </entry>
+    <entry name="tileHidden" type="StringList">
+      <default></default>
+    </entry>
   </group>
 </kcfg>

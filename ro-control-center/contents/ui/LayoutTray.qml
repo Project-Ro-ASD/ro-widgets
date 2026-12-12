@@ -132,6 +132,155 @@ Item {
         }
     }
 
+    TileCatalog {
+        id: tileCatalog
+    }
+
+    // Gösterilen kutucuklar, sırasıyla; klavye düzeni kutucuğu tek düzen varken anlamsız olduğundan düşer.
+    readonly property var shownTiles: tileCatalog.shown(Plasmoid.configuration.tileOrder, Plasmoid.configuration.tileHidden)
+        .filter(id => id !== "klavye" || (root.backend ? root.backend.keyboardLayouts.length > 1 : false))
+
+    readonly property var tileComponents: ({
+        wifi: wifiTile, bluetooth: bluetoothTile, dnd: dndTile, gece: geceTile,
+        tema: temaTile, klavye: klavyeTile, ucak: ucakTile
+    })
+
+    Component {
+        id: wifiTile
+
+        Tile {
+            iconName: "network-wireless-symbolic"
+            label: i18n("Wi-Fi")
+            status: root.backend && root.backend.wifiEnabled
+                ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid : i18n("On"))
+                : i18n("Off")
+            on: root.backend ? root.backend.wifiEnabled : false
+            hasDetails: true
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                }
+            }
+            onDetailsClicked: root.section = "ag"
+        }
+    }
+
+    Component {
+        id: bluetoothTile
+
+        Tile {
+            iconName: "bluetooth-disabled-symbolic"
+            label: i18n("Bluetooth")
+            status: root.backend && root.backend.bluetoothEnabled ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.bluetoothEnabled : false
+            hasDetails: true
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setBluetoothEnabled(!root.backend.bluetoothEnabled)
+                }
+            }
+            onDetailsClicked: root.section = "bluetooth"
+        }
+    }
+
+    Component {
+        id: dndTile
+
+        Tile {
+            iconName: "notifications-disabled-symbolic"
+            label: i18n("Do Not Disturb")
+            status: root.backend && root.backend.dndEnabled ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.dndEnabled : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setDndEnabled(!root.backend.dndEnabled)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: geceTile
+
+        Tile {
+            iconName: "night-light-symbolic"
+            label: i18n("Night Light")
+            status: root.backend && root.backend.nightLightActive ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.nightLightActive : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.toggleNightLight()
+                }
+            }
+        }
+    }
+
+    Component {
+        id: temaTile
+
+        Tile {
+            iconName: "weather-clear-night-symbolic"
+            label: i18n("Dark Theme")
+            status: root.backend && root.backend.darkMode ? i18n("Dark") : i18n("Light")
+            on: root.backend ? root.backend.darkMode : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setDarkMode(!root.backend.darkMode)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: klavyeTile
+
+        Tile {
+            iconName: "input-keyboard-symbolic"
+            label: i18n("Keyboard Layout")
+            status: root.backend && root.backend.keyboardLayouts.length > root.backend.currentLayout
+                ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
+                : ""
+            hasDetails: true
+            onClicked: {
+                if (root.backend) {
+                    root.backend.nextKeyboardLayout()
+                }
+            }
+            onDetailsClicked: root.section = "klavye"
+        }
+    }
+
+    Component {
+        id: ucakTile
+
+        Tile {
+            iconName: "airplane-mode-symbolic"
+            label: i18n("Airplane Mode")
+            status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.airplaneMode : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setAirplaneMode(!root.backend.airplaneMode)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: statusTile
+
+        // Sayfa açan durum kutucuğu (TileCatalog'da section'ı olanlar)
+        Tile {
+            property string tileId: ""
+            readonly property var info: tileCatalog.find(tileId)
+            iconName: info ? info.icon : ""
+            label: info ? info.label : ""
+            hasDetails: true
+            onClicked: if (info) root.section = info.section
+            onDetailsClicked: if (info) root.section = info.section
+        }
+    }
+
     Keys.onPressed: event => {
         if (root.section !== "" && (event.key === Qt.Key_Escape || event.key === Qt.Key_Backspace)) {
             root.goHome()
@@ -152,6 +301,18 @@ Item {
                 Layout.fillWidth: true
                 text: i18n("Quick Settings")
                 color: Kirigami.Theme.textColor
+            }
+
+            // Ayarları açar: düzen, paneldeki simgeler, kutucukların sırası
+            PC3.ToolButton {
+                flat: true
+                icon.name: "document-edit-symbolic"
+                Accessible.name: i18n("Edit Quick Settings")
+                onClicked: Plasmoid.internalAction("configure").trigger()
+
+                PC3.ToolTip.text: i18n("Edit Quick Settings")
+                PC3.ToolTip.visible: hovered
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
         }
 
@@ -199,117 +360,22 @@ Item {
                             columnSpacing: RoTokens.spaceSm
                             rowSpacing: RoTokens.spaceSm
 
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "network-wireless-symbolic"
-                                label: i18n("Wi-Fi")
-                                status: root.backend && root.backend.wifiEnabled
-                                    ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid : i18n("On"))
-                                    : i18n("Off")
-                                on: root.backend ? root.backend.wifiEnabled : false
-                                hasDetails: true
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setWifiEnabled(!root.backend.wifiEnabled)
-                                    }
-                                }
-                                onDetailsClicked: root.section = "ag"
-                            }
+                            // Kutucuklar kullanıcının sırasıyla (ayarlar > Hızlı Ayarlar kutucukları).
+                            // Sayı tekse son kutucuk iki sütuna yayılır; ızgarada boş hücre kalmaz.
+                            Repeater {
+                                id: tileRepeater
+                                model: root.shownTiles
 
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "bluetooth-disabled-symbolic"
-                                label: i18n("Bluetooth")
-                                status: root.backend && root.backend.bluetoothEnabled ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.bluetoothEnabled : false
-                                hasDetails: true
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setBluetoothEnabled(!root.backend.bluetoothEnabled)
-                                    }
-                                }
-                                onDetailsClicked: root.section = "bluetooth"
-                            }
+                                delegate: Loader {
+                                    required property string modelData
+                                    required property int index
 
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "notifications-disabled-symbolic"
-                                label: i18n("Do Not Disturb")
-                                status: root.backend && root.backend.dndEnabled ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.dndEnabled : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setDndEnabled(!root.backend.dndEnabled)
-                                    }
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 52
+                                    Layout.columnSpan: index === tileRepeater.count - 1 && tileRepeater.count % 2 === 1 ? 2 : 1
+                                    sourceComponent: root.tileComponents[modelData] ?? statusTile
+                                    onLoaded: if (item.tileId !== undefined) item.tileId = modelData
                                 }
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "night-light-symbolic"
-                                label: i18n("Night Light")
-                                status: root.backend && root.backend.nightLightActive ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.nightLightActive : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.toggleNightLight()
-                                    }
-                                }
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "weather-clear-night-symbolic"
-                                label: i18n("Dark Theme")
-                                status: root.backend && root.backend.darkMode ? i18n("Dark") : i18n("Light")
-                                on: root.backend ? root.backend.darkMode : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setDarkMode(!root.backend.darkMode)
-                                    }
-                                }
-                            }
-
-                            Tile {
-                                visible: root.backend ? root.backend.keyboardLayouts.length > 1 : false
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "input-keyboard-symbolic"
-                                label: i18n("Keyboard Layout")
-                                status: root.backend && root.backend.keyboardLayouts.length > root.backend.currentLayout
-                                    ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
-                                    : ""
-                                hasDetails: true
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.nextKeyboardLayout()
-                                    }
-                                }
-                                onDetailsClicked: root.section = "klavye"
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "airplane-mode-symbolic"
-                                label: i18n("Airplane Mode")
-                                status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.airplaneMode : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setAirplaneMode(!root.backend.airplaneMode)
-                                    }
-                                }
-                            }
-
-                            StatusGrid {
-                                backend: root.backend
-                                onSectionRequested: id => root.section = id
                             }
                         }
 
@@ -333,6 +399,7 @@ Item {
 
                             StatusGrid {
                                 backend: root.backend
+                                order: root.shownTiles
                                 onSectionRequested: id => root.section = id
                             }
                         }

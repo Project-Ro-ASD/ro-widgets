@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Upraviť rýchle nastavenia"
+
+msgid "Quick Settings tiles"
+msgstr "Dlaždice rýchlych nastavení"
+
+msgid "Tiles:"
+msgstr "Dlaždice:"
+
+msgid "Move up"
+msgstr "Posunúť nahor"
+
+msgid "Move down"
+msgstr "Posunúť nadol"
+
+msgid "Default order"
+msgstr "Predvolené poradie"
