@@ -55,3 +55,9 @@ msgstr "Bugün"
 #: contents/ui/UpcomingCard.qml:79
 msgid "public holiday"
 msgstr "resmî tatil"
+
+msgid "Previous month"
+msgstr "Önceki ay"
+
+msgid "Next month"
+msgstr "Sonraki ay"

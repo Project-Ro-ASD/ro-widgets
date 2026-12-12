@@ -25,17 +25,8 @@ Item {
     readonly property real cellHeight: Kirigami.Units.gridUnit * 2
     readonly property real rowSpacing: Math.max(1, Math.round(Kirigami.Units.smallSpacing / 2))
 
-    // Ayın kapladığı hafta sayısı (4–6): tamamen sonraki aya düşen son satır çizilmez.
-    readonly property int visibleWeeks: {
-        if (!root.calendar) {
-            return 6;
-        }
-        const shown = root.calendar.displayedDate;
-        const first = new Date(shown.getFullYear(), shown.getMonth(), 1);
-        const lead = (first.getDay() - (root.firstDayOfWeek % 7) + 7) % 7;
-        const days = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate();
-        return Math.min(6, Math.ceil((lead + days) / 7));
-    }
+    // Her ay altı hafta çizilir (KDE takvimi gibi); ay değişince popup'ın boyu oynamaz.
+    readonly property int visibleWeeks: 6
 
     signal dayClicked(date day)
 

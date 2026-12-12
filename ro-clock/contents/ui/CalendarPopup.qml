@@ -85,6 +85,57 @@ Rectangle {
         enabledPlugins: root.configuredPlugins()
     }
 
+    // Ay gezinme düğmeleri: üçü de aynı düz düğme; çerçeve yok, üzerine gelince yumuşak zemin.
+    component NavButton: Rectangle {
+        id: navButton
+
+        property string iconName: ""
+        property string text: ""
+        property string accessibleName: ""
+
+        signal clicked()
+
+        implicitHeight: Kirigami.Units.gridUnit * 1.6
+        implicitWidth: navButton.text !== "" ? navLabel.implicitWidth + Kirigami.Units.largeSpacing * 2 : implicitHeight
+        radius: RoTokens.radiusSm
+        color: navMouse.pressed ? Qt.alpha(Kirigami.Theme.textColor, 0.16)
+            : navMouse.containsMouse || navButton.activeFocus ? Qt.alpha(Kirigami.Theme.textColor, 0.08)
+            : "transparent"
+
+        activeFocusOnTab: true
+        Accessible.role: Accessible.Button
+        Accessible.name: navButton.accessibleName
+        Accessible.onPressAction: navButton.clicked()
+        Keys.onSpacePressed: navButton.clicked()
+        Keys.onReturnPressed: navButton.clicked()
+
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            visible: navButton.iconName !== ""
+            width: Kirigami.Units.iconSizes.small
+            height: width
+            source: navButton.iconName
+            isMask: true
+            color: Kirigami.Theme.textColor
+        }
+
+        PC3.Label {
+            id: navLabel
+            anchors.centerIn: parent
+            visible: navButton.text !== ""
+            text: navButton.text
+            color: Kirigami.Theme.textColor
+            font.weight: Font.DemiBold
+        }
+
+        MouseArea {
+            id: navMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            onClicked: navButton.clicked()
+        }
+    }
+
     PlasmaCalendar.Calendar {
         id: calendar
 
@@ -190,18 +241,21 @@ Rectangle {
                     elide: Text.ElideRight
                 }
 
-                PC3.ToolButton {
-                    text: "‹"
+                NavButton {
+                    iconName: "go-previous-symbolic"
+                    accessibleName: i18n("Previous month")
                     onClicked: calendar.previousMonth()
                 }
 
-                PC3.Button {
+                NavButton {
                     text: i18n("Today")
+                    accessibleName: i18n("Today")
                     onClicked: root.resetToToday()
                 }
 
-                PC3.ToolButton {
-                    text: "›"
+                NavButton {
+                    iconName: "go-next-symbolic"
+                    accessibleName: i18n("Next month")
                     onClicked: calendar.nextMonth()
                 }
             }

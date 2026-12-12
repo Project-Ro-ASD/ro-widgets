@@ -25,6 +25,11 @@ Rectangle {
     // Gün eklentileri güncellenince (agendaUpdated) listeyi yeniden hesaplamak için sayaç.
     property int refreshToken: 0
 
+    // Liste en çok bu kadar etkinlik tutar; kart dört satır boyunda sabittir, fazlası kart içinde kayar.
+    readonly property int maxEvents: 20
+    readonly property int visibleRows: 4
+    readonly property real eventRowHeight: Kirigami.Units.gridUnit * 2.1
+
     readonly property var upcomingEvents: {
         const token = root.refreshToken;
         if (!root.calendar || !root.calendar.daysModel) {
@@ -46,9 +51,9 @@ Rectangle {
         }
 
         const result = [];
-        while (cursor <= gridEnd && result.length < 4) {
+        while (cursor <= gridEnd && result.length < root.maxEvents) {
             const events = root.calendar.daysModel.eventsForDate(cursor) || [];
-            for (let i = 0; i < events.length && result.length < 4; ++i) {
+            for (let i = 0; i < events.length && result.length < root.maxEvents; ++i) {
                 result.push({
                     date: new Date(cursor),
                     event: events[i]
@@ -137,20 +142,35 @@ Rectangle {
         PC3.Label {
             visible: root.upcomingEvents.length === 0
             Layout.fillWidth: true
+            Layout.preferredHeight: eventList.Layout.preferredHeight
+            verticalAlignment: Text.AlignTop
             text: i18n("No events")
             color: Kirigami.Theme.disabledTextColor
             font.pointSize: Kirigami.Theme.defaultFont.pointSize
         }
 
-        Repeater {
+        // Boy etkinlik sayısından bağımsız: dört satırlık alan, fazlası kayar.
+        ListView {
+            id: eventList
+
+            visible: root.upcomingEvents.length > 0
+            Layout.fillWidth: true
+            Layout.preferredHeight: root.visibleRows * root.eventRowHeight
+                + (root.visibleRows - 1) * Kirigami.Units.smallSpacing
+            clip: true
+            spacing: Kirigami.Units.smallSpacing
+            boundsBehavior: Flickable.StopAtBounds
             model: root.upcomingEvents
 
-            RowLayout {
+            PC3.ScrollBar.vertical: PC3.ScrollBar {}
+
+            delegate: RowLayout {
                 id: eventRow
 
                 required property var modelData
 
-                Layout.fillWidth: true
+                width: ListView.view.width - (eventList.contentHeight > eventList.height ? Kirigami.Units.largeSpacing : 0)
+                height: root.eventRowHeight
                 spacing: Kirigami.Units.smallSpacing
 
                 Rectangle {
