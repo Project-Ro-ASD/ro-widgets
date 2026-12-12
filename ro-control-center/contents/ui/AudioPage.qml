@@ -204,8 +204,16 @@ ColumnLayout {
                     return model.Name || "";
                 }
 
+                // Uygulamanın kendi (renkli) simgesi; kaydırıcıdaki simge sessize alma düğmesidir.
+                Kirigami.Icon {
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                    source: model.IconName || "audio-volume-high-symbolic"
+                    fallback: "audio-volume-high-symbolic"
+                }
+
                 PC3.Label {
-                    Layout.preferredWidth: 96
+                    Layout.preferredWidth: 76
                     text: appRow.streamName
                     color: Kirigami.Theme.textColor
                     elide: Text.ElideRight
@@ -213,8 +221,7 @@ ColumnLayout {
 
                 SliderRow {
                     Layout.fillWidth: true
-                    // KDE'nin akış simgesi; yoksa genel ses simgesi.
-                    iconName: model.IconName && model.IconName.length > 0 ? model.IconName : "audio-volume-high-symbolic"
+                    iconName: model.Muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
                     value: model.Volume ? Math.max(0, Math.min(1, model.Volume / PulseAudio.NormalVolume)) : 0
                     clickableIcon: true
                     onMoved: v => {

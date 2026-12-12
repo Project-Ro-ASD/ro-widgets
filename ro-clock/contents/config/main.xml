@@ -36,15 +36,6 @@
       <label>First day of week: -1 = locale, 1 = Monday ... 7 = Sunday</label>
       <default>-1</default>
     </entry>
-    <entry name="showDate" type="Bool">
-      <label>Show the date under the time in the panel</label>
-      <default>false</default>
-    </entry>
-    <!-- Takvimin ilk günü: -1 = yerel ayardan (Qt.locale().firstDayOfWeek). -->
-    <entry name="firstDayOfWeek" type="Int">
-      <label>First day of week: -1 = locale, 1 = Monday, ..., 7 = Sunday</label>
-      <default>-1</default>
-    </entry>
     <!-- KDE sayısal saatle aynı anahtar: etkin takvim etkinlik eklentileri (virgülle ayrılmış kimlikler). -->
     <entry name="enabledCalendarPlugins" type="StringList">
       <label>Calendar event plugins</label>

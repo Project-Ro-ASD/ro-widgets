@@ -39,13 +39,23 @@ PlasmoidItem {
             : null;
     }
 
+    // Motor koşulları İngilizce verir; KDE bunları plasma_engine_weather kataloğunda küçük harfli anahtarlarla çevirir.
+    function conditionLabel(text) {
+        if (!text) {
+            return "";
+        }
+        const key = String(text).toLowerCase();
+        const translated = i18ndc("plasma_engine_weather", "weather condition", key);
+        return translated === key ? text : translated.charAt(0).toLocaleUpperCase() + translated.slice(1);
+    }
+
     readonly property var today: forecastDay(0)
     // Gözlem simgesi yoksa motor "weather-none-available" verir; o zaman bugünün tahmini kullanılır.
     readonly property string conditionIcon: {
         const icon = data["Condition Icon"] || "";
         return (icon === "" || icon === "weather-none-available") && today ? today.icon : (icon || "weather-none-available");
     }
-    readonly property string conditionText: data["Current Conditions"] || (today ? today.text : "")
+    readonly property string conditionText: conditionLabel(data["Current Conditions"] || (today ? today.text : ""))
     readonly property string placeName: String(data["Place"] || "").split(",")[0]
 
     Plasmoid.icon: root.loaded ? root.conditionIcon : "weather-none-available"
@@ -97,7 +107,7 @@ PlasmoidItem {
     // Sabit boyutlu kart: veri gelince ya da yer değişince boyut değişmez.
     fullRepresentation: Item {
         Layout.minimumWidth: Kirigami.Units.gridUnit * 18
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 12
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 14
         Layout.preferredWidth: Layout.minimumWidth
         Layout.preferredHeight: Layout.minimumHeight
         Layout.maximumWidth: Layout.minimumWidth
@@ -170,14 +180,15 @@ PlasmoidItem {
                 }
             }
 
-            // Bugünden sonraki dört gün
+            // Bugünden sonraki dört gün; kutu içeriği kadar yüksektir, artan boşluk altta kalır.
             Rectangle {
                 Layout.fillWidth: true
-                Layout.fillHeight: true
+                Layout.preferredHeight: forecastRow.implicitHeight + st.spacingSmall * 2
                 radius: st.radiusItem
                 color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
 
                 RowLayout {
+                    id: forecastRow
                     anchors.fill: parent
                     anchors.margins: st.spacingSmall
                     spacing: 0
@@ -218,6 +229,10 @@ PlasmoidItem {
                         }
                     }
                 }
+            }
+
+            Item {
+                Layout.fillHeight: true
             }
 
             PC3.Label {
