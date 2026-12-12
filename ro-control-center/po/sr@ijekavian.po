@@ -367,3 +367,29 @@ msgstr "Помјери надоле"
 
 msgid "Default order"
 msgstr "Подразумијевани редослијед"
+
+msgid "Drag tiles to reorder them."
+msgstr "Превуците плочице да промијените редослијед."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Сакриј %1"
+
+msgid "Hide"
+msgstr "Сакриј"
+
+msgid "Hidden tiles"
+msgstr "Скривене плочице"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Прикажи %1"
+
+msgid "Show"
+msgstr "Прикажи"
+
+msgid "Settings"
+msgstr "Поставке"
+
+msgid "Done"
+msgstr "Готово"

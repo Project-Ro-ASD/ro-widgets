@@ -367,3 +367,29 @@ msgstr "Movi suben"
 
 msgid "Default order"
 msgstr "Defaŭlta ordo"
+
+msgid "Drag tiles to reorder them."
+msgstr "Trenu kahelojn por reordigi ilin."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Kaŝi %1"
+
+msgid "Hide"
+msgstr "Kaŝi"
+
+msgid "Hidden tiles"
+msgstr "Kaŝitaj kaheloj"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Montri %1"
+
+msgid "Show"
+msgstr "Montri"
+
+msgid "Settings"
+msgstr "Agordoj"
+
+msgid "Done"
+msgstr "Farite"

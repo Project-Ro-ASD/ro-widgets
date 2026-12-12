@@ -367,3 +367,29 @@ msgstr "Færa niður"
 
 msgid "Default order"
 msgstr "Sjálfgefin röð"
+
+msgid "Drag tiles to reorder them."
+msgstr "Dragðu reitina til að endurraða þeim."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Fela %1"
+
+msgid "Hide"
+msgstr "Fela"
+
+msgid "Hidden tiles"
+msgstr "Faldir reitir"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Sýna %1"
+
+msgid "Show"
+msgstr "Sýna"
+
+msgid "Settings"
+msgstr "Stillingar"
+
+msgid "Done"
+msgstr "Lokið"

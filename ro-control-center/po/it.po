@@ -367,3 +367,29 @@ msgstr "Sposta in basso"
 
 msgid "Default order"
 msgstr "Ordine predefinito"
+
+msgid "Drag tiles to reorder them."
+msgstr "Trascina i riquadri per riordinarli."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Nascondi %1"
+
+msgid "Hide"
+msgstr "Nascondi"
+
+msgid "Hidden tiles"
+msgstr "Riquadri nascosti"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Mostra %1"
+
+msgid "Show"
+msgstr "Mostra"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Done"
+msgstr "Fatto"

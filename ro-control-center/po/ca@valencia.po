@@ -367,3 +367,29 @@ msgstr "Mou avall"
 
 msgid "Default order"
 msgstr "Orde predeterminat"
+
+msgid "Drag tiles to reorder them."
+msgstr "Arrossegueu els mosaics per a reordenar-los."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Oculta %1"
+
+msgid "Hide"
+msgstr "Oculta"
+
+msgid "Hidden tiles"
+msgstr "Mosaics ocults"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Mostra %1"
+
+msgid "Show"
+msgstr "Mostra"
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "Done"
+msgstr "Fet"

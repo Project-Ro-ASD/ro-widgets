@@ -367,3 +367,29 @@ msgstr "Mozgatás le"
 
 msgid "Default order"
 msgstr "Alapértelmezett sorrend"
+
+msgid "Drag tiles to reorder them."
+msgstr "Húzza a csempéket az átrendezéshez."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 elrejtése"
+
+msgid "Hide"
+msgstr "Elrejtés"
+
+msgid "Hidden tiles"
+msgstr "Rejtett csempék"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 megjelenítése"
+
+msgid "Show"
+msgstr "Megjelenítés"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Done"
+msgstr "Kész"

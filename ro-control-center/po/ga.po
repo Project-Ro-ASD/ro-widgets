@@ -367,3 +367,29 @@ msgstr "Bog síos"
 
 msgid "Default order"
 msgstr "Ord réamhshocraithe"
+
+msgid "Drag tiles to reorder them."
+msgstr "Tarraing na tíleanna chun iad a athordú."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Folaigh %1"
+
+msgid "Hide"
+msgstr "Folaigh"
+
+msgid "Hidden tiles"
+msgstr "Tíleanna folaithe"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Taispeáin %1"
+
+msgid "Show"
+msgstr "Taispeáin"
+
+msgid "Settings"
+msgstr "Socruithe"
+
+msgid "Done"
+msgstr "Déanta"

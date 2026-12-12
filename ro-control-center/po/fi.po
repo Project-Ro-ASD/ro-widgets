@@ -367,3 +367,29 @@ msgstr "Siirrä alas"
 
 msgid "Default order"
 msgstr "Oletusjärjestys"
+
+msgid "Drag tiles to reorder them."
+msgstr "Järjestä ruudut vetämällä."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Piilota %1"
+
+msgid "Hide"
+msgstr "Piilota"
+
+msgid "Hidden tiles"
+msgstr "Piilotetut ruudut"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Näytä %1"
+
+msgid "Show"
+msgstr "Näytä"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Done"
+msgstr "Valmis"

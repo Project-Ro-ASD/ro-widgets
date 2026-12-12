@@ -367,3 +367,29 @@ msgstr "Pomjeri nadole"
 
 msgid "Default order"
 msgstr "Podrazumijevani redoslijed"
+
+msgid "Drag tiles to reorder them."
+msgstr "Prevucite pločice da promijenite redoslijed."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Sakrij %1"
+
+msgid "Hide"
+msgstr "Sakrij"
+
+msgid "Hidden tiles"
+msgstr "Skrivene pločice"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Prikaži %1"
+
+msgid "Show"
+msgstr "Prikaži"
+
+msgid "Settings"
+msgstr "Postavke"
+
+msgid "Done"
+msgstr "Gotovo"

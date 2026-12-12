@@ -367,3 +367,29 @@ msgstr "Eraman behera"
 
 msgid "Default order"
 msgstr "Ordena lehenetsia"
+
+msgid "Drag tiles to reorder them."
+msgstr "Arrastatu lauzak berrordenatzeko."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Ezkutatu %1"
+
+msgid "Hide"
+msgstr "Ezkutatu"
+
+msgid "Hidden tiles"
+msgstr "Ezkutuko lauzak"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Erakutsi %1"
+
+msgid "Show"
+msgstr "Erakutsi"
+
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgid "Done"
+msgstr "Eginda"

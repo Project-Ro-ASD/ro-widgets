@@ -367,3 +367,29 @@ msgstr "انقل لأسفل"
 
 msgid "Default order"
 msgstr "الترتيب المبدئي"
+
+msgid "Drag tiles to reorder them."
+msgstr "اسحب المربعات لإعادة ترتيبها."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "أخفِ %1"
+
+msgid "Hide"
+msgstr "أخفِ"
+
+msgid "Hidden tiles"
+msgstr "المربعات المخفية"
+
+#, kde-format
+msgid "Show %1"
+msgstr "أظهر %1"
+
+msgid "Show"
+msgstr "أظهر"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Done"
+msgstr "تمّ"

@@ -367,3 +367,29 @@ msgstr "Flytta ner"
 
 msgid "Default order"
 msgstr "Standardordning"
+
+msgid "Drag tiles to reorder them."
+msgstr "Dra rutorna för att ordna om dem."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Dölj %1"
+
+msgid "Hide"
+msgstr "Dölj"
+
+msgid "Hidden tiles"
+msgstr "Dolda rutor"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Visa %1"
+
+msgid "Show"
+msgstr "Visa"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Done"
+msgstr "Klar"

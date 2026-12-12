@@ -367,3 +367,29 @@ msgstr "Posunúť nadol"
 
 msgid "Default order"
 msgstr "Predvolené poradie"
+
+msgid "Drag tiles to reorder them."
+msgstr "Ťahaním dlaždíc zmeníte poradie."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Skryť %1"
+
+msgid "Hide"
+msgstr "Skryť"
+
+msgid "Hidden tiles"
+msgstr "Skryté dlaždice"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Zobraziť %1"
+
+msgid "Show"
+msgstr "Zobraziť"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Done"
+msgstr "Hotovo"

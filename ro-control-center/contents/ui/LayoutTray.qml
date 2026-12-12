@@ -21,6 +21,21 @@ Item {
     property string section: ""
     // Ro tepsisinin "Diğer uygulamalar" bölümü; Control Center tepsinin içindeyken ana sayfanın en altında kurulur.
     property Component footer: null
+    // Düzenleme kipi: ana sayfada kutucuklar yerine sürükle-bırak düzenleyicisi (TileEditor) görünür.
+    property bool editing: false
+
+    onSectionChanged: root.editing = false
+
+    // Popup kapanınca düzenleme kipinden çıkılır.
+    Connections {
+        target: root.Window.window
+        ignoreUnknownSignals: true
+        function onVisibleChanged() {
+            if (root.Window.window && !root.Window.window.visible) {
+                root.editing = false;
+            }
+        }
+    }
     // Ana sayfa görünümü düzen seçiminden gelir: Döşemeler (kartlar) ve Halka bu düzenin ana sayfa stilleridir.
     readonly property string homeStyle: ({ kartlar: "cards", halka: "ring" })[Plasmoid.configuration.layout] ?? "classic"
 
@@ -299,20 +314,40 @@ Item {
 
             PC3.Label {
                 Layout.fillWidth: true
-                text: i18n("Quick Settings")
+                text: root.editing ? i18n("Edit Quick Settings") : i18n("Quick Settings")
                 color: Kirigami.Theme.textColor
             }
 
-            // Ayarları açar: düzen, paneldeki simgeler, kutucukların sırası
+            // Kalem düzenleme kipini açar; kip içinde dişli tüm ayarları, "Bitti" kipi kapatır.
             PC3.ToolButton {
+                visible: !root.editing
                 flat: true
                 icon.name: "document-edit-symbolic"
                 Accessible.name: i18n("Edit Quick Settings")
-                onClicked: Plasmoid.internalAction("configure").trigger()
+                onClicked: root.editing = true
 
                 PC3.ToolTip.text: i18n("Edit Quick Settings")
                 PC3.ToolTip.visible: hovered
                 PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+            }
+
+            PC3.ToolButton {
+                visible: root.editing
+                flat: true
+                icon.name: "configure-symbolic"
+                Accessible.name: i18n("Settings")
+                onClicked: Plasmoid.internalAction("configure").trigger()
+
+                PC3.ToolTip.text: i18n("Settings")
+                PC3.ToolTip.visible: hovered
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
+            }
+
+            PC3.Button {
+                visible: root.editing
+                text: i18n("Done")
+                icon.name: "dialog-ok-apply-symbolic"
+                onClicked: root.editing = false
             }
         }
 
@@ -354,7 +389,7 @@ Item {
 
                         GridLayout {
                             id: tileGrid
-                            visible: root.homeStyle === "classic"
+                            visible: root.homeStyle === "classic" && !root.editing
                             Layout.fillWidth: true
                             columns: 2
                             columnSpacing: RoTokens.spaceSm
@@ -381,7 +416,7 @@ Item {
 
                         Loader {
                             id: homeStyleLoader
-                            visible: root.homeStyle !== "classic"
+                            visible: root.homeStyle !== "classic" && !root.editing
                             active: root.homeStyle !== "classic"
                             Layout.fillWidth: true
                             sourceComponent: root.homeStyle === "cards"
@@ -391,7 +426,7 @@ Item {
 
                         GridLayout {
                             // Klasik stilde kutucuklar hızlı ayar ızgarasında; buradaki yalnız kartlar/halka için.
-                            visible: root.homeStyle !== "classic"
+                            visible: root.homeStyle !== "classic" && !root.editing
                             Layout.fillWidth: true
                             columns: 2
                             columnSpacing: RoTokens.spaceSm
@@ -405,10 +440,17 @@ Item {
                         }
 
                         Loader {
+                            Layout.fillWidth: true
+                            active: root.editing
+                            visible: active
+                            sourceComponent: TileEditor {}
+                        }
+
+                        Loader {
                             id: footerLoader
                             Layout.fillWidth: true
                             active: root.footer !== null
-                            visible: active
+                            visible: active && !root.editing
                             // Listede öğe yoksa bölüm kendini gizler; boş yer kalmasın.
                             Layout.preferredHeight: item && item.visible ? item.implicitHeight : 0
                             sourceComponent: root.footer
@@ -419,6 +461,9 @@ Item {
                 ColumnLayout {
                     id: homeFixed
                     visible: root.homeStyle === "classic"
+                    // Düzenlerken sürgüler yerinde kalır (popup boyu oynamasın) ama soluk ve kapalıdır.
+                    enabled: !root.editing
+                    opacity: root.editing ? 0.35 : 1
                     Layout.fillWidth: true
                     // Kaydırma çubuğu görünürken alttaki satırlar da kutucuklar kadar daralır; sağ kenarlar hizalı kalır.
                     Layout.rightMargin: homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0

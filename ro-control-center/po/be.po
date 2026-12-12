@@ -367,3 +367,29 @@ msgstr "Уніз"
 
 msgid "Default order"
 msgstr "Прадвызначаны парадак"
+
+msgid "Drag tiles to reorder them."
+msgstr "Перацягніце пліткі, каб змяніць парадак."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Схаваць %1"
+
+msgid "Hide"
+msgstr "Схаваць"
+
+msgid "Hidden tiles"
+msgstr "Схаваныя пліткі"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Паказаць %1"
+
+msgid "Show"
+msgstr "Паказаць"
+
+msgid "Settings"
+msgstr "Налады"
+
+msgid "Done"
+msgstr "Гатова"

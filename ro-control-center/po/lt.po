@@ -367,3 +367,29 @@ msgstr "Perkelti žemyn"
 
 msgid "Default order"
 msgstr "Numatytoji tvarka"
+
+msgid "Drag tiles to reorder them."
+msgstr "Tempkite plyteles, kad pakeistumėte tvarką."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Slėpti %1"
+
+msgid "Hide"
+msgstr "Slėpti"
+
+msgid "Hidden tiles"
+msgstr "Paslėptos plytelės"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Rodyti %1"
+
+msgid "Show"
+msgstr "Rodyti"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "Done"
+msgstr "Atlikta"

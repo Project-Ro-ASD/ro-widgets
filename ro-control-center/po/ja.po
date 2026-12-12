@@ -367,3 +367,29 @@ msgstr "下へ移動"
 
 msgid "Default order"
 msgstr "既定の順序"
+
+msgid "Drag tiles to reorder them."
+msgstr "タイルをドラッグして並べ替えます。"
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 を隠す"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Hidden tiles"
+msgstr "隠したタイル"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 を表示"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Done"
+msgstr "完了"

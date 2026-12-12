@@ -367,3 +367,29 @@ msgstr "Flytt ned"
 
 msgid "Default order"
 msgstr "Standard rekkjefølgje"
+
+msgid "Drag tiles to reorder them."
+msgstr "Dra flisene for å endra rekkjefølgja."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Gøym %1"
+
+msgid "Hide"
+msgstr "Gøym"
+
+msgid "Hidden tiles"
+msgstr "Gøymde fliser"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Vis %1"
+
+msgid "Show"
+msgstr "Vis"
+
+msgid "Settings"
+msgstr "Innstillingar"
+
+msgid "Done"
+msgstr "Ferdig"
