@@ -70,7 +70,7 @@ BasePage {
             component FavoritesDropArea: DropArea {
                 // should be  "as AbstractKickoffItemDelegate", but the type system gets confused when changing view style at runtime
                 readonly property Item draggedItem: kickoff.dragSource.sourceItem
-                readonly property bool acceptableDrag: draggedItem && !kickoff.rootModel.favoritesModel.isFavorite(draggedItem.model.favoriteId)
+                readonly property bool acceptableDrag: !!draggedItem?.model && !kickoff.rootModel.favoritesModel.isFavorite(draggedItem.model.favoriteId)
                 readonly property bool containsAcceptableDrag:  acceptableDrag && containsDrag
                 function evaluateEvent(event: DragEvent) : void {
                     if (acceptableDrag) {
