@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.7.0}
+Version:        %{?ro_version}%{!?ro_version:0.7.1}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,13 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sun Dec 13 2026 Project Ro-ASD - 0.7.1-1
+- Ro Launcher (Modern): favourites reorder by drag and drop with a drop
+  line, and an app dropped on a custom category card is added to it
+- Ro Launcher (Modern): full keyboard navigation; arrows move a focus ring
+  through favourites, categories and all apps, Tab switches sections, Enter
+  launches, Menu or Shift+F10 opens the context menu, Escape returns to search
+
 * Sat Dec 12 2026 Project Ro-ASD - 0.7.0-1
 - New Ro Weather widget (org.ro.weather): current conditions and a four day
   forecast from KDE's weather engine in a fixed-size card, °C or °F
