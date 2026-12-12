@@ -367,3 +367,29 @@ msgstr "下移"
 
 msgid "Default order"
 msgstr "默认顺序"
+
+msgid "Drag tiles to reorder them."
+msgstr "拖动磁贴以重新排序。"
+
+#, kde-format
+msgid "Hide %1"
+msgstr "隐藏 %1"
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Hidden tiles"
+msgstr "已隐藏的磁贴"
+
+#, kde-format
+msgid "Show %1"
+msgstr "显示 %1"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Done"
+msgstr "完成"

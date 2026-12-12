@@ -367,3 +367,29 @@ msgstr "הזזה למטה"
 
 msgid "Default order"
 msgstr "סדר ברירת מחדל"
+
+msgid "Drag tiles to reorder them."
+msgstr "יש לגרור אריחים כדי לסדר אותם מחדש."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "הסתרת %1"
+
+msgid "Hide"
+msgstr "הסתרה"
+
+msgid "Hidden tiles"
+msgstr "אריחים מוסתרים"
+
+#, kde-format
+msgid "Show %1"
+msgstr "הצגת %1"
+
+msgid "Show"
+msgstr "הצגה"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Done"
+msgstr "סיום"

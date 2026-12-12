@@ -367,3 +367,29 @@ msgstr "नीचे ले जाएँ"
 
 msgid "Default order"
 msgstr "डिफ़ॉल्ट क्रम"
+
+msgid "Drag tiles to reorder them."
+msgstr "क्रम बदलने के लिए टाइलें खींचें।"
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 छिपाएँ"
+
+msgid "Hide"
+msgstr "छिपाएँ"
+
+msgid "Hidden tiles"
+msgstr "छिपी टाइलें"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 दिखाएँ"
+
+msgid "Show"
+msgstr "दिखाएँ"
+
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgid "Done"
+msgstr "हो गया"

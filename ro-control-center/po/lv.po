@@ -367,3 +367,29 @@ msgstr "Pārvietot lejup"
 
 msgid "Default order"
 msgstr "Noklusējuma secība"
+
+msgid "Drag tiles to reorder them."
+msgstr "Velciet flīzes, lai mainītu secību."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Slēpt %1"
+
+msgid "Hide"
+msgstr "Slēpt"
+
+msgid "Hidden tiles"
+msgstr "Slēptās flīzes"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Rādīt %1"
+
+msgid "Show"
+msgstr "Rādīt"
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "Done"
+msgstr "Gatavs"

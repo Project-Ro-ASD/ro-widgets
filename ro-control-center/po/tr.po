@@ -363,3 +363,29 @@ msgstr "Aşağı taşı"
 
 msgid "Default order"
 msgstr "Varsayılan sıra"
+
+msgid "Drag tiles to reorder them."
+msgstr "Sıralamak için kutucukları sürükleyin."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 gizle"
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Hidden tiles"
+msgstr "Gizli kutucuklar"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 göster"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Done"
+msgstr "Bitti"

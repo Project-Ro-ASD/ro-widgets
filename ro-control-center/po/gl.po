@@ -367,3 +367,29 @@ msgstr "Baixar"
 
 msgid "Default order"
 msgstr "Orde predeterminada"
+
+msgid "Drag tiles to reorder them."
+msgstr "Arrastre as teselas para reordenalas."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Agochar %1"
+
+msgid "Hide"
+msgstr "Agochar"
+
+msgid "Hidden tiles"
+msgstr "Teselas agochadas"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Mostrar %1"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Done"
+msgstr "Feito"

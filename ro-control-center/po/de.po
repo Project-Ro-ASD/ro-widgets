@@ -367,3 +367,29 @@ msgstr "Nach unten"
 
 msgid "Default order"
 msgstr "Standardreihenfolge"
+
+msgid "Drag tiles to reorder them."
+msgstr "Kacheln zum Sortieren ziehen."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 ausblenden"
+
+msgid "Hide"
+msgstr "Ausblenden"
+
+msgid "Hidden tiles"
+msgstr "Ausgeblendete Kacheln"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 anzeigen"
+
+msgid "Show"
+msgstr "Anzeigen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Done"
+msgstr "Fertig"

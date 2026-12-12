@@ -367,3 +367,29 @@ msgstr "Aşağı köçür"
 
 msgid "Default order"
 msgstr "Standart sıra"
+
+msgid "Drag tiles to reorder them."
+msgstr "Sıranı dəyişmək üçün lövhəcikləri sürüşdürün."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 gizlət"
+
+msgid "Hide"
+msgstr "Gizlət"
+
+msgid "Hidden tiles"
+msgstr "Gizli lövhəciklər"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 göstər"
+
+msgid "Show"
+msgstr "Göstər"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Done"
+msgstr "Hazırdır"

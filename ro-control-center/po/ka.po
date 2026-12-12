@@ -367,3 +367,29 @@ msgstr "ქვემოთ ჩამოწევა"
 
 msgid "Default order"
 msgstr "ნაგულისხმები მიმდევრობა"
+
+msgid "Drag tiles to reorder them."
+msgstr "გადაათრიეთ ფილები მიმდევრობის შესაცვლელად."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1-ის დამალვა"
+
+msgid "Hide"
+msgstr "დამალვა"
+
+msgid "Hidden tiles"
+msgstr "დამალული ფილები"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1-ის ჩვენება"
+
+msgid "Show"
+msgstr "ჩვენება"
+
+msgid "Settings"
+msgstr "მორგება"
+
+msgid "Done"
+msgstr "მზადაა"

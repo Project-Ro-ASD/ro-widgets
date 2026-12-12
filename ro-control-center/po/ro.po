@@ -367,3 +367,29 @@ msgstr "Mută în jos"
 
 msgid "Default order"
 msgstr "Ordine implicită"
+
+msgid "Drag tiles to reorder them."
+msgstr "Trageți plăcile pentru a le reordona."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Ascunde %1"
+
+msgid "Hide"
+msgstr "Ascunde"
+
+msgid "Hidden tiles"
+msgstr "Plăci ascunse"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Arată %1"
+
+msgid "Show"
+msgstr "Arată"
+
+msgid "Settings"
+msgstr "Configurări"
+
+msgid "Done"
+msgstr "Gata"

@@ -367,3 +367,29 @@ msgstr "아래로 이동"
 
 msgid "Default order"
 msgstr "기본 순서"
+
+msgid "Drag tiles to reorder them."
+msgstr "타일을 끌어서 순서를 바꾸십시오."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 숨기기"
+
+msgid "Hide"
+msgstr "숨기기"
+
+msgid "Hidden tiles"
+msgstr "숨긴 타일"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 표시"
+
+msgid "Show"
+msgstr "표시"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "Done"
+msgstr "완료"

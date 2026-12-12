@@ -367,3 +367,29 @@ msgstr "Μετακίνηση κάτω"
 
 msgid "Default order"
 msgstr "Προεπιλεγμένη σειρά"
+
+msgid "Drag tiles to reorder them."
+msgstr "Σύρετε τα πλακίδια για αναδιάταξη."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Απόκρυψη %1"
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Hidden tiles"
+msgstr "Κρυφά πλακίδια"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Εμφάνιση %1"
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Done"
+msgstr "Τέλος"

@@ -367,3 +367,29 @@ msgstr "Bajar"
 
 msgid "Default order"
 msgstr "Orden predeterminado"
+
+msgid "Drag tiles to reorder them."
+msgstr "Arrastre los mosaicos para reordenarlos."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Ocultar %1"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Hidden tiles"
+msgstr "Mosaicos ocultos"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Mostrar %1"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Done"
+msgstr "Hecho"

@@ -367,3 +367,29 @@ msgstr "Pindah ke bawah"
 
 msgid "Default order"
 msgstr "Urutan bawaan"
+
+msgid "Drag tiles to reorder them."
+msgstr "Seret ubin untuk mengurutkan ulang."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Sembunyikan %1"
+
+msgid "Hide"
+msgstr "Sembunyikan"
+
+msgid "Hidden tiles"
+msgstr "Ubin tersembunyi"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Tampilkan %1"
+
+msgid "Show"
+msgstr "Tampilkan"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Done"
+msgstr "Selesai"

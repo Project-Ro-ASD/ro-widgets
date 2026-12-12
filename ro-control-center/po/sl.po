@@ -367,3 +367,29 @@ msgstr "Premakni dol"
 
 msgid "Default order"
 msgstr "Privzeti vrstni red"
+
+msgid "Drag tiles to reorder them."
+msgstr "Povlecite ploščice, da jih prerazporedite."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Skrij %1"
+
+msgid "Hide"
+msgstr "Skrij"
+
+msgid "Hidden tiles"
+msgstr "Skrite ploščice"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Pokaži %1"
+
+msgid "Show"
+msgstr "Pokaži"
+
+msgid "Settings"
+msgstr "Nastavitve"
+
+msgid "Done"
+msgstr "Končano"

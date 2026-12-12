@@ -367,3 +367,29 @@ msgstr "Надолу"
 
 msgid "Default order"
 msgstr "Подредба по подразбиране"
+
+msgid "Drag tiles to reorder them."
+msgstr "Плъзнете плочките, за да ги пренаредите."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Скриване на %1"
+
+msgid "Hide"
+msgstr "Скриване"
+
+msgid "Hidden tiles"
+msgstr "Скрити плочки"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Показване на %1"
+
+msgid "Show"
+msgstr "Показване"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Done"
+msgstr "Готово"

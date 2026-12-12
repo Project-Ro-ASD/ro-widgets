@@ -367,3 +367,29 @@ msgstr "Przesuń w dół"
 
 msgid "Default order"
 msgstr "Domyślna kolejność"
+
+msgid "Drag tiles to reorder them."
+msgstr "Przeciągnij kafelki, aby zmienić kolejność."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Ukryj %1"
+
+msgid "Hide"
+msgstr "Ukryj"
+
+msgid "Hidden tiles"
+msgstr "Ukryte kafelki"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Pokaż %1"
+
+msgid "Show"
+msgstr "Pokaż"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Done"
+msgstr "Gotowe"

@@ -367,3 +367,29 @@ msgstr "Төмен жылжыту"
 
 msgid "Default order"
 msgstr "Әдепкі реті"
+
+msgid "Drag tiles to reorder them."
+msgstr "Ретін өзгерту үшін тақташаларды сүйреңіз."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 жасыру"
+
+msgid "Hide"
+msgstr "Жасыру"
+
+msgid "Hidden tiles"
+msgstr "Жасырын тақташалар"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 көрсету"
+
+msgid "Show"
+msgstr "Көрсету"
+
+msgid "Settings"
+msgstr "Баптаулар"
+
+msgid "Done"
+msgstr "Дайын"

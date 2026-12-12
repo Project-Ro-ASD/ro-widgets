@@ -367,3 +367,29 @@ msgstr "Liiguta alla"
 
 msgid "Default order"
 msgstr "Vaikimisi järjestus"
+
+msgid "Drag tiles to reorder them."
+msgstr "Lohista paane järjestuse muutmiseks."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Peida %1"
+
+msgid "Hide"
+msgstr "Peida"
+
+msgid "Hidden tiles"
+msgstr "Peidetud paanid"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Näita %1"
+
+msgid "Show"
+msgstr "Näita"
+
+msgid "Settings"
+msgstr "Seadistused"
+
+msgid "Done"
+msgstr "Valmis"

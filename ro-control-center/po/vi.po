@@ -367,3 +367,29 @@ msgstr "Chuyển xuống"
 
 msgid "Default order"
 msgstr "Thứ tự mặc định"
+
+msgid "Drag tiles to reorder them."
+msgstr "Kéo các ô để sắp xếp lại."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Ẩn %1"
+
+msgid "Hide"
+msgstr "Ẩn"
+
+msgid "Hidden tiles"
+msgstr "Ô bị ẩn"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Hiện %1"
+
+msgid "Show"
+msgstr "Hiện"
+
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgid "Done"
+msgstr "Xong"

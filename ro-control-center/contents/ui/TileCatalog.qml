@@ -13,13 +13,13 @@ QtObject {
 
     // Varsayılan sıra; section dolu olanlar yalnız sayfa açan durum kutucuklarıdır.
     readonly property var tiles: [
-        { id: "wifi", label: i18n("Wi-Fi") },
-        { id: "bluetooth", label: i18n("Bluetooth") },
-        { id: "dnd", label: i18n("Do Not Disturb") },
-        { id: "gece", label: i18n("Night Light") },
-        { id: "tema", label: i18n("Dark Theme") },
-        { id: "klavye", label: i18n("Keyboard Layout") },
-        { id: "ucak", label: i18n("Airplane Mode") },
+        { id: "wifi", label: i18n("Wi-Fi"), icon: "network-wireless-symbolic" },
+        { id: "bluetooth", label: i18n("Bluetooth"), icon: "bluetooth-active-symbolic" },
+        { id: "dnd", label: i18n("Do Not Disturb"), icon: "notifications-disabled-symbolic" },
+        { id: "gece", label: i18n("Night Light"), icon: "night-light-symbolic" },
+        { id: "tema", label: i18n("Dark Theme"), icon: "weather-clear-night-symbolic" },
+        { id: "klavye", label: i18n("Keyboard Layout"), icon: "input-keyboard-symbolic" },
+        { id: "ucak", label: i18n("Airplane Mode"), icon: "airplane-mode-symbolic" },
         { id: "bildirim", label: i18n("Notifications"), icon: "notifications-symbolic", section: "bildirim" },
         { id: "aygit", label: i18n("Disks & Devices"), icon: "device-notifier-symbolic", section: "aygit" },
         { id: "kdeconnect", label: i18n("KDE Connect"), icon: "kdeconnect-tray-symbolic", section: "kdeconnect" },

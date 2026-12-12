@@ -358,3 +358,29 @@ msgstr ""
 
 msgid "Default order"
 msgstr ""
+
+msgid "Drag tiles to reorder them."
+msgstr ""
+
+#, kde-format
+msgid "Hide %1"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Hidden tiles"
+msgstr ""
+
+#, kde-format
+msgid "Show %1"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Done"
+msgstr ""

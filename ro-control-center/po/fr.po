@@ -367,3 +367,29 @@ msgstr "Descendre"
 
 msgid "Default order"
 msgstr "Ordre par défaut"
+
+msgid "Drag tiles to reorder them."
+msgstr "Faites glisser les tuiles pour les réordonner."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "Masquer %1"
+
+msgid "Hide"
+msgstr "Masquer"
+
+msgid "Hidden tiles"
+msgstr "Tuiles masquées"
+
+#, kde-format
+msgid "Show %1"
+msgstr "Afficher %1"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Settings"
+msgstr "Configuration"
+
+msgid "Done"
+msgstr "Terminé"

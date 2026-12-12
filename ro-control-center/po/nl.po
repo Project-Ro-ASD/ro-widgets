@@ -367,3 +367,29 @@ msgstr "Omlaag"
 
 msgid "Default order"
 msgstr "Standaardvolgorde"
+
+msgid "Drag tiles to reorder them."
+msgstr "Sleep tegels om ze te herschikken."
+
+#, kde-format
+msgid "Hide %1"
+msgstr "%1 verbergen"
+
+msgid "Hide"
+msgstr "Verbergen"
+
+msgid "Hidden tiles"
+msgstr "Verborgen tegels"
+
+#, kde-format
+msgid "Show %1"
+msgstr "%1 tonen"
+
+msgid "Show"
+msgstr "Tonen"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Done"
+msgstr "Gereed"
