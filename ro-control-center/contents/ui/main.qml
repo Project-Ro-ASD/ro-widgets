@@ -17,6 +17,8 @@ PlasmoidItem {
     property string currentSection: ""
     // Popup simgeden açıldıysa kapanınca bölüm korunur.
     property bool _openedFromIcon: false
+    // Ro tepsisi Control Center'ı barındırınca "Diğer uygulamalar" bölümünün şablonunu buraya verir.
+    property Component trayFooter: null
 
     Backend {
         id: backend
@@ -87,12 +89,14 @@ PlasmoidItem {
                     item.backend = backend
                     if (loader.trayLayout) {
                         item.section = root.currentSection
+                        item.footer = Qt.binding(() => root.trayFooter)
                     }
                 }
             }
             onTrayLayoutChanged: {
                 if (loader.trayLayout && loader.item) {
                     loader.item.section = root.currentSection
+                    loader.item.footer = Qt.binding(() => root.trayFooter)
                 }
             }
 
