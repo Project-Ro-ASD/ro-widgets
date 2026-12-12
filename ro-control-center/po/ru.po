@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Изменить быстрые настройки"
+
+msgid "Quick Settings tiles"
+msgstr "Плитки быстрых настроек"
+
+msgid "Tiles:"
+msgstr "Плитки:"
+
+msgid "Move up"
+msgstr "Вверх"
+
+msgid "Move down"
+msgstr "Вниз"
+
+msgid "Default order"
+msgstr "Порядок по умолчанию"

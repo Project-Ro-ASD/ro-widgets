@@ -30,8 +30,13 @@ Item {
             thickness > 0 ? thickness : Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2);
     }
 
+    // Cell length given by the Ro system tray while it hosts Control Center; 0 when standalone in the panel
+    property int cellLength: 0
+
     // Length of one icon cell along the panel
-    readonly property int itemSpan: Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2
+    readonly property int itemSpan: root.cellLength > 0
+        ? root.cellLength
+        : Kirigami.Units.iconSizes.smallMedium + Kirigami.Units.smallSpacing * 2
 
     readonly property var allItemIds: ["ag", "bluetooth", "ses", "ekran", "guc", "klavye", "pano"]
 

@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Editatu ezarpen azkarrak"
+
+msgid "Quick Settings tiles"
+msgstr "Ezarpen azkarren lauzak"
+
+msgid "Tiles:"
+msgstr "Lauzak:"
+
+msgid "Move up"
+msgstr "Eraman gora"
+
+msgid "Move down"
+msgstr "Eraman behera"
+
+msgid "Default order"
+msgstr "Ordena lehenetsia"

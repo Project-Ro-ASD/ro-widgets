@@ -349,3 +349,21 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:58
 msgid "Home page style:"
 msgstr ""
+
+msgid "Edit Quick Settings"
+msgstr "Redigér hurtigindstillinger"
+
+msgid "Quick Settings tiles"
+msgstr "Felter i hurtigindstillinger"
+
+msgid "Tiles:"
+msgstr "Felter:"
+
+msgid "Move up"
+msgstr "Flyt op"
+
+msgid "Move down"
+msgstr "Flyt ned"
+
+msgid "Default order"
+msgstr "Standardrækkefølge"
