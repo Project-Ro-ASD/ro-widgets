@@ -38,8 +38,9 @@ Rectangle {
     Layout.minimumWidth: Kirigami.Units.gridUnit * 21
     implicitWidth: Kirigami.Units.gridUnit * 21
     implicitHeight: content.implicitHeight
+    // Arka planı popup çerçevesi çizer; köşe yarıçapı çerçeveninkiyle aynı kalır ki başlık köşeleri otursun.
     radius: RoTokens.radiusPopup
-    color: Kirigami.Theme.backgroundColor
+    color: "transparent"
     clip: true
 
     function dateOnly(date) {
