@@ -22,6 +22,10 @@ msgstr ""
 msgid "Search for a city"
 msgstr ""
 
+#: contents/ui/ConfigGeneral.qml
+msgid "No places found"
+msgstr ""
+
 #: contents/ui/ConfigGeneral.qml:145
 #, kde-format
 msgid "Temperature unit:"
