@@ -271,7 +271,7 @@ PlasmoidItem {
                         Layout.preferredWidth: 1
                         implicitHeight: detailColumn.implicitHeight + st.spacingSmall * 2
                         radius: st.radiusItem
-                        color: Qt.alpha(Kirigami.Theme.textColor, 0.07)
+                        color: RoTokens.secondary(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, Kirigami.Theme.highlightColor, RoTokens.opacityMixCard)
 
                         ColumnLayout {
                             id: detailColumn
