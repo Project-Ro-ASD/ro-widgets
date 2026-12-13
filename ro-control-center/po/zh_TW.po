@@ -399,3 +399,9 @@ msgstr ""
 #: contents/ui/AudioPage.qml
 msgid "Microphone"
 msgstr "麥克風"
+
+msgid "Could not remove this device."
+msgstr ""
+
+msgid "Password…"
+msgstr ""

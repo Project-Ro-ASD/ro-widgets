@@ -212,7 +212,7 @@ ColumnLayout {
                     ? i18nd("plasma_applet_org.kde.plasma.devicenotifier", "One or more files on this device are open within an application.")
                     : source.indexOf("udisksctl mount") === 0
                         ? i18nd("plasma_applet_org.kde.plasma.devicenotifier", "Could not mount this device.")
-                        : i18nd("plasma_applet_org.kde.plasma.devicenotifier", "Could not remove this device.");
+                        : i18n("Could not remove this device.");
             }
         }
     }
