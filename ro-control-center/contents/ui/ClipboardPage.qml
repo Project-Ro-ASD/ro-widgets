@@ -63,7 +63,7 @@ Item {
 
             PC3.Label {
                 Layout.fillWidth: true
-                text: i18nd("plasma_applet_org.kde.plasma.clipboard", "Clipboard")
+                text: i18n("Clipboard")
                 color: Kirigami.Theme.textColor
                 elide: Text.ElideRight
             }

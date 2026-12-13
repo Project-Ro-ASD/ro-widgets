@@ -81,7 +81,7 @@ ColumnLayout {
 
         PC3.Label {
             Layout.fillWidth: true
-            text: i18nd("plasma_applet_org.kde.plasma.notifications", "Notifications")
+            text: i18n("Notifications")
             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.15
             color: Kirigami.Theme.textColor
         }
