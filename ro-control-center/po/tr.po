@@ -82,6 +82,10 @@ msgstr "Giriş Yöntemini Yapılandır…"
 msgid "Connected"
 msgstr "Bağlı"
 
+#: contents/ui/NetworkPage.qml:79 contents/ui/CompactRow.qml:150
+msgid "Connected by cable"
+msgstr "Kabloyla bağlı"
+
 #: contents/ui/NetworkPage.qml:76
 msgid "Connected to %1"
 msgstr "Bağlı: %1"

@@ -39,7 +39,8 @@ ColumnLayout {
 
         PC3.Label {
             Layout.fillWidth: true
-            text: i18n("Wi-Fi")
+            // Kabloyla bağlıyken sayfa yalnız Wi-Fi'yi anlatmaz.
+            text: root.backend && root.backend.wiredConnected ? i18n("Network") : i18n("Wi-Fi")
             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.15
             color: Kirigami.Theme.textColor
         }
@@ -74,6 +75,7 @@ ColumnLayout {
         Layout.fillWidth: true
         text: root.backend && root.backend.wifiSsid !== ""
             ? i18n("Connected to %1", root.backend.wifiSsid)
+            : root.backend && root.backend.wiredConnected ? i18n("Connected by cable")
             : i18n("Not connected")
         color: st.textMuted
         font.pointSize: st.fontSmall

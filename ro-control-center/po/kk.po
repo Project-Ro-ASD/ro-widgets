@@ -71,6 +71,10 @@ msgstr ""
 msgid "Connected"
 msgstr "Қосылған"
 
+#: contents/ui/NetworkPage.qml:79 contents/ui/CompactRow.qml:150
+msgid "Connected by cable"
+msgstr ""
+
 #: contents/ui/NetworkPage.qml:76
 msgid "Connected to %1"
 msgstr "%1 желісіне қосылған"

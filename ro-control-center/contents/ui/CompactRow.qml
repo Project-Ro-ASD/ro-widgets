@@ -147,7 +147,7 @@ Item {
         switch (id) {
         case "ag":
             if (root.backend.wiredConnected) {
-                return i18n("Connected");
+                return i18n("Connected by cable");
             }
             if (root.backend.wifiSsid !== "") {
                 return root.backend.wifiSsid;
