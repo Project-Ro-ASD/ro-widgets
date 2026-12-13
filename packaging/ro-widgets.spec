@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.7.4}
+Version:        %{?ro_version}%{!?ro_version:0.7.5}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,13 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sun Dec 13 2026 Project Ro-ASD - 0.7.5-1
+- Ro Weather: humidity, wind (km/h) and pressure boxes, today's high and
+  low, a range bar for each forecast day and larger forecast icons
+- Cards and tiles in the launcher, Control Center, clock and weather use
+  the second color derived from the accent (Ro gray toned toward it), so
+  they follow the accent when it changes
+
 * Sun Dec 13 2026 Project Ro-ASD - 0.7.4-1
 - Ro Launcher (Modern): an All Applications button at the bottom of the
   start page; the power menu grows with longer button labels
