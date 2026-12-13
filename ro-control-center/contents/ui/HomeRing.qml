@@ -301,7 +301,8 @@ ColumnLayout {
                 iconName: "network-wireless-symbolic"
                 title: i18n("Wi-Fi")
                 statusText: root.backend && root.backend.wifiEnabled
-                    ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid : i18n("On"))
+                    ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid
+                        : root.backend.wiredConnected ? i18n("Connected by cable") : i18n("On"))
                     : i18n("Off")
                 active: root.backend ? root.backend.wifiEnabled : false
                 hasDetails: true
