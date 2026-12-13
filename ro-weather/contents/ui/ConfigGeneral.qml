@@ -21,6 +21,8 @@ KCM.SimpleKCM {
     // Arama sonuçları: { name: "Ankara, Turkey, TR", source: "bbcukmet|weather|Ankara, Turkey, TR|323786" }
     property var results: []
     property string pendingSource: ""
+    // Son arama yanıt verdi mi (sonuç yoksa "bulunamadı" yazısı için)
+    property bool searched: false
 
     // Kayıtlı kaynaktan yer adı: bbcukmet|weather|<yer>|<ekstra kimliği>.
     function currentPlaceName() {
@@ -56,6 +58,7 @@ KCM.SimpleKCM {
 
     function search() {
         const text = searchField.text.trim();
+        root.searched = false;
         if (text.length === 0) {
             root.results = [];
             return;
@@ -70,7 +73,9 @@ KCM.SimpleKCM {
     function selectPlace(place) {
         root.cfg_source = place.source;
         searchField.text = place.name;
+        searchDelay.stop(); // seçilen adı yeniden aramaya gerek yok
         root.results = [];
+        root.searched = false;
     }
 
     // Yazarken her tuşta veri motorunu yormamak için kısa bir bekleme.
@@ -93,12 +98,16 @@ KCM.SimpleKCM {
                 return;
             }
             root.results = root.parsePlaces(String(data.validate || ""));
+            root.searched = true;
             weather.disconnectSource(source);
             root.pendingSource = "";
         }
     }
 
-    Component.onCompleted: searchField.text = root.currentPlaceName()
+    Component.onCompleted: {
+        searchField.text = root.currentPlaceName();
+        searchDelay.stop(); // kayıtlı yer açılışta aranmaz
+    }
 
     Kirigami.FormLayout {
         QQC2.TextField {
@@ -116,8 +125,9 @@ KCM.SimpleKCM {
         ListView {
             id: resultsList
 
-            Layout.fillWidth: true
-            Layout.preferredHeight: Kirigami.Units.gridUnit * 7
+            // FormLayout Layout.preferred* değerlerini almıyor (liste 0 yükseklikte kalıp sonuçlar görünmüyordu)
+            implicitWidth: Kirigami.Units.gridUnit * 18
+            implicitHeight: Kirigami.Units.gridUnit * 7
             visible: root.results.length > 0
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -137,6 +147,12 @@ KCM.SimpleKCM {
                 text: modelData.name
                 onClicked: root.selectPlace(modelData)
             }
+        }
+
+        QQC2.Label {
+            visible: root.searched && root.results.length === 0
+            text: i18n("No places found")
+            opacity: 0.7
         }
 
         QQC2.ComboBox {

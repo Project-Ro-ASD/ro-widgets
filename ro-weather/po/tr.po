@@ -29,6 +29,10 @@ msgstr "Konum:"
 msgid "Search for a city"
 msgstr "Şehir ara"
 
+#: contents/ui/ConfigGeneral.qml
+msgid "No places found"
+msgstr "Yer bulunamadı"
+
 #: contents/ui/ConfigGeneral.qml:145
 #, kde-format
 msgid "Temperature unit:"
