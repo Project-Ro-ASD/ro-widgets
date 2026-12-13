@@ -242,7 +242,7 @@ ColumnLayout {
                     Kirigami.PasswordField {
                         id: passwordField
                         Layout.fillWidth: true
-                        placeholderText: i18nd("plasma_applet_org.kde.plasma.networkmanagement", "Password…")
+                        placeholderText: i18n("Password…")
                         onAccepted: netRow.submitPassword()
 
                         validator: RegularExpressionValidator {

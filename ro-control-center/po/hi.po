@@ -403,3 +403,9 @@ msgstr ""
 #: contents/ui/AudioPage.qml
 msgid "Microphone"
 msgstr "माइक्रोफ़ोन"
+
+msgid "Could not remove this device."
+msgstr ""
+
+msgid "Password…"
+msgstr ""

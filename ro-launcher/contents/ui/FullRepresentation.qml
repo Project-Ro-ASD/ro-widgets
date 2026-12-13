@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PlasmaComponents
 import org.kde.ksvg as KSvg
 import Qt5Compat.GraphicalEffects
 
@@ -97,6 +98,60 @@ EmptyPage {
 
     // Karartma: popup penceresinin tamamını (tema çerçevesi dahil) kaplar ve şeklini temanın
     // dialog SVG'sinden alır; tema köşeleri nasıl çizerse karartma da birebir o şekle oturur.
+    // Modern ana ekranda tüm uygulamalara giden yol: yeni kullanıcı uygulama listesini aramaz.
+    // Güç düğmesinin karşısında, alt şeritte; kaydırılan alanın içinde kaybolmaz.
+    Rectangle {
+        id: allAppsButton
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: 12
+        anchors.bottomMargin: 8
+        height: 38
+        width: allAppsRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
+        radius: height / 2
+        visible: !normalPageItem.useClassicView && !normalPageItem.isExpanded
+        color: allAppsMouse.pressed ? root.st.pressed : (allAppsMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+        border.color: root.st.border
+        border.width: root.st.borderWidth
+
+        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+
+        RowLayout {
+            id: allAppsRow
+            anchors.centerIn: parent
+            spacing: Kirigami.Units.smallSpacing
+
+            Kirigami.Icon {
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: 16
+                source: "applications-all"
+            }
+            PlasmaComponents.Label {
+                text: i18nd("libkicker", "All Applications")
+                font.pointSize: root.st.fontNormal
+            }
+            Kirigami.Icon {
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: 16
+                source: allAppsButton.LayoutMirroring.enabled ? "go-previous" : "go-next"
+            }
+        }
+
+        MouseArea {
+            id: allAppsMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                normalPageItem.currentTab = 0;
+                normalPageItem.openSubPages();
+            }
+        }
+
+        Accessible.role: Accessible.Button
+        Accessible.name: i18nd("libkicker", "All Applications")
+    }
+
     Item {
         id: scrim
 
