@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: Project Ro-ASD
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Ortak ayar köprüsünü (RoSharedConfig.qml) kullanan her widget'a kopyalar.
+# Widget'lar kopyayı kendi içinde taşır; tek kaynak tools/shared/RoSharedConfig.qml'dir.
+#
+#   tools/sync-shared-config
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+src="tools/shared/RoSharedConfig.qml"
+[[ -f "$src" ]] || { echo "bulunamadı: $src" >&2; exit 1; }
+
+for widget in ro-launcher ro-weather ro-control-center ro-clock; do
+    dst="$widget/contents/ui/RoSharedConfig.qml"
+    cp "$src" "$dst"
+    echo "kopyalandı: $dst"
+done

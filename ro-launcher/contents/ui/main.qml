@@ -26,6 +26,26 @@ import "code/tools.js" as Tools
 PlasmoidItem {
     id: kickoff
 
+    // Ortak ayarlar ~/.config/rorc'tan okunur/yazılır (RoSharedConfig.qml).
+    RoSharedConfig {
+        group: "Launcher"
+        keys: ({
+            menuLabel: "string",
+            appNameFormat: "int",
+            favoritesDisplay: "int",
+            applicationsDisplay: "int",
+            alphaSort: "bool",
+            compactMode: "bool",
+            switchCategoryOnHover: "bool",
+            showRecentFiles: "bool",
+            highlightNewlyInstalledApps: "bool",
+            paneSwap: "bool",
+            primaryActions: "int",
+            showActionButtonCaptions: "bool"
+        })
+        configuration: Plasmoid.configuration
+    }
+
     width: Kirigami.Units.iconSizes.huge
     height: Kirigami.Units.iconSizes.huge
 

@@ -15,6 +15,16 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
+    // Ortak ayarlar ~/.config/rorc'tan okunur/yazılır (RoSharedConfig.qml).
+    RoSharedConfig {
+        group: "Weather"
+        keys: ({
+            source: "string",
+            temperatureUnit: "int"
+        })
+        configuration: Plasmoid.configuration
+    }
+
     // Kaynak "bbcukmet|weather|<yer>|<kimlik>"; ayar sayfasında aranıp seçilir.
     readonly property string source: Plasmoid.configuration.source
     readonly property bool configured: source.length > 0

@@ -29,3 +29,4 @@ VerticalStackView 1.0 VerticalStackView.qml
 PowerMenu 1.0 PowerMenu.qml
 CategoryStore 1.0 CategoryStore.qml
 CategoryDialog 1.0 CategoryDialog.qml
+RoSharedConfig 1.0 RoSharedConfig.qml
