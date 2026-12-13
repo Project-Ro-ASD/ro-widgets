@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Project Ro-ASD
 // SPDX-License-Identifier: GPL-3.0-or-later
 pragma Singleton
+import QtCore
 import QtQuick
 
 // Ro tasarım token'ları (QML). ./ro generate tarafından core/tokens'tan ÜRETİLİR, elle düzenlenmez.
@@ -84,11 +85,52 @@ QtObject {
                 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
                 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s]
     }
-    // base rengini accent tonuna doğru amount kadar kaydırır (varsayılan opacitySecondaryTint); alfa korunur
+    // Ara renk ayarı: kdeglobals [Ro] SecondaryColor = accent (vurguya uyar, varsayılan) | off (yalnız gri + vurgu)
+    // | r,g,b (sabit renk, ör. adaçayı). Ro-Plasma-Setup ve Sistem Ayarları yazar; Ro-Style aynı anahtarı okur.
+    // QSettings dosya değişince haber vermediği için 3 saniyede bir yeniden okunur (yalnız değiştiyse ayrıştırır).
+    property string secondaryColorSetting: "accent"
+    property Settings _secondaryConfig: Settings {
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/kdeglobals"
+        category: "Ro"
+    }
+    function _readSecondaryColor() {
+        _secondaryConfig.sync()
+        const value = _secondaryConfig.value("SecondaryColor", "accent")
+        // "r,g,b" QSettings'te liste olarak gelir
+        const text = Array.isArray(value) ? value.join(",") : String(value)
+        if (text !== secondaryColorSetting) {
+            secondaryColorSetting = text
+        }
+    }
+    property Timer _secondaryPoll: Timer {
+        interval: 3000
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: _readSecondaryColor()
+    }
+    // tonun yönü: vurgu, ayardaki sabit renk ya da (kapalıysa) hiç
+    function secondaryTarget(accent) {
+        const setting = secondaryColorSetting
+        if (setting === "off") {
+            return null
+        }
+        const rgb = setting.split(",")
+        if (rgb.length === 3) {
+            return Qt.rgba(Number(rgb[0]) / 255, Number(rgb[1]) / 255, Number(rgb[2]) / 255, 1)
+        }
+        return accent
+    }
+    // base rengini ara renk yönüne (secondaryTarget: vurgu / sabit renk) amount kadar kaydırır (varsayılan
+    // opacitySecondaryTint); ayar kapalıysa base olduğu gibi döner; alfa korunur
     function tinted(base, accent, amount) {
         const f = amount === undefined ? opacitySecondaryTint : amount
         base = Qt.lighter(base, 1.0)  // "#rrggbb" yazısını da renge çevirir
-        const p = _lab(base), q = _lab(Qt.lighter(accent, 1.0))
+        const target = secondaryTarget(accent)
+        if (target === null) {
+            return base
+        }
+        const p = _lab(base), q = _lab(Qt.lighter(target, 1.0))
         const L = p[0], A = p[1] + (q[1] - p[1]) * f, B = p[2] + (q[2] - p[2]) * f
         const l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3)
         const m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3)
