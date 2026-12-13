@@ -19,6 +19,7 @@ Item {
 
     readonly property real spacingSmall: RoTokens.spaceSm
     readonly property real spacingMedium: RoTokens.spaceMd
+    readonly property real spacingLarge: RoTokens.spaceLg
 
     readonly property int durationShort: Kirigami.Units.shortDuration
 }

@@ -14,6 +14,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: contents/config/config.qml:12
+#, kde-format
+msgid "General"
+msgstr "Genel"
+
 #: contents/ui/ConfigGeneral.qml:107
 #, kde-format
 msgid "Location:"
@@ -39,26 +44,72 @@ msgstr "Santigrat (°C)"
 msgid "Fahrenheit (°F)"
 msgstr "Fahrenheit (°F)"
 
-#: contents/ui/main.qml:31
+#: contents/ui/main.qml:34
 #, kde-format
 msgctxt "@label temperature with degree sign"
 msgid "%1°"
 msgstr "%1°"
 
-#: contents/ui/main.qml:117
+#: contents/ui/main.qml:72
+#, kde-format
+msgctxt "@label wind speed"
+msgid "%1 km/h"
+msgstr "%1 km/sa"
+
+#: contents/ui/main.qml:80
+#, kde-format
+msgid "Humidity"
+msgstr "Nem"
+
+#: contents/ui/main.qml:80
+#, kde-format
+msgctxt "@label humidity percent"
+msgid "%1%"
+msgstr "%%1"
+
+#: contents/ui/main.qml:84
+#, kde-format
+msgid "Wind"
+msgstr "Rüzgâr"
+
+#: contents/ui/main.qml:88
+#, kde-format
+msgid "Pressure"
+msgstr "Basınç"
+
+#: contents/ui/main.qml:88
+#, kde-format
+msgctxt "@label pressure in hectopascal"
+msgid "%1 hPa"
+msgstr "%1 hPa"
+
+#: contents/ui/main.qml:98
+#, kde-format
+msgctxt "@label high and low temperature for today"
+msgid "High %1 · Low %2"
+msgstr "En yüksek %1 · en düşük %2"
+
+#: contents/ui/main.qml:101
+#, kde-format
+msgctxt "@label high temperature for today"
+msgid "High %1"
+msgstr "En yüksek %1"
+
+#: contents/ui/main.qml:103
+#, kde-format
+msgctxt "@label low temperature for today"
+msgid "Low %1"
+msgstr "En düşük %1"
+
+#: contents/ui/main.qml:193
 #, kde-format
 msgid "Choose a location to see the weather."
 msgstr "Hava durumunu görmek için bir konum seçin."
 
-#: contents/ui/main.qml:122
+#: contents/ui/main.qml:198
 #, kde-format
 msgid "Choose Location…"
 msgstr "Konum Seç…"
-
-#: contents/config/config.qml:12
-#, kde-format
-msgid "General"
-msgstr "Genel"
 
 #~ msgid "12-hour"
 #~ msgstr "12 saatlik biçim"

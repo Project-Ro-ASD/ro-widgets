@@ -27,6 +27,9 @@ PlasmoidItem {
             return "";
         }
         const c = Number(value);
+        if (isNaN(c)) {
+            return "";
+        }
         const t = Plasmoid.configuration.temperatureUnit === 1 ? c * 9 / 5 + 32 : c;
         return i18nc("@label temperature with degree sign", "%1°", Math.round(t));
     }
@@ -50,6 +53,69 @@ PlasmoidItem {
     }
 
     readonly property var today: forecastDay(0)
+
+    // Motorun verdiği sayı; yoksa ya da "N/A" gibi bir yazıysa NaN.
+    function numberOf(value) {
+        if (value === undefined || value === null || value === "") {
+            return NaN;
+        }
+        return Number(value);
+    }
+
+    // Rüzgâr motorun biriminden km/s'ye çevrilir (KUnitConversion: 9000 m/s, 9001 km/s, 9002 mil/s, 9004 knot).
+    function windText() {
+        const speed = numberOf(data["Wind Speed"]);
+        if (isNaN(speed)) {
+            return "";
+        }
+        const factor = { 9000: 3.6, 9001: 1, 9002: 1.609344, 9004: 1.852 }[Number(data["Wind Speed Unit"])];
+        return factor === undefined ? "" : i18nc("@label wind speed", "%1 km/h", Math.round(speed * factor));
+    }
+
+    // Detay kutuları: yalnız motorun verdiği değerler gösterilir.
+    readonly property var details: {
+        const list = [];
+        const humidity = numberOf(data["Humidity"]);
+        if (!isNaN(humidity)) {
+            list.push({ label: i18n("Humidity"), value: i18nc("@label humidity percent", "%1%", Math.round(humidity)) });
+        }
+        const wind = windText();
+        if (wind !== "") {
+            list.push({ label: i18n("Wind"), value: wind });
+        }
+        const pressure = numberOf(data["Pressure"]);
+        if (!isNaN(pressure) && list.length < 3) {
+            list.push({ label: i18n("Pressure"), value: i18nc("@label pressure in hectopascal", "%1 hPa", Math.round(pressure)) });
+        }
+        return list;
+    }
+
+    // Bugünün en yüksek/en düşüğü; akşam motor en yükseği vermeyebilir, o zaman yalnız olan yazılır.
+    readonly property string todayRange: {
+        const high = today ? temperature(today.high) : "";
+        const low = today ? temperature(today.low) : "";
+        if (high !== "" && low !== "") {
+            return i18nc("@label high and low temperature for today", "High %1 · Low %2", high, low);
+        }
+        if (high !== "") {
+            return i18nc("@label high temperature for today", "High %1", high);
+        }
+        return low !== "" ? i18nc("@label low temperature for today", "Low %1", low) : "";
+    }
+
+    // Tahmindeki dört gün ve hepsinin ortak en düşük/en yüksek değeri (aralık çubukları aynı ölçekte çizilir).
+    readonly property var forecastDays: {
+        const list = [];
+        for (let i = 1; i <= 4; ++i) {
+            const day = forecastDay(i);
+            if (day) {
+                list.push(day);
+            }
+        }
+        return list;
+    }
+    readonly property real forecastMin: Math.min.apply(null, forecastDays.map(d => numberOf(d.low)).filter(v => !isNaN(v)).concat([Infinity]))
+    readonly property real forecastMax: Math.max.apply(null, forecastDays.map(d => numberOf(d.high)).filter(v => !isNaN(v)).concat([-Infinity]))
     // Gözlem simgesi yoksa motor "weather-none-available" verir; o zaman bugünün tahmini kullanılır.
     readonly property string conditionIcon: {
         const icon = data["Condition Icon"] || "";
@@ -106,8 +172,8 @@ PlasmoidItem {
 
     // Sabit boyutlu kart: veri gelince ya da yer değişince boyut değişmez.
     fullRepresentation: Item {
-        Layout.minimumWidth: Kirigami.Units.gridUnit * 18
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 14
+        Layout.minimumWidth: Kirigami.Units.gridUnit * 20
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 17
         Layout.preferredWidth: Layout.minimumWidth
         Layout.preferredHeight: Layout.minimumHeight
         Layout.maximumWidth: Layout.minimumWidth
@@ -142,7 +208,7 @@ PlasmoidItem {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: st.spacingMedium
+            anchors.margins: st.spacingLarge
             visible: root.configured && root.loaded
             spacing: st.spacingMedium
 
@@ -162,70 +228,135 @@ PlasmoidItem {
                     Layout.preferredHeight: Kirigami.Units.iconSizes.huge
                     source: root.conditionIcon
                 }
+                PC3.Label {
+                    text: root.temperature(root.data["Temperature"])
+                    font.pointSize: Kirigami.Theme.defaultFont.pointSize * 3.4
+                    font.weight: Font.Light
+                    font.features: { "tnum": 1 }
+                }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 0
+                    spacing: 2
 
-                    PC3.Label {
-                        text: root.temperature(root.data["Temperature"])
-                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2.6
-                        font.weight: Font.Light
-                    }
                     PC3.Label {
                         Layout.fillWidth: true
                         text: root.conditionText
                         elide: Text.ElideRight
-                        color: Kirigami.Theme.disabledTextColor
+                        font.weight: Font.Medium
+                    }
+                    PC3.Label {
+                        Layout.fillWidth: true
+                        visible: text !== ""
+                        text: root.todayRange
+                        elide: Text.ElideRight
+                        font: Kirigami.Theme.smallFont
+                        opacity: 0.8
                     }
                 }
             }
 
-            // Bugünden sonraki dört gün; kutu içeriği kadar yüksektir, artan boşluk altta kalır.
-            Rectangle {
+            // Nem, rüzgâr, basınç
+            RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: forecastRow.implicitHeight + st.spacingSmall * 2
-                radius: st.radiusItem
-                color: Qt.alpha(Kirigami.Theme.textColor, 0.06)
+                visible: root.details.length > 0
+                spacing: st.spacingSmall
 
-                RowLayout {
-                    id: forecastRow
-                    anchors.fill: parent
-                    anchors.margins: st.spacingSmall
-                    spacing: 0
+                Repeater {
+                    model: root.details
 
-                    Repeater {
-                        model: 4
+                    Rectangle {
+                        required property var modelData
+
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        implicitHeight: detailColumn.implicitHeight + st.spacingSmall * 2
+                        radius: st.radiusItem
+                        color: Qt.alpha(Kirigami.Theme.textColor, 0.07)
 
                         ColumnLayout {
-                            required property int index
-                            readonly property var day: root.forecastDay(index + 1)
+                            id: detailColumn
+                            anchors.fill: parent
+                            anchors.leftMargin: st.spacingMedium
+                            anchors.rightMargin: st.spacingSmall
+                            anchors.topMargin: st.spacingSmall
+                            anchors.bottomMargin: st.spacingSmall
+                            spacing: 0
 
+                            PC3.Label {
+                                Layout.fillWidth: true
+                                text: modelData.label
+                                elide: Text.ElideRight
+                                font: Kirigami.Theme.smallFont
+                                opacity: 0.8
+                            }
+                            PC3.Label {
+                                Layout.fillWidth: true
+                                text: modelData.value
+                                elide: Text.ElideRight
+                                font.weight: Font.Medium
+                                font.features: { "tnum": 1 }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Önümüzdeki dört gün: gün, simge, en düşük, aralık çubuğu, en yüksek. Çubuklar dört günün ortak ölçeğinde.
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: st.spacingSmall
+
+                Repeater {
+                    model: root.forecastDays
+
+                    RowLayout {
+                        id: dayRow
+                        required property var modelData
+                        readonly property real low: root.numberOf(modelData.low)
+                        readonly property real high: root.numberOf(modelData.high)
+                        readonly property real span: root.forecastMax - root.forecastMin
+
+                        Layout.fillWidth: true
+                        spacing: st.spacingMedium
+
+                        PC3.Label {
+                            Layout.preferredWidth: Kirigami.Units.gridUnit * 2.5
+                            text: dayRow.modelData.day
+                            elide: Text.ElideRight
+                            font.weight: Font.Medium
+                        }
+                        Kirigami.Icon {
+                            Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                            Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                            source: dayRow.modelData.icon
+                        }
+                        PC3.Label {
+                            Layout.preferredWidth: Kirigami.Units.gridUnit * 2
+                            horizontalAlignment: Text.AlignRight
+                            text: isNaN(dayRow.low) ? "" : root.temperature(dayRow.low)
+                            opacity: 0.8
+                            font.features: { "tnum": 1 }
+                        }
+                        Rectangle {
                             Layout.fillWidth: true
-                            Layout.preferredWidth: 1
-                            spacing: 2
-                            visible: day !== null
+                            implicitHeight: 5
+                            radius: height / 2
+                            color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
 
-                            PC3.Label {
-                                Layout.alignment: Qt.AlignHCenter
-                                text: day ? day.day : ""
-                                font: Kirigami.Theme.smallFont
+                            Rectangle {
+                                visible: !isNaN(dayRow.low) && !isNaN(dayRow.high) && dayRow.span > 0
+                                x: visible ? parent.width * (dayRow.low - root.forecastMin) / dayRow.span : 0
+                                width: visible ? Math.max(height, parent.width * (dayRow.high - dayRow.low) / dayRow.span) : 0
+                                height: parent.height
+                                radius: height / 2
+                                color: Kirigami.Theme.highlightColor
                             }
-                            Kirigami.Icon {
-                                Layout.alignment: Qt.AlignHCenter
-                                Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                                source: day ? day.icon : ""
-                            }
-                            PC3.Label {
-                                Layout.alignment: Qt.AlignHCenter
-                                text: day ? root.temperature(day.high) : ""
-                            }
-                            PC3.Label {
-                                Layout.alignment: Qt.AlignHCenter
-                                text: day ? root.temperature(day.low) : ""
-                                font: Kirigami.Theme.smallFont
-                                color: Kirigami.Theme.disabledTextColor
-                            }
+                        }
+                        PC3.Label {
+                            Layout.preferredWidth: Kirigami.Units.gridUnit * 2
+                            text: isNaN(dayRow.high) ? "" : root.temperature(dayRow.high)
+                            font.weight: Font.Medium
+                            font.features: { "tnum": 1 }
                         }
                     }
                 }
@@ -240,7 +371,7 @@ PlasmoidItem {
                 horizontalAlignment: Text.AlignRight
                 text: root.data["Credit"] || ""
                 font: Kirigami.Theme.smallFont
-                color: Kirigami.Theme.disabledTextColor
+                opacity: 0.7
                 elide: Text.ElideRight
             }
         }
