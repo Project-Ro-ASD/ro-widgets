@@ -9,7 +9,8 @@ import QtQuick
 // PSU-05: aynı içerik org.ro.theme modülünde de kurulur (/usr/share/ro-theme/qml/org/ro/theme/RoTokens.qml);
 // paket mimariden bağımsız olduğu için dizin içe aktarımı kullanılır:
 //   import "file:///usr/share/ro-theme/qml/org/ro/theme"   ya da QML_IMPORT_PATH=/usr/share/ro-theme/qml ile import org.ro.theme
-// Renkler bu dosyada yok: Kirigami.Theme kullan, böylece her renk şemasıyla uyumlu kalır.
+// Renkler bu dosyada yok: Kirigami.Theme kullan, böylece her renk şemasıyla uyumlu kalır. İkinci renk (arduvaz)
+// da sabit değil: secondary()/tinted() Kirigami renklerinden ve vurgudan hesaplar.
 // Süreler taban değerdir (ms); Plasma animasyon hızı çarpanını (AnimationDurationFactor) uygulamak widget'ın işidir.
 QtObject {
     readonly property real radiusSm: 8
@@ -35,6 +36,7 @@ QtObject {
     readonly property real opacityDisabled: 0.42
     readonly property real opacitySolid: 1.0
     readonly property real opacityMixCard: 0.07
+    readonly property real opacitySecondaryTint: 0.22
     readonly property real opacityMixPressed: 0.14
     readonly property real opacityListCurrent: 0.15
     readonly property real opacityListSelected: 0.3
@@ -70,4 +72,36 @@ QtObject {
     readonly property real motionScaleFrom: 0.975
     readonly property real motionSlidePx: 18
     readonly property real motionFastMs: 120
+
+    function _lin(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4) }
+    function _gam(c) { c = Math.min(1, Math.max(0, c)); return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055 }
+    function _lab(c) {
+        const r = _lin(c.r), g = _lin(c.g), b = _lin(c.b)
+        const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
+        const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
+        const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
+        return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+                1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+                0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s]
+    }
+    // base rengini accent tonuna doğru amount kadar kaydırır (varsayılan opacitySecondaryTint); alfa korunur
+    function tinted(base, accent, amount) {
+        const f = amount === undefined ? opacitySecondaryTint : amount
+        base = Qt.lighter(base, 1.0)  // "#rrggbb" yazısını da renge çevirir
+        const p = _lab(base), q = _lab(Qt.lighter(accent, 1.0))
+        const L = p[0], A = p[1] + (q[1] - p[1]) * f, B = p[2] + (q[2] - p[2]) * f
+        const l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3)
+        const m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3)
+        const s = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3)
+        return Qt.rgba(_gam(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+                       _gam(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+                       _gam(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), base.a)
+    }
+    // ikinci renk yüzeyi: zemin ile yazı rengi arasında mix kadar (kart için opacityMixCard), sonra vurguya kaydırılmış
+    function secondary(background, text, accent, mix) {
+        const k = mix === undefined ? opacityMixCard : mix
+        background = Qt.lighter(background, 1.0); text = Qt.lighter(text, 1.0)
+        return tinted(Qt.rgba(background.r + (text.r - background.r) * k, background.g + (text.g - background.g) * k,
+                              background.b + (text.b - background.b) * k, 1), accent)
+    }
 }

@@ -28,11 +28,16 @@ Item {
         return Qt.rgba(c.r, c.g, c.b, alpha)
     }
 
-    //BEGIN Cam yüzeyler: metin renginin yarı saydam katmanları; alttaki popup zemini
-    // (tema şeffafsa KWin bulanıklığı) içinden görünür. Gradyan yok.
-    readonly property color glass: withAlpha(Kirigami.Theme.textColor, 0.045)        // ana kart
-    readonly property color glassRaised: withAlpha(Kirigami.Theme.textColor, 0.075)  // arama çubuğu, kapsüller
-    readonly property color glassBorder: withAlpha(Kirigami.Theme.textColor, 0.10)
+    //BEGIN Cam yüzeyler: ikinci renk (arduvaz). Gri zeminden bir ton açık, tonu vurguya doğru kaydırılmış;
+    // vurgu değişince kartlar da ona uyar (RoTokens.secondary). Hafif saydam: tema şeffafsa KWin bulanıklığı
+    // biraz görünür. Gradyan yok.
+    function secondary(amount, alpha) {
+        return withAlpha(RoTokens.secondary(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor,
+                                            Kirigami.Theme.highlightColor, amount), alpha)
+    }
+    readonly property color glass: secondary(0.045, RoTokens.opacityGlassStrong)        // ana kart
+    readonly property color glassRaised: secondary(0.075, RoTokens.opacityGlassStrong)  // arama çubuğu, kapsüller
+    readonly property color glassBorder: RoTokens.tinted(withAlpha(Kirigami.Theme.textColor, 0.10), Kirigami.Theme.highlightColor)
     readonly property color glassShadow: withAlpha(Qt.darker(Kirigami.Theme.backgroundColor, 2.5), 0.35)
     //END
 
