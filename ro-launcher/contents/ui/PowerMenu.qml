@@ -85,7 +85,8 @@ Item {
         anchors.right: powerTrigger.left
         anchors.rightMargin: 12
         anchors.bottom: powerTrigger.bottom
-        width: 410
+        // Düğmeler eşit; en uzun etiket (ör. "Kullanıcı Değiştir") kenara dayanmasın diye kart genişler.
+        width: Math.max(410, 3 * capsuleGrid.capWidth + 2 * capsuleGrid.columnSpacing + 2 * capsuleGrid.anchors.margins)
         height: 108
         radius: root.st.radiusCard
         color: root.st.surfaceSolid
@@ -112,15 +113,28 @@ Item {
             rowSpacing: 6
             columnSpacing: 6
 
+            readonly property real capWidth: {
+                let widest = 0;
+                for (const child of children) {
+                    if (child.contentWidth !== undefined) {
+                        widest = Math.max(widest, child.contentWidth);
+                    }
+                }
+                return widest;
+            }
+
             component PowerCapsule: Rectangle {
                 id: cap
                 property string label: ""
                 property string iconSource: ""
                 property int capIndex: -1
                 readonly property bool kbdFocused: root.open && root.kbdIndex === capIndex
+                // Etiket ve simge, iki yanda nefes payıyla
+                readonly property real contentWidth: capRow.implicitWidth + 2 * 14
                 signal triggered()
 
                 Layout.fillWidth: true
+                Layout.preferredWidth: capsuleGrid.capWidth
                 Layout.fillHeight: true
                 radius: height / 2
                 opacity: enabled ? 1.0 : 0.4
@@ -136,6 +150,7 @@ Item {
                 Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
 
                 RowLayout {
+                    id: capRow
                     anchors.centerIn: parent
                     spacing: 6
 
