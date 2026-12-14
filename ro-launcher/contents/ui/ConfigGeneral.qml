@@ -139,6 +139,7 @@ KCM.SimpleKCM {
                         onClicked: root.cfg_icon = modelData
                     }
                 }
+            }
         }
 
         Kirigami.ActionTextField {
@@ -248,8 +249,8 @@ KCM.SimpleKCM {
             id: recentFilesLimitSpinBox
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@label:spinbox", "Recent files limit:")
             value: Plasmoid.configuration.recentFilesLimit
-            minimum: 1
-            maximum: 20
+            from: 1
+            to: 20
             stepSize: 1
             enabled: showRecentFilesCheckbox.checked
         }
