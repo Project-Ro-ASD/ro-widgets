@@ -20,7 +20,17 @@ PlasmoidItem {
         group: "Weather"
         keys: ({
             source: "string",
-            temperatureUnit: "int"
+            temperatureUnit: "int",
+            windSpeedUnit: "int",
+            pressureUnit: "int",
+            showTemperatureInPanel: "bool",
+            updateInterval: "int",
+            showHumidity: "bool",
+            showWind: "bool",
+            showPressure: "bool",
+            showVisibility: "bool",
+            showSunTimes: "bool",
+            forecastDays: "int"
         })
         configuration: Plasmoid.configuration
     }
@@ -30,6 +40,14 @@ PlasmoidItem {
     readonly property bool configured: source.length > 0
     property var data: ({})
     readonly property bool loaded: data["Temperature"] !== undefined
+
+    // Desteklenmeyen bir ayar değeri gelirse güvenli varsayılana düşülür.
+    readonly property int windSpeedUnit: [0, 1, 2, 3].indexOf(Plasmoid.configuration.windSpeedUnit) >= 0 ? Plasmoid.configuration.windSpeedUnit : 0
+    readonly property int pressureUnit: [0, 1, 2].indexOf(Plasmoid.configuration.pressureUnit) >= 0 ? Plasmoid.configuration.pressureUnit : 0
+    readonly property int updateIntervalMinutes: [15, 30, 60].indexOf(Plasmoid.configuration.updateInterval) >= 0 ? Plasmoid.configuration.updateInterval : 30
+    readonly property int forecastDayCount: [3, 5, 7].indexOf(Plasmoid.configuration.forecastDays) >= 0 ? Plasmoid.configuration.forecastDays : 5
+    // Tahmin günü sayısına göre kart yüksekliği: dört gün taban, her fazladan gün iki birim.
+    readonly property real cardHeight: Kirigami.Units.gridUnit * (17 + Math.max(0, forecastDayCount - 4) * 2)
 
     // KDE hava durumu motoru sıcaklığı santigrat verir; Fahrenheit seçiliyse çevrilir.
     function temperature(value) {
@@ -72,30 +90,100 @@ PlasmoidItem {
         return Number(value);
     }
 
-    // Rüzgâr motorun biriminden km/s'ye çevrilir (KUnitConversion: 9000 m/s, 9001 km/s, 9002 mil/s, 9004 knot).
+    // Beaufort ölçeği: m/s cinsinden rüzgâr hızı 0-12 kuvvetine çevrilir.
+    function beaufort(metersPerSecond) {
+        const limits = [0.3, 1.6, 3.4, 5.5, 8, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
+        for (let i = 0; i < limits.length; ++i) {
+            if (metersPerSecond < limits[i]) {
+                return i;
+            }
+        }
+        return 12;
+    }
+
+    // Rüzgâr önce m/s'ye, sonra seçilen birime çevrilir (KUnitConversion: 9000 m/s, 9001 km/s, 9002 mil/s, 9004 knot).
     function windText() {
         const speed = numberOf(data["Wind Speed"]);
         if (isNaN(speed)) {
             return "";
         }
-        const factor = { 9000: 3.6, 9001: 1, 9002: 1.609344, 9004: 1.852 }[Number(data["Wind Speed Unit"])];
-        return factor === undefined ? "" : i18nc("@label wind speed", "%1 km/h", Math.round(speed * factor));
+        const toMetersPerSecond = { 9000: 1, 9001: 1 / 3.6, 9002: 0.44704, 9004: 0.514444 }[Number(data["Wind Speed Unit"])];
+        if (toMetersPerSecond === undefined) {
+            return "";
+        }
+        const mps = speed * toMetersPerSecond;
+        if (windSpeedUnit === 1) {
+            return i18nc("@label wind speed", "%1 m/s", Math.round(mps * 10) / 10);
+        }
+        if (windSpeedUnit === 2) {
+            return i18nc("@label wind speed", "%1 mph", Math.round(mps * 2.236936));
+        }
+        if (windSpeedUnit === 3) {
+            return i18nc("@label wind speed in Beaufort scale", "%1 Bft", beaufort(mps));
+        }
+        return i18nc("@label wind speed", "%1 km/h", Math.round(mps * 3.6));
     }
 
-    // Detay kutuları: yalnız motorun verdiği değerler gösterilir.
+    // Motor basıncı hPa/mbar verir (1 mbar = 1 hPa); seçilen birime çevrilir.
+    function pressureText() {
+        const pressure = numberOf(data["Pressure"]);
+        if (isNaN(pressure)) {
+            return "";
+        }
+        if (pressureUnit === 1) {
+            return i18nc("@label pressure in millimeters of mercury", "%1 mmHg", (pressure * 0.750061683).toFixed(1));
+        }
+        if (pressureUnit === 2) {
+            return i18nc("@label pressure in inches of mercury", "%1 inHg", (pressure * 0.0295299875).toFixed(2));
+        }
+        return i18nc("@label pressure in hectopascal", "%1 hPa", Math.round(pressure));
+    }
+
+    // bbcukmet görüşü "Çok iyi" gibi bir yazı olarak verir; sayıysa km kabul edilir.
+    function visibilityText() {
+        const raw = data["Visibility"];
+        if (raw === undefined || raw === null || raw === "") {
+            return "";
+        }
+        const visibility = numberOf(raw);
+        if (isNaN(visibility)) {
+            return String(raw);
+        }
+        return i18nc("@label visibility distance", "%1 km", Math.round(visibility * 10) / 10);
+    }
+
+    // Sağlayıcı gün doğumu/batımı veriyorsa tek kartta gösterilir; bbcukmet bu bilgiyi vermez.
+    function sunTimesText() {
+        const sunrise = String(data["Sunrise"] || "");
+        const sunset = String(data["Sunset"] || "");
+        if (sunrise !== "" && sunset !== "") {
+            return i18nc("@label sunrise and sunset times", "%1 · %2", sunrise, sunset);
+        }
+        return sunrise !== "" ? sunrise : sunset;
+    }
+
+    // Detay kutuları: yalnız açık ayarlar ve motorun verdiği değerler gösterilir.
     readonly property var details: {
         const list = [];
         const humidity = numberOf(data["Humidity"]);
-        if (!isNaN(humidity)) {
+        if (Plasmoid.configuration.showHumidity && !isNaN(humidity)) {
             list.push({ label: i18n("Humidity"), value: i18nc("@label humidity percent", "%1%", Math.round(humidity)) });
         }
         const wind = windText();
-        if (wind !== "") {
+        if (Plasmoid.configuration.showWind && wind !== "") {
             list.push({ label: i18n("Wind"), value: wind });
         }
-        const pressure = numberOf(data["Pressure"]);
-        if (!isNaN(pressure) && list.length < 3) {
-            list.push({ label: i18n("Pressure"), value: i18nc("@label pressure in hectopascal", "%1 hPa", Math.round(pressure)) });
+        const pressure = pressureText();
+        if (Plasmoid.configuration.showPressure && pressure !== "") {
+            list.push({ label: i18n("Pressure"), value: pressure });
+        }
+        const visibility = visibilityText();
+        if (Plasmoid.configuration.showVisibility && visibility !== "") {
+            list.push({ label: i18n("Visibility"), value: visibility });
+        }
+        const sun = sunTimesText();
+        if (Plasmoid.configuration.showSunTimes && sun !== "") {
+            list.push({ label: i18n("Sun"), value: sun });
         }
         return list;
     }
@@ -113,10 +201,10 @@ PlasmoidItem {
         return low !== "" ? i18nc("@label low temperature for today", "Low %1", low) : "";
     }
 
-    // Tahmindeki dört gün ve hepsinin ortak en düşük/en yüksek değeri (aralık çubukları aynı ölçekte çizilir).
+    // Tahmindeki günler (ayardaki sayı kadar) ve hepsinin ortak en düşük/en yüksek değeri.
     readonly property var forecastDays: {
         const list = [];
-        for (let i = 1; i <= 4; ++i) {
+        for (let i = 1; i <= forecastDayCount; ++i) {
             const day = forecastDay(i);
             if (day) {
                 list.push(day);
@@ -142,8 +230,8 @@ PlasmoidItem {
     P5Support.DataSource {
         id: weatherSource
         engine: "weather"
-        // Motor kendi önbelleğini tutar; yarım saatte bir yenilemek yeterli.
-        interval: 30 * 60 * 1000
+        // Motor kendi önbelleğini tutar; yenileme aralığı ayardan gelir (15/30/60 dakika).
+        interval: root.updateIntervalMinutes * 60 * 1000
         connectedSources: root.configured ? [root.source] : []
         onNewData: (sourceName, newData) => {
             if (sourceName === root.source) {
@@ -174,7 +262,7 @@ PlasmoidItem {
                 source: Plasmoid.icon
             }
             PC3.Label {
-                visible: root.loaded
+                visible: root.loaded && Plasmoid.configuration.showTemperatureInPanel
                 text: root.temperature(root.data["Temperature"])
             }
         }
@@ -183,7 +271,7 @@ PlasmoidItem {
     // Sabit boyutlu kart: veri gelince ya da yer değişince boyut değişmez.
     fullRepresentation: Item {
         Layout.minimumWidth: Kirigami.Units.gridUnit * 20
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 17
+        Layout.minimumHeight: root.cardHeight
         Layout.preferredWidth: Layout.minimumWidth
         Layout.preferredHeight: Layout.minimumHeight
         Layout.maximumWidth: Layout.minimumWidth

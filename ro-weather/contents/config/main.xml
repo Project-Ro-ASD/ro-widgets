@@ -14,5 +14,51 @@
       <label>Temperature unit: 0 = Celsius, 1 = Fahrenheit</label>
       <default>0</default>
     </entry>
+    <!-- Rüzgâr birimi: 0 = km/sa, 1 = m/s, 2 = mph, 3 = Beaufort. -->
+    <entry name="windSpeedUnit" type="Int">
+      <label>Wind speed unit: 0 = km/sa, 1 = m/s, 2 = mph, 3 = Beaufort</label>
+      <default>0</default>
+    </entry>
+    <!-- Basınç birimi: 0 = hPa, 1 = mmHg, 2 = inHg. -->
+    <entry name="pressureUnit" type="Int">
+      <label>Pressure unit: 0 = hPa, 1 = mmHg, 2 = inHg</label>
+      <default>0</default>
+    </entry>
+    <!-- Panelde (kompakt gösterimde) sıcaklık yazısı. -->
+    <entry name="showTemperatureInPanel" type="Bool">
+      <label>Show temperature in the panel</label>
+      <default>true</default>
+    </entry>
+    <!-- Veri yenileme aralığı: 15, 30 veya 60 dakika. -->
+    <entry name="updateInterval" type="Int">
+      <label>Update interval in minutes: 15, 30 or 60</label>
+      <default>30</default>
+    </entry>
+    <!-- Detay kartlarının görünürlüğü. -->
+    <entry name="showHumidity" type="Bool">
+      <label>Show humidity</label>
+      <default>true</default>
+    </entry>
+    <entry name="showWind" type="Bool">
+      <label>Show wind speed</label>
+      <default>true</default>
+    </entry>
+    <entry name="showPressure" type="Bool">
+      <label>Show pressure</label>
+      <default>true</default>
+    </entry>
+    <entry name="showVisibility" type="Bool">
+      <label>Show visibility</label>
+      <default>false</default>
+    </entry>
+    <entry name="showSunTimes" type="Bool">
+      <label>Show sunrise and sunset times</label>
+      <default>false</default>
+    </entry>
+    <!-- Gösterilecek tahmin günü sayısı: 3, 5 veya 7. -->
+    <entry name="forecastDays" type="Int">
+      <label>Forecast days: 3, 5 or 7</label>
+      <default>5</default>
+    </entry>
   </group>
 </kcfg>
