@@ -17,9 +17,10 @@ Item {
 
     property var calendar: null
     property date selectedDate: new Date()
+    property bool showWeekNumbers: true
 
     readonly property int firstDayOfWeek: root.calendar ? root.calendar.firstDayOfWeek : 1
-    readonly property real weekColumnWidth: Kirigami.Units.gridUnit * 1.6
+    readonly property real weekColumnWidth: root.showWeekNumbers ? Kirigami.Units.gridUnit * 1.6 : 0
     readonly property real cellWidth: Math.max(1, Math.floor((root.width - root.weekColumnWidth) / 7))
     readonly property real headerHeight: Kirigami.Units.gridUnit * 1.3
     readonly property real cellHeight: Kirigami.Units.gridUnit * 2
@@ -56,6 +57,7 @@ Item {
     Column {
         id: weekNumbers
 
+        visible: root.showWeekNumbers
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.topMargin: root.headerHeight + root.rowSpacing

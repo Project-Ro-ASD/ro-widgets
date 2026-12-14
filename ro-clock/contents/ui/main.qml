@@ -9,6 +9,8 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PC3
+import org.kde.plasma.plasma5support as P5Support
+import org.kde.plasma.private.digitalclock as DigitalClock
 import org.kde.kirigami as Kirigami
 
 PlasmoidItem {
@@ -20,8 +22,18 @@ PlasmoidItem {
         keys: ({
             use24hFormat: "int",
             showSeconds: "bool",
+            autoFontAndSize: "bool",
+            fontFamily: "string",
+            fontSize: "int",
             showDate: "bool",
+            dateFormat: "string",
+            datePosition: "string",
             firstDayOfWeek: "int",
+            enabledCalendarPlugins: "list",
+            showWeekNumbers: "bool",
+            boldText: "bool",
+            showTimezoneName: "bool",
+            scrollToSwitchTimezone: "bool",
             worldClockZones: "list"
         })
         configuration: Plasmoid.configuration
@@ -30,11 +42,75 @@ PlasmoidItem {
     // Saat metni bu tarihten üretilir; zamanlayıcı her dakika (saniye açıksa her saniye) tazeler.
     property date now: new Date()
 
-    readonly property string fullDate: Qt.locale().toString(root.now, "dddd d MMMM yyyy")
-    // Panelde tarih satırı için kısa tarih: "d MMM" ("12 Ara"); yerel biçim boşsa kısa yerel biçime düşer.
+    // Kaydırmayla seçilebilen saat dilimleri: önce yerel, sonra dünya saatleri.
+    property int selectedTimeZoneIndex: 0
+
+    readonly property var timeZones: ["Local"].concat(Plasmoid.configuration.worldClockZones || [])
+    readonly property string selectedTimeZone: {
+        const zones = root.timeZones;
+        if (zones.length === 0) {
+            return "Local";
+        }
+        const index = Math.min(Math.max(root.selectedTimeZoneIndex, 0), zones.length - 1);
+        return zones[index];
+    }
+    readonly property bool showingForeignTimeZone: root.selectedTimeZone !== "Local"
+    readonly property string selectedTimeZoneName: root.timeZoneName(root.selectedTimeZone)
+
+    // Seçili saat diliminin yerel saatten farkı (ms); dünya saati kartı da aynı motoru kullanır.
+    readonly property real timeZoneOffsetMs: {
+        if (!root.showingForeignTimeZone) {
+            return 0;
+        }
+        const localData = timeZoneSource.data["Local"];
+        const zoneData = timeZoneSource.data[root.selectedTimeZone];
+        if (!localData || !zoneData
+                || zoneData.Offset === undefined || localData.Offset === undefined) {
+            return 0;
+        }
+        return (zoneData.Offset - localData.Offset) * 1000;
+    }
+    // Panel, ipucu ve takvim seçili saat diliminin duvar saatini gösterir.
+    readonly property date displayNow: new Date(root.now.getTime() + root.timeZoneOffsetMs)
+
+    // Tarih biçimi KDE sayısal saatteki dateFormat anahtarıyla aynı anlamdadır.
+    readonly property string dateFormatPattern: {
+        if (Plasmoid.configuration.dateFormat === "long") {
+            return "dddd d MMMM yyyy";
+        }
+        if (Plasmoid.configuration.dateFormat === "iso") {
+            return "yyyy-MM-dd";
+        }
+        return "d MMM";
+    }
+
+    readonly property string fullDate: Qt.locale().toString(root.displayNow, "dddd d MMMM yyyy")
+    // Panelde tarih satırı: dateFormat kısa ise "d MMM" ("12 Ara"); biçim boşsa kısa yerel biçime düşer.
     readonly property string shortDate: {
-        const short = Qt.locale().toString(root.now, "d MMM");
-        return short.length > 0 ? short : Qt.locale().toString(root.now, Locale.ShortFormat);
+        const formatted = Qt.locale().toString(root.displayNow, root.dateFormatPattern);
+        return formatted.length > 0 ? formatted : Qt.locale().toString(root.displayNow, Locale.ShortFormat);
+    }
+
+    function timeZoneName(zoneId) {
+        if (!zoneId || zoneId === "Local") {
+            return i18n("Local time");
+        }
+        const localized = DigitalClock.TimeZonesI18n.i18nCity(zoneId);
+        if (localized && localized.length > 0) {
+            return localized;
+        }
+        const parts = String(zoneId).split("/");
+        return parts[parts.length - 1].replace(/_/g, " ");
+    }
+
+    // Seçili saat diliminin UTC farkı; yerel saatte ek kaynak bağlanmaz.
+    P5Support.DataSource {
+        id: timeZoneSource
+
+        engine: "time"
+        connectedSources: root.showingForeignTimeZone ? ["Local", root.selectedTimeZone] : ["Local"]
+        interval: 60000
+        intervalAlignment: P5Support.Types.AlignToMinute
     }
 
     // KDE sayısal saatin anahtarları: 0 = 12-hour, 1 = locale, 2 = 24-hour.
@@ -50,7 +126,7 @@ PlasmoidItem {
         return showSeconds ? "HH:mm:ss" : "HH:mm";
     }
 
-    readonly property string timeText: Qt.formatTime(root.now, root.timeFormatString)
+    readonly property string timeText: Qt.formatTime(root.displayNow, root.timeFormatString)
 
     Plasmoid.icon: "preferences-system-time"
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
@@ -113,11 +189,23 @@ PlasmoidItem {
         id: clockItem
 
         readonly property bool showDate: Plasmoid.configuration.showDate
+        readonly property bool dateBeside: Plasmoid.configuration.datePosition === "beside"
+        readonly property bool showTimeZone: Plasmoid.configuration.showTimezoneName
+        readonly property bool hasExtraLine: clockItem.showDate || clockItem.showTimeZone
         readonly property string dateText: root.shortDate
+        // Tarih ve saat dilimi satırları saat yazısından türetilen daha küçük puntoyla çizilir.
+        // Punto otomatik modda -1 olabildiği için saatin etkin boyutundan türetilir.
+        readonly property int detailPointSize: {
+            const clockSize = clockLabel.font.pointSize > 0
+                ? clockLabel.font.pointSize
+                : Math.max(1, Math.round((clockItem.height > 0
+                    ? clockItem.height : Kirigami.Units.gridUnit * 2) * 0.7 * 0.75));
+            return Math.max(1, Math.round(clockSize * 0.55));
+        }
 
         Layout.preferredWidth: clockColumn.implicitWidth + Kirigami.Units.smallSpacing * 2
-        // Tarih kapalıyken bugünkü görünüm: saatin tam yüksekliği, dikeyde ortalanır.
-        Layout.preferredHeight: clockItem.showDate ? clockColumn.implicitHeight : clockItem.implicitHeight
+        // Tarih/saat dilimi kapalıyken bugünkü görünüm: saatin tam yüksekliği, dikeyde ortalanır.
+        Layout.preferredHeight: clockItem.hasExtraLine ? clockColumn.implicitHeight : clockItem.implicitHeight
         Layout.fillHeight: true
 
         Column {
@@ -128,50 +216,75 @@ PlasmoidItem {
             anchors.verticalCenterOffset: -Math.round(Kirigami.Units.smallSpacing / 2)
             spacing: 0
 
-            PC3.Label {
-                id: clockLabel
-
+            RowLayout {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: root.timeText
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
+                spacing: Kirigami.Units.smallSpacing
 
-                // Yazı tek parça font değeri olarak kurulur (Binding bir font alanını hedef alamaz).
-                // Otomatikte piksel boyu panel yüksekliğine göre ölçeklenir; tarih satırı da sığsın diye
-                // iki satırda saat daha küçük. Elle ayarda seçilen aile ve punto kullanılır.
-                font: Plasmoid.configuration.autoFontAndSize
-                    ? Qt.font({
-                        family: Kirigami.Theme.defaultFont.family,
-                        pixelSize: Math.max(1, Math.round((clockItem.height > 0
-                            ? clockItem.height : Kirigami.Units.gridUnit * 2) * (clockItem.showDate ? 0.45 : 0.7)))
-                    })
-                    : Qt.font({
-                        family: Plasmoid.configuration.fontFamily || Kirigami.Theme.defaultFont.family,
-                        pointSize: Plasmoid.configuration.fontSize > 0
-                            ? Plasmoid.configuration.fontSize : Kirigami.Theme.defaultFont.pointSize
-                    })
+                PC3.Label {
+                    id: clockLabel
+
+                    Layout.alignment: Qt.AlignVCenter
+                    text: root.timeText
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+
+                    // Yazı tek parça font değeri olarak kurulur (Binding bir font alanını hedef alamaz).
+                    // Otomatikte piksel boyu panel yüksekliğine göre ölçeklenir; tarih satırı da sığsın diye
+                    // iki satırda saat daha küçük. Elle ayarda seçilen aile ve punto kullanılır.
+                    font: Plasmoid.configuration.autoFontAndSize
+                        ? Qt.font({
+                            family: Kirigami.Theme.defaultFont.family,
+                            pixelSize: Math.max(1, Math.round((clockItem.height > 0
+                                ? clockItem.height : Kirigami.Units.gridUnit * 2) * (clockItem.showDate ? 0.45 : 0.7))),
+                            weight: Plasmoid.configuration.boldText ? Font.Bold : Font.Normal
+                        })
+                        : Qt.font({
+                            family: Plasmoid.configuration.fontFamily || Kirigami.Theme.defaultFont.family,
+                            pointSize: Plasmoid.configuration.fontSize > 0
+                                ? Plasmoid.configuration.fontSize : Kirigami.Theme.defaultFont.pointSize,
+                            weight: Plasmoid.configuration.boldText ? Font.Bold : Font.Normal
+                        })
+                }
+
+                // "Yanında" tarih konumunda tarih saatin sağında durur.
+                PC3.Label {
+                    Layout.alignment: Qt.AlignVCenter
+                    visible: clockItem.showDate && clockItem.dateBeside
+                    text: clockItem.dateText
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    color: Kirigami.Theme.textColor
+                    opacity: 0.7
+                    font.family: clockLabel.font.family
+                    font.pointSize: clockItem.detailPointSize
+                    font.weight: Font.Normal
+                }
             }
 
-            // Tarih satırı açıksa saatin altında, daha küçük punto ile; kapalıysa hiç yer kaplamaz.
+            // "Altında" tarih konumunda (varsayılan) tarih saatin altında durur.
             PC3.Label {
-                id: dateLabel
-
                 anchors.horizontalCenter: parent.horizontalCenter
-                visible: clockItem.showDate
+                visible: clockItem.showDate && !clockItem.dateBeside
                 text: clockItem.dateText
-                color: Kirigami.Theme.textColor
-                opacity: 0.7
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
-
-                // Punto otomatik modda -1 olabildiği için saatin etkin boyutundan türetilir.
-                readonly property int clockSize: clockLabel.font.pointSize > 0
-                    ? clockLabel.font.pointSize
-                    : Math.max(1, Math.round((clockItem.height > 0
-                        ? clockItem.height : Kirigami.Units.gridUnit * 2) * 0.7 * 0.75))
-
+                color: Kirigami.Theme.textColor
+                opacity: 0.7
                 font.family: clockLabel.font.family
-                font.pointSize: Math.max(1, Math.round(clockSize * 0.55))
+                font.pointSize: clockItem.detailPointSize
+                font.weight: Font.Normal
+            }
+
+            PC3.Label {
+                anchors.horizontalCenter: parent.horizontalCenter
+                visible: clockItem.showTimeZone
+                text: root.selectedTimeZoneName
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                color: Kirigami.Theme.textColor
+                opacity: 0.7
+                font.family: clockLabel.font.family
+                font.pointSize: clockItem.detailPointSize
                 font.weight: Font.Normal
             }
         }
@@ -182,6 +295,19 @@ PlasmoidItem {
 
         HoverHandler {
             id: hoverHandler
+        }
+
+        // Fare tekerleği yerel saat ile dünya saatleri arasında geçiş yapar.
+        WheelHandler {
+            enabled: Plasmoid.configuration.scrollToSwitchTimezone && root.timeZones.length > 1
+            onWheel: (event) => {
+                if (event.angleDelta.y === 0) {
+                    return;
+                }
+                const count = root.timeZones.length;
+                const step = event.angleDelta.y > 0 ? -1 : 1;
+                root.selectedTimeZoneIndex = (root.selectedTimeZoneIndex + step + count) % count;
+            }
         }
 
         PC3.ToolTip.text: root.fullDate
@@ -214,10 +340,15 @@ PlasmoidItem {
             anchors.rightMargin: -popupItem.frameRight
             anchors.topMargin: -popupItem.frameTop
             anchors.bottomMargin: -popupItem.frameBottom
-            shownDate: root.now
+            shownDate: root.displayNow
             timeText: root.timeText
             timeFormatString: root.timeFormatString
             expanded: root.expanded
+            dateFormat: Plasmoid.configuration.dateFormat
+            datePosition: Plasmoid.configuration.datePosition
+            showWeekNumbers: Plasmoid.configuration.showWeekNumbers
+            boldText: Plasmoid.configuration.boldText
+            timeZoneName: Plasmoid.configuration.showTimezoneName ? root.selectedTimeZoneName : ""
         }
     }
 }
