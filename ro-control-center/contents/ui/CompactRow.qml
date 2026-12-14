@@ -166,7 +166,9 @@ Item {
             return Math.round(root.backend.brightness * 100) + "%";
         case "guc":
             // Fiş takılı ama şarj olmuyorsa KDE pil simgesi gibi "dolu" ya da "şarj olmuyor" der.
-            return root.backend.batteryPercent + "% · "
+            const showPercent = Plasmoid.configuration.showBatteryPercentage
+            const percentText = showPercent ? (root.backend.batteryPercent + "% · ") : ""
+            return percentText
                 + (root.backend.charging ? i18n("Charging")
                     : !root.backend.pluggedIn ? i18n("Discharging")
                     : root.backend.batteryPercent >= 100 ? i18nd("plasma_applet_org.kde.plasma.battery", "Fully Charged")
