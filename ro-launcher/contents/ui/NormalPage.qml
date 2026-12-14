@@ -217,7 +217,7 @@ Item {
     }
 
     function recentFilesVisibleCount() {
-        return Math.min(3, kickoff.recentDocsModel?.count ?? 0);
+        return Math.min(Plasmoid.configuration.recentFilesLimit, kickoff.recentDocsModel?.count ?? 0);
     }
 
     function categoryVisibleAppCount(catIdx) {
@@ -1466,7 +1466,7 @@ Item {
                                 id: recentDelegate
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: visible ? 48 : 0
-                                visible: index < 3
+                                visible: index < root.recentFilesVisibleCount()
 
                                 readonly property var view: recentFilesCard
                                 readonly property int index: model.index

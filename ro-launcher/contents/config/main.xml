@@ -85,6 +85,14 @@
             <label>Show the recent files card below favorites in Modern mode</label>
             <default>true</default>
         </entry>
+        <entry name="recentFilesLimit" type="Int">
+            <label>Maximum number of recent files to show in the Recent Files card</label>
+            <default>4</default>
+        </entry>
+        <entry name="showUserHeader" type="Bool">
+            <label>Show user name and avatar in the launcher header</label>
+            <default>true</default>
+        </entry>
         <entry name="customCategories" type="String">
             <label>The user's application categories as JSON: [{"name": "...", "apps": ["org.kde.dolphin.desktop"], "collapsed": false}]. Empty means never set: a new launcher then restores the backup in ~/.local/share/ro-launcher/state.ini</label>
             <default></default>
