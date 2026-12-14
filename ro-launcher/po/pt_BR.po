@@ -78,7 +78,9 @@ msgstr "Excluir \"%1\"? Os aplicativos em si não são removidos."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "Clique com o botão direito em um aplicativo e escolha \"Adicionar à categoria\"."
+msgstr ""
+"Clique com o botão direito em um aplicativo e escolha \"Adicionar à "
+"categoria\"."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +111,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

@@ -110,3 +110,6 @@ msgstr "Son Dosyalar"
 
 msgid "Show recent files"
 msgstr "Son dosyaları göster"
+
+msgid "Show user name and avatar in header"
+msgstr "Üstte kullanıcı adı ve resmi göster"

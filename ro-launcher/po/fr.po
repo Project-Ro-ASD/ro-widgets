@@ -74,11 +74,14 @@ msgstr "Ok"
 #: contents/ui/CategoryDialog.qml
 #, kde-format
 msgid "Delete “%1”? The applications themselves are not removed."
-msgstr "Supprimer « %1 » ? Les applications elles-mêmes ne sont pas supprimées."
+msgstr ""
+"Supprimer « %1 » ? Les applications elles-mêmes ne sont pas supprimées."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "Faites un clic droit sur une application et choisissez « Ajouter à une catégorie »."
+msgstr ""
+"Faites un clic droit sur une application et choisissez « Ajouter à une "
+"catégorie »."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +112,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

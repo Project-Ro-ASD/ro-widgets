@@ -41,7 +41,13 @@ PlasmoidItem {
             highlightNewlyInstalledApps: "bool",
             paneSwap: "bool",
             primaryActions: "int",
-            showActionButtonCaptions: "bool"
+            showActionButtonCaptions: "bool",
+            icon: "string",
+            useClassicCategoriesView: "bool",
+            showCustomCategories: "bool",
+            showAddCategoryButton: "bool",
+            recentFilesLimit: "int",
+            showUserHeader: "bool"
         })
         configuration: Plasmoid.configuration
     }

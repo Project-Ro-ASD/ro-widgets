@@ -17,6 +17,16 @@ KCM.SimpleKCM {
 
     property string cfg_source
     property int cfg_temperatureUnit
+    property int cfg_windSpeedUnit
+    property int cfg_pressureUnit
+    property bool cfg_showTemperatureInPanel
+    property int cfg_updateInterval
+    property bool cfg_showHumidity
+    property bool cfg_showWind
+    property bool cfg_showPressure
+    property bool cfg_showVisibility
+    property bool cfg_showSunTimes
+    property int cfg_forecastDays
 
     // Arama sonuçları: { name: "Ankara, Turkey, TR", source: "bbcukmet|weather|Ankara, Turkey, TR|323786" }
     property var results: []
@@ -167,6 +177,111 @@ KCM.SimpleKCM {
             ]
             Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_temperatureUnit))
             onActivated: root.cfg_temperatureUnit = currentValue
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        QQC2.ComboBox {
+            id: windSpeedCombo
+
+            Kirigami.FormData.label: i18n("Wind speed unit:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: 0, text: i18n("km/h") },
+                { value: 1, text: i18n("m/s") },
+                { value: 2, text: i18n("mph") },
+                { value: 3, text: i18n("Beaufort") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_windSpeedUnit))
+            onActivated: root.cfg_windSpeedUnit = currentValue
+        }
+
+        QQC2.ComboBox {
+            id: pressureCombo
+
+            Kirigami.FormData.label: i18n("Pressure unit:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: 0, text: i18n("hPa") },
+                { value: 1, text: i18n("mmHg") },
+                { value: 2, text: i18n("inHg") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_pressureUnit))
+            onActivated: root.cfg_pressureUnit = currentValue
+        }
+
+        QQC2.ComboBox {
+            id: intervalCombo
+
+            Kirigami.FormData.label: i18n("Update interval:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: 15, text: i18n("15 minutes") },
+                { value: 30, text: i18n("30 minutes") },
+                { value: 60, text: i18n("60 minutes") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_updateInterval))
+            onActivated: root.cfg_updateInterval = currentValue
+        }
+
+        QQC2.ComboBox {
+            id: forecastDaysCombo
+
+            Kirigami.FormData.label: i18n("Forecast days:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: 3, text: i18n("3 days") },
+                { value: 5, text: i18n("5 days") },
+                { value: 7, text: i18n("7 days") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_forecastDays))
+            onActivated: root.cfg_forecastDays = currentValue
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show temperature in the panel:")
+            checked: root.cfg_showTemperatureInPanel
+            onToggled: root.cfg_showTemperatureInPanel = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show humidity:")
+            checked: root.cfg_showHumidity
+            onToggled: root.cfg_showHumidity = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show wind:")
+            checked: root.cfg_showWind
+            onToggled: root.cfg_showWind = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show pressure:")
+            checked: root.cfg_showPressure
+            onToggled: root.cfg_showPressure = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show visibility:")
+            checked: root.cfg_showVisibility
+            onToggled: root.cfg_showVisibility = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show sunrise and sunset:")
+            checked: root.cfg_showSunTimes
+            onToggled: root.cfg_showSunTimes = checked
         }
     }
 }

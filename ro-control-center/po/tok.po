@@ -41,6 +41,10 @@ msgstr ""
 msgid "Balanced"
 msgstr "meso"
 
+#: contents/ui/ConfigGeneral.qml:97
+msgid "Battery"
+msgstr ""
+
 #: contents/ui/DisplayConfigPage.qml:113
 msgid "Blocks sleep and screen locking"
 msgstr ""
@@ -61,6 +65,15 @@ msgstr "wawa suno"
 #: contents/ui/CompactRow.qml:154
 msgid "Charging"
 msgstr "kama wawa"
+
+#: contents/ui/ConfigGeneral.qml:46 contents/ui/ConfigGeneral.qml:63
+msgid "Classic"
+msgstr "majuna"
+
+#: contents/ui/CompactRow.qml:158 contents/ui/ConfigGeneral.qml:109
+#: contents/ui/LayoutRo.qml:35 contents/ui/LayoutSideTabs.qml:33
+msgid "Clipboard"
+msgstr "lipu awen"
 
 #: contents/ui/InputMethodPage.qml:81 contents/ui/InputMethodPage.qml:139
 msgid "Configure Input Method…"
@@ -122,6 +135,10 @@ msgstr "o kalama ala"
 msgid "General"
 msgstr "open"
 
+#: contents/ui/ConfigGeneral.qml:72
+msgid "Icons:"
+msgstr ""
+
 #: contents/ui/InputMethodPage.qml:65 contents/ui/LayoutTray.qml:46
 msgid "Input Method"
 msgstr ""
@@ -162,7 +179,6 @@ msgstr "linluwi"
 msgid "Night Light"
 msgstr "suno pimeja"
 
-
 #: contents/ui/BluetoothPage.qml:77
 msgid "No Bluetooth adapter"
 msgstr "ilo Bluetooth li lon ala"
@@ -174,7 +190,6 @@ msgstr ""
 #: contents/ui/InputMethodPage.qml:127
 msgid "None"
 msgstr ""
-
 
 #: contents/ui/BluetoothPage.qml:136 contents/ui/CompactRow.qml:143
 #: contents/ui/NetworkPage.qml:77
@@ -211,6 +226,10 @@ msgstr "lape"
 #: contents/ui/LayoutTray.qml:260 contents/ui/LayoutTray.qml:306
 msgid "On"
 msgstr "open"
+
+#: contents/ui/ConfigGeneral.qml:49
+msgid "Panel"
+msgstr "poki"
 
 #: contents/ui/HomeCards.qml:31 contents/ui/HomeRing.qml:32
 #: contents/ui/PowerSelector.qml:39
@@ -254,14 +273,6 @@ msgstr ""
 msgid "Ring"
 msgstr "sike"
 
-#: contents/ui/ConfigGeneral.qml:46 contents/ui/ConfigGeneral.qml:63
-msgid "Classic"
-msgstr "majuna"
-
-#: contents/ui/ConfigGeneral.qml:49
-msgid "Panel"
-msgstr "poki"
-
 #: contents/ui/KdeConnectPage.qml:193 contents/ui/KdeConnectPage.qml:209
 msgid "Send File"
 msgstr ""
@@ -278,6 +289,10 @@ msgstr ""
 msgid "Tiles"
 msgstr "leko"
 
+#: contents/ui/ConfigGeneral.qml:45
+msgid "Tray (no side tabs)"
+msgstr ""
+
 #: contents/ui/ConfigGeneral.qml:85 contents/ui/HomeRing.qml:222
 msgid "Volume"
 msgstr "suli kalama"
@@ -288,23 +303,6 @@ msgstr "suli kalama"
 #: contents/ui/LayoutTray.qml:211 contents/ui/NetworkPage.qml:42
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
-
-#: contents/ui/CompactRow.qml:158 contents/ui/ConfigGeneral.qml:109
-#: contents/ui/LayoutRo.qml:35 contents/ui/LayoutSideTabs.qml:33
-msgid "Clipboard"
-msgstr "lipu awen"
-
-#: contents/ui/ConfigGeneral.qml:97
-msgid "Battery"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:72
-msgid "Icons:"
-msgstr ""
-
-#: contents/ui/ConfigGeneral.qml:45
-msgid "Tray (no side tabs)"
-msgstr ""
 
 #: contents/ui/DevicesPage.qml:42 contents/ui/LayoutTray.qml:42
 msgid "Disks & Devices"
@@ -408,4 +406,19 @@ msgid "Could not remove this device."
 msgstr ""
 
 msgid "Password…"
+msgstr ""
+
+msgid "General Options"
+msgstr ""
+
+msgid "Quick Settings Tiles"
+msgstr ""
+
+msgid "Show battery percentage in panel"
+msgstr ""
+
+msgid "Show media card"
+msgstr ""
+
+msgid "Show volume and brightness sliders"
 msgstr ""

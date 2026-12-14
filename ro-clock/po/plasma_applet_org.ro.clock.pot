@@ -142,3 +142,45 @@ msgstr ""
 
 msgid "World clocks"
 msgstr ""
+
+msgid "Below the time"
+msgstr ""
+
+msgid "Beside the time"
+msgstr ""
+
+msgid "Bold text:"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "Calendar events:"
+msgstr ""
+
+msgid "Date format:"
+msgstr ""
+
+msgid "Date position:"
+msgstr ""
+
+msgid "ISO 8601"
+msgstr ""
+
+msgid "Local time"
+msgstr ""
+
+msgid "Long"
+msgstr ""
+
+msgid "Short"
+msgstr ""
+
+msgid "Show time zone name:"
+msgstr ""
+
+msgid "Show week numbers:"
+msgstr ""
+
+msgid "Switch time zone on scroll:"
+msgstr ""

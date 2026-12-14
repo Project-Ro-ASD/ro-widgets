@@ -78,7 +78,8 @@ msgstr "წავშალო „%1“? თავად აპლიკაცი
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "დააწკაპუნეთ აპლიკაციაზე მარჯვენა ღილაკით და აირჩიეთ „კატეგორიაში დამატება“."
+msgstr ""
+"დააწკაპუნეთ აპლიკაციაზე მარჯვენა ღილაკით და აირჩიეთ „კატეგორიაში დამატება“."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +110,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

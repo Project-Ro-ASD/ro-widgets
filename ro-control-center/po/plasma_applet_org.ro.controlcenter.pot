@@ -400,3 +400,18 @@ msgstr ""
 
 msgid "Password…"
 msgstr ""
+
+msgid "General Options"
+msgstr ""
+
+msgid "Quick Settings Tiles"
+msgstr ""
+
+msgid "Show battery percentage in panel"
+msgstr ""
+
+msgid "Show media card"
+msgstr ""
+
+msgid "Show volume and brightness sliders"
+msgstr ""

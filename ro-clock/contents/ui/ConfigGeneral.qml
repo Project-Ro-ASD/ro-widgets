@@ -10,6 +10,7 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 import org.kde.plasma.private.digitalclock as DigitalClock
+import org.kde.plasma.workspace.calendar as PlasmaCalendar
 
 KCM.SimpleKCM {
     id: root
@@ -19,9 +20,29 @@ KCM.SimpleKCM {
     property bool cfg_autoFontAndSize
     property string cfg_fontFamily
     property int cfg_fontSize
+    property bool cfg_boldText
     property bool cfg_showDate
+    property string cfg_dateFormat
+    property string cfg_datePosition
     property int cfg_firstDayOfWeek
+    property var cfg_enabledCalendarPlugins: []
+    property bool cfg_showWeekNumbers
+    property bool cfg_showTimezoneName
+    property bool cfg_scrollToSwitchTimezone
     property var cfg_worldClockZones: []
+
+    function setCalendarPluginEnabled(pluginId, enabled) {
+        const current = Array.from(root.cfg_enabledCalendarPlugins || []);
+        const index = current.indexOf(pluginId);
+        if (enabled && index === -1) {
+            current.push(pluginId);
+        } else if (!enabled && index !== -1) {
+            current.splice(index, 1);
+        } else {
+            return;
+        }
+        root.cfg_enabledCalendarPlugins = current;
+    }
 
     function addWorldClockZone(zoneId) {
         if (!zoneId) {
@@ -50,6 +71,12 @@ KCM.SimpleKCM {
         id: timeZoneProxy
         sourceModel: timeZoneModel
         filterString: zoneSearchField.text
+    }
+
+    // Takvim eklentileri listesi KDE takvimiyle aynı eklenti modelinden gelir.
+    PlasmaCalendar.EventPluginsManager {
+        id: calendarPluginsManager
+        enabledPlugins: root.cfg_enabledCalendarPlugins || []
     }
 
     Kirigami.FormLayout {
@@ -85,6 +112,34 @@ KCM.SimpleKCM {
             onToggled: root.cfg_showDate = checked
         }
 
+        QQC2.ComboBox {
+            id: dateFormatCombo
+            Kirigami.FormData.label: i18n("Date format:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: "short", text: i18n("Short") },
+                { value: "long", text: i18n("Long") },
+                { value: "iso", text: i18n("ISO 8601") }
+            ]
+            // Seçim model dolduktan sonra yapılır; bağlamayla yapılınca indexOfValue -1 dönüyordu.
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_dateFormat))
+            onActivated: root.cfg_dateFormat = currentValue
+        }
+
+        QQC2.ComboBox {
+            id: datePositionCombo
+            Kirigami.FormData.label: i18n("Date position:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: "below", text: i18n("Below the time") },
+                { value: "beside", text: i18n("Beside the time") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_datePosition))
+            onActivated: root.cfg_datePosition = currentValue
+        }
+
         Item {
             Kirigami.FormData.isSection: true
         }
@@ -112,8 +167,15 @@ KCM.SimpleKCM {
             onValueModified: root.cfg_fontSize = value
         }
 
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Bold text:")
+            checked: root.cfg_boldText
+            onToggled: root.cfg_boldText = checked
+        }
+
         Item {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Calendar")
         }
 
         QQC2.ComboBox {
@@ -136,9 +198,47 @@ KCM.SimpleKCM {
             onActivated: root.cfg_firstDayOfWeek = currentValue
         }
 
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show week numbers:")
+            checked: root.cfg_showWeekNumbers
+            onToggled: root.cfg_showWeekNumbers = checked
+        }
+
+        ColumnLayout {
+            Kirigami.FormData.label: i18n("Calendar events:")
+            Layout.fillWidth: true
+            spacing: Kirigami.Units.smallSpacing
+
+            Repeater {
+                model: calendarPluginsManager.model
+
+                delegate: QQC2.CheckBox {
+                    required property string pluginId
+                    required property string display
+
+                    Layout.fillWidth: true
+                    text: display
+                    checked: (root.cfg_enabledCalendarPlugins || []).indexOf(pluginId) !== -1
+                    onToggled: root.setCalendarPluginEnabled(pluginId, checked)
+                }
+            }
+        }
+
         Item {
             Kirigami.FormData.isSection: true
             Kirigami.FormData.label: i18n("World clocks")
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show time zone name:")
+            checked: root.cfg_showTimezoneName
+            onToggled: root.cfg_showTimezoneName = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Switch time zone on scroll:")
+            checked: root.cfg_scrollToSwitchTimezone
+            onToggled: root.cfg_scrollToSwitchTimezone = checked
         }
 
         ColumnLayout {

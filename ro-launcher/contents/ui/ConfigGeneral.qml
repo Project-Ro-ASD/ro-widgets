@@ -43,6 +43,8 @@ KCM.SimpleKCM {
     property alias cfg_showCustomCategories: showCustomCategoriesCheckbox.checked
     property alias cfg_showAddCategoryButton: showAddCategoryButtonCheckbox.checked
     property alias cfg_showRecentFiles: showRecentFilesCheckbox.checked
+    property int cfg_recentFilesLimit: recentFilesLimitSpinBox.value
+    property alias cfg_showUserHeader: showUserHeaderCheckbox.checked
 
     Kirigami.FormLayout {
         QQC2.Button {
@@ -99,8 +101,9 @@ KCM.SimpleKCM {
                     Accessible.description: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@info:whatsthis", "Choose an icon for Application Launcher")
                     onClicked: iconDialog.open()
                 }
+                QQC2.MenuSeparator { }
                 QQC2.MenuItem {
-                    text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@item:inmenu Reset icon to default", "Reset to default icon")
+                    text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@item:inmenu Reset icon to default", "Reset to default icon (Ro logo)")
                     icon.name: "edit-clear"
                     enabled: root.cfg_icon !== Tools.defaultIconName
                     onClicked: root.cfg_icon = Tools.defaultIconName
@@ -110,6 +113,31 @@ KCM.SimpleKCM {
                     icon.name: "delete"
                     enabled: root.cfg_icon !== "" && menuLabel.text && Plasmoid.formFactor !== PlasmaCore.Types.Vertical
                     onClicked: root.cfg_icon = ""
+                }
+                QQC2.MenuSeparator { }
+                QQC2.Label {
+                    text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@item:inmenu section header", "Preset icons:")
+                    font.bold: true
+                    padding: Kirigami.Units.smallSpacing
+                }
+                Repeater {
+                    model: [
+                        "ro-start",
+                        "start-here-kde",
+                        "plasma",
+                        "system-run",
+                        "applications-system",
+                        "preferences-system",
+                        "kde-logo",
+                        "view-grid-symbolic"
+                    ]
+                    delegate: QQC2.MenuItem {
+                        text: modelData
+                        icon.name: modelData
+                        checkable: true
+                        checked: root.cfg_icon === modelData
+                        onClicked: root.cfg_icon = modelData
+                    }
                 }
             }
         }
@@ -215,6 +243,22 @@ KCM.SimpleKCM {
         QQC2.CheckBox {
             id: showRecentFilesCheckbox
             text: i18n("Show recent files")
+        }
+
+        QQC2.SpinBox {
+            id: recentFilesLimitSpinBox
+            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@label:spinbox", "Recent files limit:")
+            value: Plasmoid.configuration.recentFilesLimit
+            from: 1
+            to: 20
+            stepSize: 1
+            enabled: showRecentFilesCheckbox.checked
+        }
+
+        QQC2.CheckBox {
+            id: showUserHeaderCheckbox
+            text: i18n("Show user name and avatar in header")
+            checked: Plasmoid.configuration.showUserHeader
         }
 
         QQC2.Button {

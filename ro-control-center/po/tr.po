@@ -405,3 +405,18 @@ msgstr "Bu aygıt kaldırılamadı."
 
 msgid "Password…"
 msgstr "Parola…"
+
+msgid "General Options"
+msgstr "Genel Seçenekler"
+
+msgid "Quick Settings Tiles"
+msgstr "Hızlı Ayar Kutucukları"
+
+msgid "Show battery percentage in panel"
+msgstr "Panelde pil yüzdesini göster"
+
+msgid "Show media card"
+msgstr "Medya kartını göster"
+
+msgid "Show volume and brightness sliders"
+msgstr "Ses ve parlaklık kaydırıcılarını göster"

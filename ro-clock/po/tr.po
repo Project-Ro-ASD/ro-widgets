@@ -147,3 +147,45 @@ msgstr "Dünya Saatleri"
 
 msgid "World clocks"
 msgstr "Dünya saatleri"
+
+msgid "Below the time"
+msgstr "Saatin altında"
+
+msgid "Beside the time"
+msgstr "Saatin yanında"
+
+msgid "Bold text:"
+msgstr "Kalın yazı:"
+
+msgid "Calendar"
+msgstr "Takvim"
+
+msgid "Calendar events:"
+msgstr "Takvim etkinlikleri:"
+
+msgid "Date format:"
+msgstr "Tarih biçimi:"
+
+msgid "Date position:"
+msgstr "Tarih yeri:"
+
+msgid "ISO 8601"
+msgstr "ISO 8601"
+
+msgid "Local time"
+msgstr "Yerel saat"
+
+msgid "Long"
+msgstr "Uzun"
+
+msgid "Short"
+msgstr "Kısa"
+
+msgid "Show time zone name:"
+msgstr "Saat dilimi adını göster:"
+
+msgid "Show week numbers:"
+msgstr "Hafta numaralarını göster:"
+
+msgid "Switch time zone on scroll:"
+msgstr "Fare tekerleğiyle saat dilimi değiştir:"

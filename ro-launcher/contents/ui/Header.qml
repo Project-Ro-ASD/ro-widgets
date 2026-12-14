@@ -34,6 +34,7 @@ Item {
 
     // Tema renkleri bu bileşenin bulunduğu yerden (popup) kalıtılsın diye yerel örnek
     readonly property Style st: styleItem
+    readonly property bool showUserHeader: Plasmoid.configuration.showUserHeader
     Style {
         id: styleItem
     }
@@ -90,6 +91,7 @@ Item {
         RowLayout {
             Layout.alignment: Qt.AlignVCenter
             spacing: 8
+            visible: root.showUserHeader
 
             Item {
                 id: userAvatarRect

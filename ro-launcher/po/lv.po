@@ -78,7 +78,9 @@ msgstr "Dzēst „%1“? Pašas lietotnes netiek izņemtas."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "Ar peles labo pogu noklikšķiniet uz lietotnes un izvēlieties „Pievienot kategorijai“."
+msgstr ""
+"Ar peles labo pogu noklikšķiniet uz lietotnes un izvēlieties „Pievienot "
+"kategorijai“."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +111,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""
