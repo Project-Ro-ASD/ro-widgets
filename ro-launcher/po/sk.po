@@ -78,7 +78,8 @@ msgstr "Vymazať „%1“? Samotné aplikácie sa neodstránia."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "Kliknite pravým tlačidlom na aplikáciu a vyberte „Pridať do kategórie“."
+msgstr ""
+"Kliknite pravým tlačidlom na aplikáciu a vyberte „Pridať do kategórie“."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +110,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

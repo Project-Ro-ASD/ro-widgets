@@ -78,7 +78,8 @@ msgstr "sina wile ala wile weka e \"%1\"? ilo li weka ala."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "o luka e ilo kepeken nena pi poka teje, o pali e \"o pana tawa kulupu\"."
+msgstr ""
+"o luka e ilo kepeken nena pi poka teje, o pali e \"o pana tawa kulupu\"."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +110,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

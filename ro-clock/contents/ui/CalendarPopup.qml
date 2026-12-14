@@ -35,8 +35,8 @@ Rectangle {
         if (root.dateFormat === "iso") {
             return Qt.locale().toString(root.shownDate, "yyyy-MM-dd");
         }
-        const short = Qt.locale().toString(root.shownDate, Locale.ShortFormat);
-        return short.length > 0 ? short : Qt.locale().toString(root.shownDate, "d MMM yyyy");
+        const shortDate = Qt.locale().toString(root.shownDate, Locale.ShortFormat);
+        return shortDate.length > 0 ? shortDate : Qt.locale().toString(root.shownDate, "d MMM yyyy");
     }
 
     readonly property date today: new Date(root.shownDate.getFullYear(), root.shownDate.getMonth(),

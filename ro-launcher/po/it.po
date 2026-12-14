@@ -78,7 +78,8 @@ msgstr "Eliminare «%1»? Le applicazioni stesse non vengono rimosse."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "Fai clic destro su un'applicazione e scegli «Aggiungi a una categoria»."
+msgstr ""
+"Fai clic destro su un'applicazione e scegli «Aggiungi a una categoria»."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +110,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

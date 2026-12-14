@@ -78,7 +78,8 @@ msgstr "¿Desaniciar «%1»? Les aplicaciones nun se desanicien."
 
 #: contents/ui/NormalPage.qml contents/ui/PlacesPage.qml
 msgid "Right-click an application and choose “Add to Category”."
-msgstr "Calca col botón derechu nuna aplicación y escueyi «Amestar a la categoría»."
+msgstr ""
+"Calca col botón derechu nuna aplicación y escueyi «Amestar a la categoría»."
 
 #: contents/ui/NormalPage.qml
 #, kde-format
@@ -109,4 +110,7 @@ msgid "Recent Files"
 msgstr ""
 
 msgid "Show recent files"
+msgstr ""
+
+msgid "Show user name and avatar in header"
 msgstr ""

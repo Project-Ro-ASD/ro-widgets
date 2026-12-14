@@ -110,3 +110,6 @@ msgstr ""
 
 msgid "Show recent files"
 msgstr ""
+
+msgid "Show user name and avatar in header"
+msgstr ""
