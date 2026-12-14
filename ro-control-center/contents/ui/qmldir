@@ -3,6 +3,7 @@ Style 1.0 Style.qml
 Backend 1.0 Backend.qml
 CompactRow 1.0 CompactRow.qml
 ConfigGeneral 1.0 ConfigGeneral.qml
+RoSharedConfig 1.0 RoSharedConfig.qml
 main 1.0 main.qml
 Tile 1.0 Tile.qml
 StatusGrid 1.0 StatusGrid.qml

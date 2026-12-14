@@ -27,6 +27,7 @@ QML_SOURCES
     PlacesPage.qml
     SectionView.qml
     VerticalStackView.qml
+    RoSharedConfig.qml
     main.qml
 RESOURCES
     main.xml

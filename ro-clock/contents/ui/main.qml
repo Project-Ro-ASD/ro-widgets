@@ -14,6 +14,19 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
+    // Ortak ayarlar ~/.config/rorc'tan okunur/yazılır (RoSharedConfig.qml).
+    RoSharedConfig {
+        group: "Clock"
+        keys: ({
+            use24hFormat: "int",
+            showSeconds: "bool",
+            showDate: "bool",
+            firstDayOfWeek: "int",
+            worldClockZones: "list"
+        })
+        configuration: Plasmoid.configuration
+    }
+
     // Saat metni bu tarihten üretilir; zamanlayıcı her dakika (saniye açıksa her saniye) tazeler.
     property date now: new Date()
 

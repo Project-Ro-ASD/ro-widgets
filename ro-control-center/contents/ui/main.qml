@@ -13,6 +13,15 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
+    // Ortak ayarlar ~/.config/rorc'tan okunur/yazılır (RoSharedConfig.qml).
+    RoSharedConfig {
+        group: "ControlCenter"
+        keys: ({
+            layout: "string"
+        })
+        configuration: Plasmoid.configuration
+    }
+
     // Popup'ın açık bölümü. Simge tıklamaları burayı, LayoutTray ise kendi bölümünü yazar.
     property string currentSection: ""
     // Popup simgeden açıldıysa kapanınca bölüm korunur.
