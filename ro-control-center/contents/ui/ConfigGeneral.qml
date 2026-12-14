@@ -23,6 +23,12 @@ KCM.SimpleKCM {
     property var cfg_tileOrderDefault
     property var cfg_tileHidden
     property var cfg_tileHiddenDefault
+    property bool cfg_showMediaCard
+    property bool cfg_showMediaCardDefault
+    property bool cfg_showSliders
+    property bool cfg_showSlidersDefault
+    property bool cfg_showBatteryPercentage
+    property bool cfg_showBatteryPercentageDefault
 
     function hasTrayItem(id) {
         return root.cfg_trayItems !== undefined && root.cfg_trayItems !== null
@@ -99,6 +105,65 @@ KCM.SimpleKCM {
             text: i18n("Clipboard")
             checked: root.hasTrayItem("pano")
             onClicked: root.setTrayItem("pano", checked)
+        }
+
+        Kirigami.FormData.isSection: true
+        Kirigami.FormData.label: i18n("Quick Settings Tiles")
+
+        // Kutucuk gizleme: TileCatalog'daki her kutucuk için bir onay kutusu.
+        Repeater {
+            model: [
+                { id: "wifi", label: i18n("Wi-Fi") },
+                { id: "bluetooth", label: i18n("Bluetooth") },
+                { id: "dnd", label: i18n("Do Not Disturb") },
+                { id: "gece", label: i18n("Night Light") },
+                { id: "tema", label: i18n("Dark Theme") },
+                { id: "klavye", label: i18n("Keyboard Layout") },
+                { id: "ucak", label: i18n("Airplane Mode") },
+                { id: "bildirim", label: i18n("Notifications") },
+                { id: "aygit", label: i18n("Disks & Devices") },
+                { id: "kdeconnect", label: i18n("KDE Connect") },
+                { id: "kasa", label: i18n("Vaults") },
+                { id: "ekranyap", label: i18n("Display Configuration") },
+                { id: "girdi", label: i18n("Input Method") }
+            ]
+            delegate: QQC2.CheckBox {
+                required property string modelData
+                text: modelData.label
+                checked: root.cfg_tileHidden === undefined || root.cfg_tileHidden === null
+                    || root.cfg_tileHidden.indexOf(modelData.id) === -1
+                onClicked: {
+                    const hidden = root.cfg_tileHidden ? Array.from(root.cfg_tileHidden) : [];
+                    const index = hidden.indexOf(modelData.id);
+                    if (checked && index !== -1) {
+                        hidden.splice(index, 1);
+                    } else if (!checked && index === -1) {
+                        hidden.push(modelData.id);
+                    }
+                    root.cfg_tileHidden = hidden;
+                }
+            }
+        }
+
+        Kirigami.FormData.isSection: true
+        Kirigami.FormData.label: i18n("General Options")
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show media card")
+            checked: root.cfg_showMediaCard
+            onClicked: root.cfg_showMediaCard = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show volume and brightness sliders")
+            checked: root.cfg_showSliders
+            onClicked: root.cfg_showSliders = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show battery percentage in panel")
+            checked: root.cfg_showBatteryPercentage
+            onClicked: root.cfg_showBatteryPercentage = checked
         }
     }
 }

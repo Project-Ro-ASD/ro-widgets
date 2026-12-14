@@ -18,5 +18,14 @@
     <entry name="tileHidden" type="StringList">
       <default></default>
     </entry>
+    <entry name="showMediaCard" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showSliders" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showBatteryPercentage" type="Bool">
+      <default>false</default>
+    </entry>
   </group>
 </kcfg>
