@@ -17,7 +17,12 @@ PlasmoidItem {
     RoSharedConfig {
         group: "ControlCenter"
         keys: ({
-            layout: "string"
+            layout: "string",
+            trayItems: "list",
+            tileHidden: "list",
+            showMediaCard: "bool",
+            showSliders: "bool",
+            showBatteryPercentage: "bool"
         })
         configuration: Plasmoid.configuration
     }

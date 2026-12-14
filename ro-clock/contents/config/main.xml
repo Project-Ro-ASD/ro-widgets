@@ -26,9 +26,29 @@
       <label>Font point size</label>
       <default>13</default>
     </entry>
+    <!-- Saat yazısı kalın çizilsin mi (KDE sayısal saatteki boldText). -->
+    <entry name="boldText" type="Bool">
+      <label>Use bold text for the clock</label>
+      <default>true</default>
+    </entry>
     <!-- Panelde saatin altında kısa tarih satırı gösterilsin mi. -->
     <entry name="showDate" type="Bool">
       <label>Show date under the time</label>
+      <default>false</default>
+    </entry>
+    <!-- Tarih biçimi: short = kısa yerel, long = tam, iso = yyyy-aa-gg. -->
+    <entry name="dateFormat" type="String">
+      <label>Date format: short, long or iso</label>
+      <default>short</default>
+    </entry>
+    <!-- Tarih saat yazısının altında mı yanında mı dursun (KDE sayısal saatteki dateDisplayFormat). -->
+    <entry name="datePosition" type="String">
+      <label>Date position: below or beside the time</label>
+      <default>below</default>
+    </entry>
+    <!-- Takvimde ISO hafta numaraları gösterilsin mi. -->
+    <entry name="showWeekNumbers" type="Bool">
+      <label>Show week numbers in the calendar</label>
       <default>false</default>
     </entry>
     <!-- Takvimin ilk günü: -1 = yerel ayar, 1..7 = Pazartesi..Pazar (Qt.DayOfWeek). -->
@@ -40,6 +60,16 @@
     <entry name="enabledCalendarPlugins" type="StringList">
       <label>Calendar event plugins</label>
       <default>holidaysevents,pimevents</default>
+    </entry>
+    <!-- Panelde seçili saat diliminin adı gösterilsin mi. -->
+    <entry name="showTimezoneName" type="Bool">
+      <label>Show the time zone name</label>
+      <default>false</default>
+    </entry>
+    <!-- Saatin üzerinde fare tekerleğiyle saat dilimi değiştirilebilsin mi. -->
+    <entry name="scrollToSwitchTimezone" type="Bool">
+      <label>Switch the time zone with the mouse wheel</label>
+      <default>false</default>
     </entry>
     <!-- Dünya saatleri kartında gösterilecek IANA saat dilimi kimlikleri. -->
     <entry name="worldClockZones" type="StringList">

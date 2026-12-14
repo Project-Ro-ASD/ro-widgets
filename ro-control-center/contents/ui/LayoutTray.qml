@@ -55,9 +55,11 @@ Item {
         if (!root.backend || !root.backend.hasBattery) {
             return ""
         }
-        const percent = root.backend.batteryPercent + "%"
+        const showPercent = Plasmoid.configuration.showBatteryPercentage
+        const percent = showPercent ? (root.backend.batteryPercent + "%") : ""
         if (root.backend.remainingMsec > 0) {
-            return percent + " · " + KCoreAddons.Format.formatDuration(root.backend.remainingMsec, KCoreAddons.FormatTypes.HideSeconds)
+            const time = KCoreAddons.Format.formatDuration(root.backend.remainingMsec, KCoreAddons.FormatTypes.HideSeconds)
+            return percent !== "" ? (percent + " · " + time) : time
         }
         return percent
     }
@@ -162,8 +164,10 @@ Item {
     readonly property real mediaCardSlot: 56 + RoTokens.spaceMd
     // Düzenleme kipinde klasik kart gizlenir; kartlar düzeninde HomeCards yüklü kalır.
     readonly property bool classicMediaCard: !root.editing && root.homeStyle === "classic"
+        && Plasmoid.configuration.showMediaCard
         && (root.backend ? root.backend.mediaAvailable : false)
     readonly property bool cardsMediaCard: root.homeStyle === "cards"
+        && Plasmoid.configuration.showMediaCard
         && (root.backend ? root.backend.mediaAvailable : false)
     // homeColumn içeriğine giren kart payı (düzenlemede HomeCards yer almaz).
     readonly property real mediaCardContentSlot: (root.classicMediaCard || (!root.editing && root.cardsMediaCard))
@@ -564,6 +568,7 @@ Item {
                     }
 
                     SliderRow {
+                        visible: Plasmoid.configuration.showSliders
                         Layout.fillWidth: true
                         iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
                         value: root.backend ? root.backend.volume : 0
@@ -581,7 +586,7 @@ Item {
                     }
 
                     SliderRow {
-                        visible: root.backend ? root.backend.brightnessAvailable : false
+                        visible: Plasmoid.configuration.showSliders && root.backend ? root.backend.brightnessAvailable : false
                         Layout.fillWidth: true
                         iconName: "display-brightness-symbolic"
                         value: root.backend ? root.backend.brightness : 0

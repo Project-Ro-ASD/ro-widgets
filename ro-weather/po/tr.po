@@ -115,6 +115,173 @@ msgstr "Hava durumunu görmek için bir konum seçin."
 msgid "Choose Location…"
 msgstr "Konum Seç…"
 
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Wind speed unit:"
+msgstr "Rüzgâr hızı birimi:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "km/h"
+msgstr "km/sa"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "m/s"
+msgstr "m/s"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "mph"
+msgstr "mph"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Beaufort"
+msgstr "Beaufort"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Pressure unit:"
+msgstr "Basınç birimi:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "hPa"
+msgstr "hPa"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "mmHg"
+msgstr "mmHg"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "inHg"
+msgstr "inHg"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Update interval:"
+msgstr "Güncelleme aralığı:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "15 minutes"
+msgstr "15 dakika"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "30 minutes"
+msgstr "30 dakika"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "60 minutes"
+msgstr "60 dakika"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Forecast days:"
+msgstr "Tahmin günü:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "3 days"
+msgstr "3 gün"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "5 days"
+msgstr "5 gün"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "7 days"
+msgstr "7 gün"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show temperature in the panel:"
+msgstr "Panelde sıcaklığı göster:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show humidity:"
+msgstr "Nemi göster:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show wind:"
+msgstr "Rüzgârı göster:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show pressure:"
+msgstr "Basıncı göster:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show visibility:"
+msgstr "Görüşü göster:"
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show sunrise and sunset:"
+msgstr "Gün doğumu ve batımını göster:"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label wind speed"
+msgid "%1 m/s"
+msgstr "%1 m/s"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label wind speed"
+msgid "%1 mph"
+msgstr "%1 mph"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label wind speed in Beaufort scale"
+msgid "%1 Bft"
+msgstr "%1 Bft"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label pressure in millimeters of mercury"
+msgid "%1 mmHg"
+msgstr "%1 mmHg"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label pressure in inches of mercury"
+msgid "%1 inHg"
+msgstr "%1 inHg"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label visibility distance"
+msgid "%1 km"
+msgstr "%1 km"
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label sunrise and sunset times"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+#: contents/ui/main.qml
+#, kde-format
+msgid "Visibility"
+msgstr "Görüş"
+
+#: contents/ui/main.qml
+#, kde-format
+msgid "Sun"
+msgstr "Güneş"
+
 #~ msgid "12-hour"
 #~ msgstr "12 saatlik biçim"
 

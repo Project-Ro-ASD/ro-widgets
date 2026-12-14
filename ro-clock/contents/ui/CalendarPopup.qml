@@ -21,6 +21,23 @@ Rectangle {
     property string timeFormatString: "HH:mm"
     property bool expanded: false
     property date selectedDate: new Date()
+    property string dateFormat: "short"
+    property string datePosition: "below"
+    property bool showWeekNumbers: false
+    property bool boldText: true
+    property string timeZoneName: ""
+
+    // Tarih biçimi KDE sayısal saatteki dateFormat anahtarıyla aynı anlamdadır.
+    readonly property string headerDate: {
+        if (root.dateFormat === "long") {
+            return Qt.locale().toString(root.shownDate, "d MMMM yyyy");
+        }
+        if (root.dateFormat === "iso") {
+            return Qt.locale().toString(root.shownDate, "yyyy-MM-dd");
+        }
+        const short = Qt.locale().toString(root.shownDate, Locale.ShortFormat);
+        return short.length > 0 ? short : Qt.locale().toString(root.shownDate, "d MMM yyyy");
+    }
 
     readonly property date today: new Date(root.shownDate.getFullYear(), root.shownDate.getMonth(),
         root.shownDate.getDate())
@@ -205,9 +222,11 @@ Rectangle {
                         elide: Text.ElideRight
                     }
 
+                    // "Altında" tarih konumunda tarih gün adının altında büyük yazıyla durur.
                     Text {
                         Layout.fillWidth: true
-                        text: Qt.locale().toString(root.shownDate, "d MMMM yyyy")
+                        visible: root.datePosition !== "beside"
+                        text: root.headerDate
                         color: root.headerTextColor
                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.3
                         font.weight: Font.DemiBold
@@ -215,12 +234,45 @@ Rectangle {
                     }
                 }
 
-                Text {
+                ColumnLayout {
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    text: root.timeText.length > 0 ? root.timeText : Qt.formatTime(root.shownDate, "HH:mm")
-                    color: root.headerTextColor
-                    font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2
-                    font.weight: Font.DemiBold
+                    spacing: 0
+
+                    RowLayout {
+                        Layout.alignment: Qt.AlignRight
+                        spacing: Kirigami.Units.smallSpacing
+
+                        // "Yanında" tarih konumunda tarih saatin yanında durur.
+                        Text {
+                            Layout.alignment: Qt.AlignVCenter
+                            visible: root.datePosition === "beside"
+                            text: root.headerDate
+                            color: root.headerTextColor
+                            opacity: 0.85
+                            font.pointSize: Math.max(Kirigami.Theme.smallFont.pointSize,
+                                Kirigami.Theme.defaultFont.pointSize * 0.9)
+                            elide: Text.ElideRight
+                        }
+
+                        Text {
+                            Layout.alignment: Qt.AlignVCenter
+                            text: root.timeText.length > 0 ? root.timeText : Qt.formatTime(root.shownDate, "HH:mm")
+                            color: root.headerTextColor
+                            font.pointSize: Kirigami.Theme.defaultFont.pointSize * 2
+                            font.weight: root.boldText ? Font.Bold : Font.Normal
+                        }
+                    }
+
+                    Text {
+                        Layout.alignment: Qt.AlignRight
+                        visible: root.timeZoneName.length > 0
+                        text: root.timeZoneName
+                        color: root.headerTextColor
+                        opacity: 0.75
+                        font.pointSize: Math.max(Kirigami.Theme.smallFont.pointSize,
+                            Kirigami.Theme.defaultFont.pointSize * 0.8)
+                        elide: Text.ElideRight
+                    }
                 }
             }
         }
@@ -269,6 +321,7 @@ Rectangle {
                 Layout.fillWidth: true
                 calendar: calendar
                 selectedDate: root.selectedDate
+                showWeekNumbers: root.showWeekNumbers
 
                 onDayClicked: (day) => {
                     root.selectedDate = root.dateOnly(day);
