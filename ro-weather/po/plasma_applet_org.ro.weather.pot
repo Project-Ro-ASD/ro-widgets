@@ -107,3 +107,170 @@ msgstr ""
 #, kde-format
 msgid "Choose Location…"
 msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Wind speed unit:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "km/h"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "m/s"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "mph"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Beaufort"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Pressure unit:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "hPa"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "mmHg"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "inHg"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Update interval:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "15 minutes"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "30 minutes"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "60 minutes"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Forecast days:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "3 days"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "5 days"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "7 days"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show temperature in the panel:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show humidity:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show wind:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show pressure:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show visibility:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show sunrise and sunset:"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label wind speed"
+msgid "%1 m/s"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label wind speed"
+msgid "%1 mph"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label wind speed in Beaufort scale"
+msgid "%1 Bft"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label pressure in millimeters of mercury"
+msgid "%1 mmHg"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label pressure in inches of mercury"
+msgid "%1 inHg"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label visibility distance"
+msgid "%1 km"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgctxt "@label sunrise and sunset times"
+msgid "%1 · %2"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgid "Visibility"
+msgstr ""
+
+#: contents/ui/main.qml
+#, kde-format
+msgid "Sun"
+msgstr ""
