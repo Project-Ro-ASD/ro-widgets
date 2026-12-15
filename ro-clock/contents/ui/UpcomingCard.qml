@@ -18,6 +18,9 @@ Rectangle {
     property date selectedDate: new Date()
     property date today: new Date()
 
+    // "Etkinlik ekle" yalnız takvim uygulaması (KOrganizer) kuruluyken gösterilir.
+    property bool canAddEvent: true
+
     signal addEventRequested()
 
     readonly property real padding: Kirigami.Units.gridUnit * 0.75
@@ -128,6 +131,7 @@ Rectangle {
             PC3.ToolButton {
                 text: i18n("+ Add event")
                 flat: true
+                visible: root.canAddEvent
                 onClicked: root.addEventRequested()
                 // Bağlantı gibi: vurgu renginde, kalın.
                 contentItem: PC3.Label {
