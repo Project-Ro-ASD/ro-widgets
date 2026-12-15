@@ -85,17 +85,33 @@ Rectangle {
         root.selectedDate = root.dateOnly(calendar.today);
     }
 
+    // KOrganizer Ro-ASD'de hazır gelmez (Ro-Store'dan kurulabilir). Kurulu değilse
+    // "etkinlik ekle" düğmesi gizlenir; popup her açıldığında yeniden bakılır.
+    readonly property string korganizerProbeCommand: "command -v korganizer"
+    property bool korganizerAvailable: false
+
+    function probeKorganizer() {
+        korganizerProbe.disconnectSource(root.korganizerProbeCommand);
+        korganizerProbe.connectSource(root.korganizerProbeCommand);
+    }
+
     function addEvent() {
-        executable.connectSource("korganizer");
+        if (root.korganizerAvailable) {
+            executable.connectSource("korganizer");
+        }
     }
 
     onExpandedChanged: {
         if (root.expanded) {
             root.resetToToday();
+            root.probeKorganizer();
         }
     }
 
-    Component.onCompleted: root.resetToToday()
+    Component.onCompleted: {
+        root.resetToToday();
+        root.probeKorganizer();
+    }
 
     PlasmaCalendar.EventPluginsManager {
         id: eventPluginsManager
@@ -166,6 +182,17 @@ Rectangle {
         today: root.shownDate
 
         Component.onCompleted: daysModel.setPluginsManager(eventPluginsManager)
+    }
+
+    Plasma5Support.DataSource {
+        id: korganizerProbe
+
+        engine: "executable"
+
+        onNewData: (source, data) => {
+            root.korganizerAvailable = Number(data["exit code"]) === 0;
+            korganizerProbe.disconnectSource(source);
+        }
     }
 
     Plasma5Support.DataSource {
@@ -334,6 +361,7 @@ Rectangle {
                 calendar: calendar
                 selectedDate: root.selectedDate
                 today: root.today
+                canAddEvent: root.korganizerAvailable
                 onAddEventRequested: root.addEvent()
             }
 
