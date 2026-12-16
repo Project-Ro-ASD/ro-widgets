@@ -10,10 +10,12 @@ import QtQuick
 // Ayarlarda tileOrder tüm kutucukların sırasını, tileHidden gizlenenleri tutar.
 QtObject {
     id: catalog
+    property var backend: null
 
     // Varsayılan sıra; section dolu olanlar yalnız sayfa açan durum kutucuklarıdır.
     readonly property var tiles: [
-        { id: "wifi", label: i18n("Wi-Fi"), icon: "network-wireless-symbolic" },
+        { id: "wifi", label: backend ? backend.networkTileLabel : i18n("Network"),
+          icon: backend ? backend.networkTileIcon : "network-offline-symbolic" },
         { id: "bluetooth", label: i18n("Bluetooth"), icon: "bluetooth-active-symbolic" },
         { id: "dnd", label: i18n("Do Not Disturb"), icon: "notifications-disabled-symbolic" },
         { id: "gece", label: i18n("Night Light"), icon: "night-light-symbolic" },

@@ -40,7 +40,7 @@ ColumnLayout {
         PC3.Label {
             Layout.fillWidth: true
             // Kabloyla bağlıyken sayfa yalnız Wi-Fi'yi anlatmaz.
-            text: root.backend && root.backend.wiredConnected ? i18n("Network") : i18n("Wi-Fi")
+            text: root.backend && root.backend.wirelessAvailable && !root.backend.wiredConnected ? i18n("Wi-Fi") : i18n("Network")
             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.15
             color: Kirigami.Theme.textColor
         }
@@ -62,9 +62,10 @@ ColumnLayout {
         }
 
         PC3.Switch {
+            visible: root.backend ? root.backend.wirelessAvailable : false
             checked: root.backend ? root.backend.wifiEnabled : false
             onToggled: {
-                if (root.backend) {
+                if (root.backend && root.backend.wirelessAvailable) {
                     root.backend.setWifiEnabled(checked)
                 }
             }
