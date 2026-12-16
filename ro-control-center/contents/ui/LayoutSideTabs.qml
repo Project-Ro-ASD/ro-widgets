@@ -26,7 +26,7 @@ Item {
     }
 
     readonly property var tabList: [
-        { id: "ag", icon: "network-wireless-symbolic", label: i18n("Network") },
+        { id: "ag", icon: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic", label: i18n("Network") },
         { id: "bluetooth", icon: "bluetooth-disabled-symbolic", label: i18n("Bluetooth") },
         { id: "ses", icon: "audio-volume-high-symbolic", label: i18n("Audio") },
         { id: "ekran", icon: "display-brightness-symbolic", label: i18n("Display") },

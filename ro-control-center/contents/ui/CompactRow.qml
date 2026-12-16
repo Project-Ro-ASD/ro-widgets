@@ -43,6 +43,7 @@ Item {
 
     TileCatalog {
         id: catalog
+        backend: root.backend
     }
 
     readonly property var configuredItems: {
@@ -94,7 +95,7 @@ Item {
             if (root.backend.wiredConnected) {
                 return "network-wired-activated-symbolic";
             }
-            if (root.backend.wifiEnabled) {
+            if (root.backend.wirelessAvailable && root.backend.wifiEnabled) {
                 if (!root.backend.networkConnected) {
                     return "network-offline-symbolic";
                 }
@@ -152,7 +153,7 @@ Item {
             if (root.backend.wifiSsid !== "") {
                 return root.backend.wifiSsid;
             }
-            if (!root.backend.wifiEnabled) {
+            if (root.backend.wirelessAvailable && !root.backend.wifiEnabled) {
                 return i18n("Wi-Fi") + " · " + i18n("Off");
             }
             return i18n("Not connected");

@@ -113,7 +113,7 @@ KCM.SimpleKCM {
         // Kutucuk gizleme: TileCatalog'daki her kutucuk için bir onay kutusu.
         Repeater {
             model: [
-                { id: "wifi", label: i18n("Wi-Fi") },
+                { id: "wifi", label: i18n("Network") },
                 { id: "bluetooth", label: i18n("Bluetooth") },
                 { id: "dnd", label: i18n("Do Not Disturb") },
                 { id: "gece", label: i18n("Night Light") },
@@ -128,7 +128,7 @@ KCM.SimpleKCM {
                 { id: "girdi", label: i18n("Input Method") }
             ]
             delegate: QQC2.CheckBox {
-                required property string modelData
+                required property var modelData
                 text: modelData.label
                 checked: root.cfg_tileHidden === undefined || root.cfg_tileHidden === null
                     || root.cfg_tileHidden.indexOf(modelData.id) === -1

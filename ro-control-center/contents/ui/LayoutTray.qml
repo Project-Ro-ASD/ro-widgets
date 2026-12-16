@@ -157,6 +157,7 @@ Item {
 
     TileCatalog {
         id: tileCatalog
+        backend: root.backend
     }
 
     // Medya kartı kaydırma alanının içinde durur; kart ve aralığı kadar pay kaydırma
@@ -186,17 +187,16 @@ Item {
         id: wifiTile
 
         Tile {
-            iconName: "network-wireless-symbolic"
-            label: i18n("Wi-Fi")
-            status: root.backend && root.backend.wifiEnabled
-                ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid
-                    : root.backend.wiredConnected ? i18n("Connected by cable") : i18n("On"))
-                : i18n("Off")
-            on: root.backend ? root.backend.wifiEnabled : false
+            iconName: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic"
+            label: root.backend ? root.backend.networkTileLabel : i18n("Network")
+            status: root.backend ? root.backend.networkTileStatus : ""
+            on: root.backend ? root.backend.networkTileActive : false
             hasDetails: true
             onClicked: {
-                if (root.backend) {
+                if (root.backend && root.backend.wirelessAvailable) {
                     root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                } else {
+                    detailsClicked()
                 }
             }
             onDetailsClicked: root.section = "ag"
@@ -478,7 +478,7 @@ Item {
                             Layout.fillWidth: true
                             active: root.editing
                             visible: active
-                            sourceComponent: TileEditor {}
+                            sourceComponent: TileEditor { backend: root.backend }
                         }
 
                         Loader {

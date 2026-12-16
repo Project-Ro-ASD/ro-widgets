@@ -29,7 +29,7 @@ Item {
 
     readonly property var tabList: [
         { id: "genel", icon: "view-grid-symbolic", label: i18n("General") },
-        { id: "ag", icon: "network-wireless-symbolic", label: i18n("Network") },
+        { id: "ag", icon: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic", label: i18n("Network") },
         { id: "bluetooth", icon: "bluetooth-disabled-symbolic", label: i18n("Bluetooth") },
         { id: "ses", icon: "audio-volume-high-symbolic", label: i18n("Audio") },
         { id: "ekran", icon: "display-brightness-symbolic", label: i18n("Display") },
@@ -166,17 +166,16 @@ Item {
                             Tile {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 52
-                                iconName: "network-wireless-symbolic"
-                                label: i18n("Wi-Fi")
-                                status: root.backend && root.backend.wifiEnabled
-                                    ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid
-                                        : root.backend.wiredConnected ? i18n("Connected by cable") : i18n("On"))
-                                    : i18n("Off")
-                                on: root.backend ? root.backend.wifiEnabled : false
+                                iconName: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic"
+                                label: root.backend ? root.backend.networkTileLabel : i18n("Network")
+                                status: root.backend ? root.backend.networkTileStatus : ""
+                                on: root.backend ? root.backend.networkTileActive : false
                                 hasDetails: true
                                 onClicked: {
-                                    if (root.backend) {
+                                    if (root.backend && root.backend.wirelessAvailable) {
                                         root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                                    } else {
+                                        detailsClicked()
                                     }
                                 }
                                 onDetailsClicked: root.currentTab = "ag"

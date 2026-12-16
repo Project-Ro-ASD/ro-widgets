@@ -142,6 +142,23 @@ Item {
         return 0;
     }
 
+    // NetworkManager kablosuz aygıt yokken de radyoyu açık bildirebilir.
+    readonly property string networkTileLabel: wirelessAvailable ? i18n("Wi-Fi")
+        : wiredAvailable ? i18nd("plasmanetworkmanagement-libs", "Ethernet") : i18n("Network")
+    readonly property string networkTileIcon: wirelessAvailable ? "network-wireless-symbolic"
+        : wiredConnected ? "network-wired-activated-symbolic"
+        : wiredAvailable ? "network-wired-disconnected-symbolic" : "network-offline-symbolic"
+    readonly property bool networkTileActive: wirelessAvailable ? wifiEnabled : wiredConnected
+    readonly property string networkTileStatus: {
+        if (!wirelessAvailable) {
+            return wiredConnected ? i18n("Connected") : i18n("Not connected");
+        }
+        if (!wifiEnabled) {
+            return i18n("Off");
+        }
+        return wifiSsid !== "" ? wifiSsid : wiredConnected ? i18n("Connected by cable") : i18n("On");
+    }
+
     function setWifiEnabled(enable) {
         handler.enableWireless(enable);
     }

@@ -298,17 +298,16 @@ ColumnLayout {
             spacing: 4
 
             ToggleRow {
-                iconName: "network-wireless-symbolic"
-                title: i18n("Wi-Fi")
-                statusText: root.backend && root.backend.wifiEnabled
-                    ? (root.backend.wifiSsid !== "" ? root.backend.wifiSsid
-                        : root.backend.wiredConnected ? i18n("Connected by cable") : i18n("On"))
-                    : i18n("Off")
-                active: root.backend ? root.backend.wifiEnabled : false
+                iconName: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic"
+                title: root.backend ? root.backend.networkTileLabel : i18n("Network")
+                statusText: root.backend ? root.backend.networkTileStatus : ""
+                active: root.backend ? root.backend.networkTileActive : false
                 hasDetails: true
                 onClicked: {
-                    if (root.backend) {
+                    if (root.backend && root.backend.wirelessAvailable) {
                         root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                    } else {
+                        detailsClicked()
                     }
                 }
                 onDetailsClicked: root.sectionRequested("ag")

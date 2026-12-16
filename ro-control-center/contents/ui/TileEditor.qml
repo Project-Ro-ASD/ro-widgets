@@ -16,6 +16,7 @@ import org.kde.plasma.plasmoid
 // "–" ile gizlenir (tileOrder, tileHidden). Gizliler "+" ile geri eklenir; değişiklik hemen yazılır.
 ColumnLayout {
     id: editor
+    property var backend
 
     spacing: RoTokens.spaceMd
 
@@ -25,6 +26,7 @@ ColumnLayout {
 
     TileCatalog {
         id: catalog
+        backend: editor.backend
     }
 
     readonly property real tileHeight: 52
@@ -37,7 +39,7 @@ ColumnLayout {
 
     // Paneldeki simgeler (CompactRow ile aynı kimlikler)
     readonly property var panelIcons: [
-        { id: "ag", label: i18n("Network"), icon: "network-wireless-symbolic" },
+        { id: "ag", label: i18n("Network"), icon: editor.backend ? editor.backend.networkTileIcon : "network-offline-symbolic" },
         { id: "bluetooth", label: i18n("Bluetooth"), icon: "bluetooth-active-symbolic" },
         { id: "ses", label: i18n("Volume"), icon: "audio-volume-high-symbolic" },
         { id: "ekran", label: i18n("Brightness"), icon: "brightness-high-symbolic" },
