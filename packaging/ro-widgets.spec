@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.8.1}
+Version:        %{?ro_version}%{!?ro_version:0.8.2}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,13 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Wed Dec 16 2026 Project Ro-ASD - 0.8.2-1
+- Ro Launcher: rapid panel config writes no longer stop the service-menu
+  watcher (start-limit-hit)
+- Ro Control Center: shows the Ethernet state when there is no wireless device
+- Ro Control Center: the Bluetooth page header stays at the top when there is
+  no Bluetooth adapter
+
 * Wed Dec 16 2026 Project Ro-ASD - 0.8.1-1
 - Ro Launcher: default favorites no longer list apps removed from the image
 - Ro Clock: "Add event" is hidden when KOrganizer is not installed
