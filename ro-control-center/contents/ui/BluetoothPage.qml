@@ -29,6 +29,7 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
+        Layout.alignment: Qt.AlignTop
 
         Loader {
             active: root.headerLeading !== null
@@ -74,6 +75,7 @@ ColumnLayout {
     PC3.Label {
         visible: !(root.backend && root.backend.bluetoothAvailable)
         Layout.fillWidth: true
+        Layout.alignment: Qt.AlignTop
         text: i18n("No Bluetooth adapter")
         color: st.textMuted
         font.pointSize: st.fontSmall
@@ -228,5 +230,12 @@ ColumnLayout {
                 root.backend.requestClose();
             }
         }
+    }
+
+    // Adaptör yokken boşta kalan yüksekliği bu dolgu alır; başlık ve mesaj üstte kalır.
+    Item {
+        visible: !(root.backend && root.backend.bluetoothAvailable)
+        Layout.fillWidth: true
+        Layout.fillHeight: true
     }
 }
