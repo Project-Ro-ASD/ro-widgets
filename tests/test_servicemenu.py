@@ -232,5 +232,62 @@ class SyncLaterTest(ServicemenuTest):
         ex.assert_called_once_with(0)
 
 
+class SystemdUnitsTest(unittest.TestCase):
+    """Path ve service birimleri yerleşim yollarını korur, hızlı yazışmaları tek sync'te birleştirir."""
+
+    def setUp(self):
+        self.systemd = REPO_ROOT / "ro-launcher" / "systemd"
+        self.service = (self.systemd / "ro-launcher-servicemenu.service").read_text(encoding="utf-8")
+        self.path = (self.systemd / "ro-launcher-servicemenu.path").read_text(encoding="utf-8")
+
+    @staticmethod
+    def satirlar(text):
+        return [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+
+    def test_sync_oncesi_bekleme_ve_yollar_korunur(self):
+        lines = self.satirlar(self.service)
+        self.assertIn("Type=oneshot", lines)
+        pre = next((line for line in lines if line.startswith("ExecStartPre=")), None)
+        self.assertIsNotNone(pre)
+        komut = pre.split("=", 1)[1].split()
+        self.assertTrue(komut[0].endswith("/sleep"), komut)
+        self.assertGreaterEqual(float(komut[1]), 2.1)
+        start = "ExecStart=/usr/libexec/ro-widgets/ro-launcher-servicemenu sync"
+        self.assertIn(start, lines)
+        # Bekleme sync'ten önce gelmeli; son durum sync çalışırken okunur.
+        self.assertLess(lines.index(pre), lines.index(start))
+        self.assertIn("WantedBy=default.target", lines)
+        # Varsayılan başlatma sınırları değiştirilmemeli.
+        self.assertFalse(any(line.startswith("StartLimit") for line in lines))
+
+    def test_path_birimi_ayni_dosyayi_ve_birimi_izler(self):
+        lines = self.satirlar(self.path)
+        self.assertIn("PathChanged=%E/plasma-org.kde.plasma.desktop-appletsrc", lines)
+        self.assertIn("Unit=ro-launcher-servicemenu.service", lines)
+        self.assertIn("WantedBy=default.target", lines)
+
+    def test_sync_yollari_paketleme_ile_ayni(self):
+        spec = (REPO_ROOT / "packaging" / "ro-widgets.spec").read_text(encoding="utf-8")
+        self.assertIn("ro-launcher/systemd/ro-launcher-servicemenu.service", spec)
+        self.assertIn("ro-launcher/systemd/ro-launcher-servicemenu.path", spec)
+        self.assertIn("/usr/libexec/ro-widgets/ro-launcher-servicemenu sync", self.service)
+
+
+class RapidWriteTest(ServicemenuTest):
+    def test_sync_art_arda_yazilan_son_durumu_okur(self):
+        self.make_template()
+        for metin in (
+            "[Containments][2][Applets][3]\nplugin=org.ro.launcher\n",
+            "[Containments][1]\nplugin=org.kde.plasma.desktop\n",
+            "[Containments][2][Applets][3]\nplugin=org.ro.launcher\n",
+        ):
+            self.write_appletsrc(metin)
+        self.assertEqual(self.sm.sync(), 0)
+        self.assertTrue(self.target.is_file())
+        self.write_appletsrc("[Containments][1]\nplugin=org.kde.plasma.desktop\n")
+        self.assertEqual(self.sm.sync(), 0)
+        self.assertFalse(self.target.exists())
+
+
 if __name__ == "__main__":
     unittest.main()

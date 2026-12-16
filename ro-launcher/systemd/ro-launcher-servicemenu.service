@@ -5,6 +5,9 @@ Description=Ro Launcher: show the "add to launcher" file menu entries only while
 
 [Service]
 Type=oneshot
+# Plasma ayar dosyasını art arda yazar; sync başlamadan önce kısa bir bekleme, hızlı değişikliklerin
+# tek çalıştırmada birleşmesini ve son durumun okunmasını sağlar. Varsayılan başlatma sınırları korunur.
+ExecStartPre=/usr/bin/sleep 2.1
 ExecStart=/usr/libexec/ro-widgets/ro-launcher-servicemenu sync
 
 [Install]
