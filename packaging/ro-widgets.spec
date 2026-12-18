@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.8.2}
+Version:        %{?ro_version}%{!?ro_version:0.8.3}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,14 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Fri Dec 18 2026 Project Ro-ASD - 0.8.3-1
+- Ro Weather: data from Open-Meteo; the Plasma 6.8 weather engine has no
+  providers left, so the widget stayed on a spinner (#89). Old BBC locations
+  are converted once; error text and Retry instead of an endless spinner
+- Ro Weather: Open-Meteo attribution line; city search in its settings
+- Ro Control Center: idle timers only run while needed
+- RoTokens: secondary colour read on theme change instead of every 3 s
+
 * Wed Dec 16 2026 Project Ro-ASD - 0.8.2-1
 - Ro Launcher: rapid panel config writes no longer stop the service-menu
   watcher (start-limit-hit)
