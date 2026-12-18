@@ -22,4 +22,12 @@ if ! printf '%s\n' "$OUTPUT" | grep -q 'WEATHER OK'; then
   exit 1
 fi
 
+# Aynı özelliğe iki kez değer verme widget'ın hiç yüklenmemesine yol açar ('data' varsayılan özellik, sayılmaz).
+LINT="$(podman run --rm --timeout 60 -v "$REPO:/r:z" localhost/ro-qmltest:2 sh -c 'for f in /r/ro-weather/contents/ui/*.qml; do /usr/lib64/qt6/bin/qmllint --max-warnings -1 "$f"; done' 2>&1)"
+if printf '%s\n' "$LINT" | grep 'duplicate-property-binding' | grep -v "property 'data'" | grep -q 'Duplicate binding'; then
+  printf '%s\n' "$LINT" | grep 'Duplicate binding' | grep -v "property 'data'" >&2
+  echo "try-weather: aynı özelliğe iki kez değer veriliyor" >&2
+  exit 1
+fi
+
 exit 0
