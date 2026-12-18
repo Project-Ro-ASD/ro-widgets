@@ -224,7 +224,11 @@ Item {
     property double _dndTick: Date.now()
     Timer {
         interval: 30000
-        running: true
+        running: {
+            _dndTick;
+            const until = notificationSettings.notificationsInhibitedUntil;
+            return Boolean(until) && !isNaN(until.getTime()) && Date.now() < until.getTime();
+        }
         repeat: true
         onTriggered: backend._dndTick = Date.now()
     }
