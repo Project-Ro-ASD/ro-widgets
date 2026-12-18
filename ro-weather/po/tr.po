@@ -282,6 +282,126 @@ msgstr "Görüş"
 msgid "Sun"
 msgstr "Güneş"
 
+#: contents/ui/main.qml
+msgid "Could not load weather data."
+msgstr "Hava durumu verisi yüklenemedi."
+
+#: contents/ui/main.qml
+msgid "Retry"
+msgstr "Yeniden dene"
+
+#: contents/ui/main.qml
+msgid "Weather data by Open-Meteo.com"
+msgstr "Hava durumu verileri Open-Meteo.com tarafından sağlanır"
+
+#: contents/ui/main.qml
+msgid "Clear sky"
+msgstr "Açık"
+
+#: contents/ui/main.qml
+msgid "Mainly clear"
+msgstr "Çoğunlukla açık"
+
+#: contents/ui/main.qml
+msgid "Partly cloudy"
+msgstr "Parçalı bulutlu"
+
+#: contents/ui/main.qml
+msgid "Overcast"
+msgstr "Kapalı"
+
+#: contents/ui/main.qml
+msgid "Fog"
+msgstr "Sis"
+
+#: contents/ui/main.qml
+msgid "Depositing rime fog"
+msgstr "Kırağılı sis"
+
+#: contents/ui/main.qml
+msgid "Light drizzle"
+msgstr "Hafif çisenti"
+
+#: contents/ui/main.qml
+msgid "Moderate drizzle"
+msgstr "Orta çisenti"
+
+#: contents/ui/main.qml
+msgid "Dense drizzle"
+msgstr "Yoğun çisenti"
+
+#: contents/ui/main.qml
+msgid "Freezing drizzle"
+msgstr "Dondurucu çisenti"
+
+#: contents/ui/main.qml
+msgid "Slight rain"
+msgstr "Hafif yağmur"
+
+#: contents/ui/main.qml
+msgid "Moderate rain"
+msgstr "Orta yağmur"
+
+#: contents/ui/main.qml
+msgid "Heavy rain"
+msgstr "Şiddetli yağmur"
+
+#: contents/ui/main.qml
+msgid "Freezing rain"
+msgstr "Dondurucu yağmur"
+
+#: contents/ui/main.qml
+msgid "Slight snow"
+msgstr "Hafif kar"
+
+#: contents/ui/main.qml
+msgid "Moderate snow"
+msgstr "Orta kar"
+
+#: contents/ui/main.qml
+msgid "Heavy snow"
+msgstr "Yoğun kar"
+
+#: contents/ui/main.qml
+msgid "Snow grains"
+msgstr "Kar taneleri"
+
+#: contents/ui/main.qml
+msgid "Slight rain showers"
+msgstr "Hafif yağmur sağanağı"
+
+#: contents/ui/main.qml
+msgid "Moderate rain showers"
+msgstr "Orta yağmur sağanağı"
+
+#: contents/ui/main.qml
+msgid "Violent rain showers"
+msgstr "Şiddetli yağmur sağanağı"
+
+#: contents/ui/main.qml
+msgid "Slight snow showers"
+msgstr "Hafif kar sağanağı"
+
+#: contents/ui/main.qml
+msgid "Heavy snow showers"
+msgstr "Yoğun kar sağanağı"
+
+#: contents/ui/main.qml
+msgid "Thunderstorm"
+msgstr "Gök gürültülü fırtına"
+
+#: contents/ui/main.qml
+msgid "Thunderstorm with slight hail"
+msgstr "Hafif dolulu gök gürültülü fırtına"
+
+#: contents/ui/main.qml
+msgid "Thunderstorm with heavy hail"
+msgstr "Şiddetli dolulu gök gürültülü fırtına"
+
+#: contents/ui/main.qml
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
 #~ msgid "12-hour"
 #~ msgstr "12 saatlik biçim"
 

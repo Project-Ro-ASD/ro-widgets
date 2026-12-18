@@ -274,3 +274,123 @@ msgstr ""
 #, kde-format
 msgid "Sun"
 msgstr ""
+
+#: contents/ui/main.qml
+msgid "Could not load weather data."
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Retry"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Weather data by Open-Meteo.com"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Clear sky"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Mainly clear"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Partly cloudy"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Overcast"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Fog"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Depositing rime fog"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Light drizzle"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Moderate drizzle"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Dense drizzle"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Freezing drizzle"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Slight rain"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Moderate rain"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Heavy rain"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Freezing rain"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Slight snow"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Moderate snow"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Heavy snow"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Snow grains"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Slight rain showers"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Moderate rain showers"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Violent rain showers"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Slight snow showers"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Heavy snow showers"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Thunderstorm"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Thunderstorm with slight hail"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Thunderstorm with heavy hail"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Unknown"
+msgstr ""

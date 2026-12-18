@@ -9,14 +9,16 @@ import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PC3
-import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+
+import "openmeteo.js" as OpenMeteo
 
 PlasmoidItem {
     id: root
 
     // Ortak ayarlar ~/.config/rorc'tan okunur/yazılır (RoSharedConfig.qml).
     RoSharedConfig {
+        id: sharedConfig
         group: "Weather"
         keys: ({
             source: "string",
@@ -35,49 +37,70 @@ PlasmoidItem {
         configuration: Plasmoid.configuration
     }
 
-    // Kaynak "bbcukmet|weather|<yer>|<kimlik>"; ayar sayfasında aranıp seçilir.
+    // Kaynak "openmeteo|<enlem>|<boylam>|<görünen ad>"; eski "bbcukmet|..." bir kez taşınır.
     readonly property string source: Plasmoid.configuration.source
-    readonly property bool configured: source.length > 0
+    readonly property var parsedSource: OpenMeteo.parseSource(source)
+    readonly property bool isLegacySource: OpenMeteo.isLegacySource(source)
+    property bool legacyMissing: false
+    readonly property bool configured: parsedSource !== null || (isLegacySource && !legacyMissing)
+
     property var data: ({})
-    readonly property bool loaded: data["Temperature"] !== undefined
+    property string error: ""
+    property bool loading: false
+    property var request: null
+    readonly property bool loaded: data["temperature"] !== undefined
 
     // Desteklenmeyen bir ayar değeri gelirse güvenli varsayılana düşülür.
     readonly property int windSpeedUnit: [0, 1, 2, 3].indexOf(Plasmoid.configuration.windSpeedUnit) >= 0 ? Plasmoid.configuration.windSpeedUnit : 0
     readonly property int pressureUnit: [0, 1, 2].indexOf(Plasmoid.configuration.pressureUnit) >= 0 ? Plasmoid.configuration.pressureUnit : 0
     readonly property int updateIntervalMinutes: [15, 30, 60].indexOf(Plasmoid.configuration.updateInterval) >= 0 ? Plasmoid.configuration.updateInterval : 30
     readonly property int forecastDayCount: [3, 5, 7].indexOf(Plasmoid.configuration.forecastDays) >= 0 ? Plasmoid.configuration.forecastDays : 5
+    readonly property int refreshIntervalMs: Math.max(15, updateIntervalMinutes) * 60 * 1000
     // Tahmin günü sayısına göre kart yüksekliği: dört gün taban, her fazladan gün iki birim.
     readonly property real cardHeight: Kirigami.Units.gridUnit * (17 + Math.max(0, forecastDayCount - 4) * 2)
 
-    // KDE hava durumu motoru sıcaklığı santigrat verir; Fahrenheit seçiliyse çevrilir.
+    function localeLanguage() {
+        return String(Qt.locale().name || "en").split(/[_-]/)[0];
+    }
+
+    // Open-Meteo sıcaklığı santigrat verir; Fahrenheit seçiliyse çevrilir.
     function temperature(value) {
         if (value === undefined || value === null || value === "") {
             return "";
         }
-        const c = Number(value);
-        if (isNaN(c)) {
+        const t = OpenMeteo.temperatureValue(value, Plasmoid.configuration.temperatureUnit === 1 ? 1 : 0);
+        if (isNaN(t)) {
             return "";
         }
-        const t = Plasmoid.configuration.temperatureUnit === 1 ? c * 9 / 5 + 32 : c;
         return i18nc("@label temperature with degree sign", "%1°", Math.round(t));
     }
 
-    // "Gün|simge|açıklama|en yüksek|en düşük|yağış" biçimindeki günlük tahmini çözer.
-    function forecastDay(index) {
-        const parts = String(data["Short Forecast Day " + index] || "").split("|");
-        return parts.length >= 5
-            ? { day: parts[0], icon: parts[1], text: parts[2], high: parts[3], low: parts[4] }
-            : null;
+    function dayName(date) {
+        const parsed = new Date(String(date) + "T12:00:00");
+        return isNaN(parsed.getTime()) ? String(date) : Qt.formatDate(parsed, "ddd");
     }
 
-    // Motor koşulları İngilizce verir; KDE bunları plasma_engine_weather kataloğunda küçük harfli anahtarlarla çevirir.
-    function conditionLabel(text) {
-        if (!text) {
+    // Günlük tahmin: gün adı, simge, açıklama, en yüksek, en düşük.
+    function forecastDay(index) {
+        const days = root.data["daily"] || [];
+        const item = days[index];
+        if (!item) {
+            return null;
+        }
+        return {
+            day: dayName(item.date),
+            icon: OpenMeteo.iconFor(item.weatherCode, true),
+            text: conditionLabel(item.weatherCode),
+            high: item.high,
+            low: item.low
+        };
+    }
+
+    function conditionLabel(code) {
+        if (code === undefined || code === null) {
             return "";
         }
-        const key = String(text).toLowerCase();
-        const translated = i18ndc("plasma_engine_weather", "weather condition", key);
-        return translated === key ? text : translated.charAt(0).toLocaleUpperCase() + translated.slice(1);
+        return i18n(OpenMeteo.conditionText(code));
     }
 
     readonly property var today: forecastDay(0)
@@ -90,82 +113,60 @@ PlasmoidItem {
         return Number(value);
     }
 
-    // Beaufort ölçeği: m/s cinsinden rüzgâr hızı 0-12 kuvvetine çevrilir.
-    function beaufort(metersPerSecond) {
-        const limits = [0.3, 1.6, 3.4, 5.5, 8, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
-        for (let i = 0; i < limits.length; ++i) {
-            if (metersPerSecond < limits[i]) {
-                return i;
-            }
-        }
-        return 12;
-    }
-
-    // Rüzgâr önce m/s'ye, sonra seçilen birime çevrilir (KUnitConversion: 9000 m/s, 9001 km/s, 9002 mil/s, 9004 knot).
+    // Rüzgâr km/sa olarak gelir; seçilen birime çevrilir (0 km/sa, 1 m/s, 2 mph, 3 Beaufort).
     function windText() {
-        const speed = numberOf(data["Wind Speed"]);
+        const speed = numberOf(data["windSpeed"]);
         if (isNaN(speed)) {
             return "";
         }
-        const toMetersPerSecond = { 9000: 1, 9001: 1 / 3.6, 9002: 0.44704, 9004: 0.514444 }[Number(data["Wind Speed Unit"])];
-        if (toMetersPerSecond === undefined) {
-            return "";
-        }
-        const mps = speed * toMetersPerSecond;
         if (windSpeedUnit === 1) {
-            return i18nc("@label wind speed", "%1 m/s", Math.round(mps * 10) / 10);
+            return i18nc("@label wind speed", "%1 m/s", Math.round(OpenMeteo.windSpeedValue(speed, 1) * 10) / 10);
         }
         if (windSpeedUnit === 2) {
-            return i18nc("@label wind speed", "%1 mph", Math.round(mps * 2.236936));
+            return i18nc("@label wind speed", "%1 mph", Math.round(OpenMeteo.windSpeedValue(speed, 2)));
         }
         if (windSpeedUnit === 3) {
-            return i18nc("@label wind speed in Beaufort scale", "%1 Bft", beaufort(mps));
+            return i18nc("@label wind speed in Beaufort scale", "%1 Bft", OpenMeteo.windSpeedValue(speed, 3));
         }
-        return i18nc("@label wind speed", "%1 km/h", Math.round(mps * 3.6));
+        return i18nc("@label wind speed", "%1 km/h", Math.round(speed));
     }
 
-    // Motor basıncı hPa/mbar verir (1 mbar = 1 hPa); seçilen birime çevrilir.
+    // Basınç hPa verilir; seçilen birime çevrilir.
     function pressureText() {
-        const pressure = numberOf(data["Pressure"]);
+        const pressure = numberOf(data["pressure"]);
         if (isNaN(pressure)) {
             return "";
         }
         if (pressureUnit === 1) {
-            return i18nc("@label pressure in millimeters of mercury", "%1 mmHg", (pressure * 0.750061683).toFixed(1));
+            return i18nc("@label pressure in millimeters of mercury", "%1 mmHg", OpenMeteo.pressureValue(pressure, 1).toFixed(1));
         }
         if (pressureUnit === 2) {
-            return i18nc("@label pressure in inches of mercury", "%1 inHg", (pressure * 0.0295299875).toFixed(2));
+            return i18nc("@label pressure in inches of mercury", "%1 inHg", OpenMeteo.pressureValue(pressure, 2).toFixed(2));
         }
         return i18nc("@label pressure in hectopascal", "%1 hPa", Math.round(pressure));
     }
 
-    // bbcukmet görüşü "Çok iyi" gibi bir yazı olarak verir; sayıysa km kabul edilir.
     function visibilityText() {
-        const raw = data["Visibility"];
-        if (raw === undefined || raw === null || raw === "") {
-            return "";
-        }
-        const visibility = numberOf(raw);
+        const visibility = numberOf(data["visibility"]);
         if (isNaN(visibility)) {
-            return String(raw);
+            return "";
         }
         return i18nc("@label visibility distance", "%1 km", Math.round(visibility * 10) / 10);
     }
 
-    // Sağlayıcı gün doğumu/batımı veriyorsa tek kartta gösterilir; bbcukmet bu bilgiyi vermez.
     function sunTimesText() {
-        const sunrise = String(data["Sunrise"] || "");
-        const sunset = String(data["Sunset"] || "");
+        const sunrise = String(data["sunrise"] || "");
+        const sunset = String(data["sunset"] || "");
         if (sunrise !== "" && sunset !== "") {
             return i18nc("@label sunrise and sunset times", "%1 · %2", sunrise, sunset);
         }
         return sunrise !== "" ? sunrise : sunset;
     }
 
-    // Detay kutuları: yalnız açık ayarlar ve motorun verdiği değerler gösterilir.
+    // Detay kutuları: yalnız açık ayarlar ve verinin verdiği değerler gösterilir.
     readonly property var details: {
         const list = [];
-        const humidity = numberOf(data["Humidity"]);
+        const humidity = numberOf(data["humidity"]);
         if (Plasmoid.configuration.showHumidity && !isNaN(humidity)) {
             list.push({ label: i18n("Humidity"), value: i18nc("@label humidity percent", "%1%", Math.round(humidity)) });
         }
@@ -188,7 +189,7 @@ PlasmoidItem {
         return list;
     }
 
-    // Bugünün en yüksek/en düşüğü; akşam motor en yükseği vermeyebilir, o zaman yalnız olan yazılır.
+    // Bugünün en yüksek/en düşüğü.
     readonly property string todayRange: {
         const high = today ? temperature(today.high) : "";
         const low = today ? temperature(today.low) : "";
@@ -204,7 +205,9 @@ PlasmoidItem {
     // Tahmindeki günler (ayardaki sayı kadar) ve hepsinin ortak en düşük/en yüksek değeri.
     readonly property var forecastDays: {
         const list = [];
-        for (let i = 1; i <= forecastDayCount; ++i) {
+        const days = data["daily"] || [];
+        const count = Math.min(forecastDayCount, days.length);
+        for (let i = 0; i < count; ++i) {
             const day = forecastDay(i);
             if (day) {
                 list.push(day);
@@ -214,33 +217,178 @@ PlasmoidItem {
     }
     readonly property real forecastMin: Math.min.apply(null, forecastDays.map(d => numberOf(d.low)).filter(v => !isNaN(v)).concat([Infinity]))
     readonly property real forecastMax: Math.max.apply(null, forecastDays.map(d => numberOf(d.high)).filter(v => !isNaN(v)).concat([-Infinity]))
-    // Gözlem simgesi yoksa motor "weather-none-available" verir; o zaman bugünün tahmini kullanılır.
     readonly property string conditionIcon: {
-        const icon = data["Condition Icon"] || "";
-        return (icon === "" || icon === "weather-none-available") && today ? today.icon : (icon || "weather-none-available");
+        if (data["weatherCode"] !== undefined && data["weatherCode"] !== null) {
+            return OpenMeteo.iconFor(data["weatherCode"], data["isDay"]);
+        }
+        return today ? today.icon : "weather-none-available";
     }
-    readonly property string conditionText: conditionLabel(data["Current Conditions"] || (today ? today.text : ""))
-    readonly property string placeName: String(data["Place"] || "").split(",")[0]
+    readonly property string conditionText: {
+        if (data["weatherCode"] !== undefined && data["weatherCode"] !== null) {
+            return conditionLabel(data["weatherCode"]);
+        }
+        return today ? today.text : "";
+    }
+    readonly property string placeName: {
+        if (root.parsedSource) {
+            return String(root.parsedSource.name).split(",")[0].trim();
+        }
+        if (root.isLegacySource) {
+            return OpenMeteo.legacyPlaceName(root.source).split(",")[0].trim();
+        }
+        return "";
+    }
 
     Plasmoid.icon: root.loaded ? root.conditionIcon : "weather-none-available"
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     toolTipMainText: root.placeName
-    toolTipSubText: root.loaded ? root.temperature(data["Temperature"]) + " " + root.conditionText : ""
+    toolTipSubText: root.loaded ? root.temperature(data["temperature"]) + " " + root.conditionText : ""
 
-    P5Support.DataSource {
-        id: weatherSource
-        engine: "weather"
-        // Motor kendi önbelleğini tutar; yenileme aralığı ayardan gelir (15/30/60 dakika).
-        interval: root.updateIntervalMinutes * 60 * 1000
-        connectedSources: root.configured ? [root.source] : []
-        onNewData: (sourceName, newData) => {
-            if (sourceName === root.source) {
-                root.data = newData;
+    function abortRequest() {
+        const pending = root.request;
+        root.request = null;
+        if (pending) {
+            try {
+                pending.abort();
+            } catch (e) {
             }
+        }
+        root.loading = false;
+    }
+
+    function fetchForecast() {
+        const place = root.parsedSource;
+        if (!place) {
+            return;
+        }
+        root.abortRequest();
+        const xhr = new XMLHttpRequest();
+        root.request = xhr;
+        root.error = "";
+        root.loading = true;
+        xhr.open("GET", OpenMeteo.forecastUrl(place.lat, place.lon, root.forecastDayCount));
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4 || root.request !== xhr) {
+                return;
+            }
+            root.request = null;
+            root.loading = false;
+            if (xhr.status === 200) {
+                try {
+                    root.data = OpenMeteo.parseForecast(xhr.responseText);
+                    root.error = "";
+                } catch (e) {
+                    root.error = i18n("Could not load weather data.");
+                }
+            } else {
+                root.error = i18n("Could not load weather data.");
+            }
+        };
+        xhr.send();
+    }
+
+    function migrateLegacy() {
+        const placeName = OpenMeteo.legacyPlaceName(root.source);
+        if (placeName === "") {
+            root.legacyMissing = true;
+            return;
+        }
+        root.abortRequest();
+        const xhr = new XMLHttpRequest();
+        root.request = xhr;
+        root.error = "";
+        root.loading = true;
+        xhr.open("GET", OpenMeteo.searchUrl(placeName, root.localeLanguage()));
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4 || root.request !== xhr) {
+                return;
+            }
+            root.request = null;
+            root.loading = false;
+            if (xhr.status !== 200) {
+                root.error = i18n("Could not load weather data.");
+                return;
+            }
+            let places = [];
+            try {
+                places = OpenMeteo.parseSearch(xhr.responseText);
+            } catch (e) {
+                places = [];
+            }
+            if (places.length === 0) {
+                root.legacyMissing = true;
+                return;
+            }
+            const place = places[0];
+            const migrated = OpenMeteo.makeSource(place.lat, place.lon, place.label);
+            root.legacyMissing = false;
+            Plasmoid.configuration.source = migrated;
+            sharedConfig.writeKeys(["source"]);
+        };
+        xhr.send();
+    }
+
+    function handleSource() {
+        root.abortRequest();
+        root.data = ({});
+        root.error = "";
+        if (root.source.length === 0) {
+            return;
+        }
+        if (root.parsedSource) {
+            root.fetchForecast();
+            return;
+        }
+        if (root.isLegacySource && !root.legacyMissing) {
+            root.migrateLegacy();
         }
     }
 
-    onSourceChanged: root.data = ({})
+    function retry() {
+        if (root.parsedSource) {
+            root.fetchForecast();
+        } else if (root.isLegacySource) {
+            root.legacyMissing = false;
+            root.migrateLegacy();
+        }
+    }
+
+    property string _lastSource: ""
+
+    onSourceChanged: {
+        if (root.source === root._lastSource) {
+            return;
+        }
+        root._lastSource = root.source;
+        root.legacyMissing = false;
+        root.handleSource();
+    }
+
+    onForecastDayCountChanged: {
+        if (root.parsedSource && root.loaded) {
+            root.fetchForecast();
+        }
+    }
+
+    Component.onCompleted: {
+        root._lastSource = root.source;
+        root.handleSource();
+    }
+
+    // Tek yenileme zamanlayıcısı; ayar dakika cinsindendir ve en az 15 dakikadır.
+    Timer {
+        id: refreshTimer
+        interval: root.refreshIntervalMs
+        repeat: true
+        running: root.configured
+        onTriggered: {
+            if (root.parsedSource) {
+                root.fetchForecast();
+            } else if (root.isLegacySource && !root.legacyMissing) {
+                root.migrateLegacy();
+            }
+        }
+    }
 
     Style {
         id: st
@@ -263,7 +411,7 @@ PlasmoidItem {
             }
             PC3.Label {
                 visible: root.loaded && Plasmoid.configuration.showTemperatureInPanel
-                text: root.temperature(root.data["Temperature"])
+                text: root.temperature(root.data["temperature"])
             }
         }
     }
@@ -300,8 +448,29 @@ PlasmoidItem {
 
         PC3.BusyIndicator {
             anchors.centerIn: parent
-            visible: root.configured && !root.loaded
+            visible: root.configured && !root.loaded && root.loading
             running: visible
+        }
+
+        // İlk istek başarısız olduysa kısa hata ve yeniden dene düğmesi.
+        ColumnLayout {
+            anchors.centerIn: parent
+            width: parent.width - Kirigami.Units.gridUnit * 2
+            visible: root.configured && !root.loaded && !root.loading && root.error !== ""
+            spacing: Kirigami.Units.largeSpacing
+
+            PC3.Label {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
+                text: root.error
+            }
+            PC3.Button {
+                Layout.alignment: Qt.AlignHCenter
+                icon.name: "view-refresh"
+                text: i18n("Retry")
+                onClicked: root.retry()
+            }
         }
 
         ColumnLayout {
@@ -327,7 +496,7 @@ PlasmoidItem {
                     source: root.conditionIcon
                 }
                 PC3.Label {
-                    text: root.temperature(root.data["Temperature"])
+                    text: root.temperature(root.data["temperature"])
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 3.4
                     font.weight: Font.Light
                     font.features: { "tnum": 1 }
@@ -399,7 +568,7 @@ PlasmoidItem {
                 }
             }
 
-            // Önümüzdeki dört gün: gün, simge, en düşük, aralık çubuğu, en yüksek. Çubuklar dört günün ortak ölçeğinde.
+            // Tahmin günleri: gün, simge, en düşük, aralık çubuğu, en yüksek. Çubuklar ortak ölçekte.
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: st.spacingSmall
@@ -467,10 +636,19 @@ PlasmoidItem {
             PC3.Label {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
-                text: root.data["Credit"] || ""
+                text: i18n("Weather data by Open-Meteo.com")
                 font: Kirigami.Theme.smallFont
+                font.underline: attributionMouse.containsMouse
                 opacity: 0.7
                 elide: Text.ElideRight
+
+                MouseArea {
+                    id: attributionMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Qt.openUrlExternally("https://open-meteo.com/")
+                }
             }
         }
     }
