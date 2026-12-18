@@ -31,10 +31,11 @@ ColumnLayout {
     property double _timeTick: Date.now()
     Timer {
         interval: 60000
-        running: true
+        running: root.visible
         repeat: true
         onTriggered: root._timeTick = Date.now()
     }
+    onVisibleChanged: if (visible) root._timeTick = Date.now()
 
     function relativeTime(time) {
         root._timeTick;
