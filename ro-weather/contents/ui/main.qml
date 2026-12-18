@@ -637,7 +637,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 text: i18n("Weather data by Open-Meteo.com")
-                font: Kirigami.Theme.smallFont
+                font.pointSize: Kirigami.Theme.smallFont.pointSize
                 font.underline: attributionMouse.containsMouse
                 opacity: 0.7
                 elide: Text.ElideRight
