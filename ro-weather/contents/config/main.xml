@@ -5,9 +5,9 @@
       http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
   <kcfgfile name=""/>
   <group name="Weather">
-    <!-- Tam veri motoru kaynağı: bbcukmet|weather|<yer>|<extra kimliği>. Boşsa widget yer sorar. -->
+    <!-- Open-Meteo kaynağı: openmeteo|<enlem>|<boylam>|<görünen ad>. Boşsa widget yer sorar. -->
     <entry name="source" type="String">
-      <label>Weather data engine source</label>
+      <label>Weather location source</label>
       <default></default>
     </entry>
     <entry name="temperatureUnit" type="Int">

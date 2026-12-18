@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "id": 323786,
+      "name": "Ankara",
+      "latitude": 39.93333,
+      "longitude": 32.85941,
+      "elevation": 890.0,
+      "feature_code": "PPLA",
+      "country_code": "TR",
+      "admin1_id": 323784,
+      "timezone": "Europe/Istanbul",
+      "population": 3517182,
+      "country_id": 298795,
+      "country": "Türkiye",
+      "admin1": "Ankara"
+    },
+    {
+      "id": 323787,
+      "name": "Ankara",
+      "latitude": 39.95,
+      "longitude": 32.85,
+      "elevation": 880.0,
+      "feature_code": "PPL",
+      "country_code": "TR",
+      "admin1_id": 323784,
+      "timezone": "Europe/Istanbul",
+      "country_id": 298795,
+      "country": "Türkiye",
+      "admin1": "Ankara"
+    }
+  ],
+  "generationtime_ms": 0.912
+}

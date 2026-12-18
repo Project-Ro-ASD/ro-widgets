@@ -10,108 +10,117 @@ import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 import org.kde.plasma.components as PC3
-import org.kde.plasma.plasma5support as P5Support
+
+import "openmeteo.js" as OpenMeteo
 
 KCM.SimpleKCM {
     id: root
 
     property string cfg_source
+    property string cfg_sourceDefault: ""
     property int cfg_temperatureUnit
+    property int cfg_temperatureUnitDefault: 0
     property int cfg_windSpeedUnit
+    property int cfg_windSpeedUnitDefault: 0
     property int cfg_pressureUnit
+    property int cfg_pressureUnitDefault: 0
     property bool cfg_showTemperatureInPanel
+    property bool cfg_showTemperatureInPanelDefault: true
     property int cfg_updateInterval
+    property int cfg_updateIntervalDefault: 30
     property bool cfg_showHumidity
+    property bool cfg_showHumidityDefault: true
     property bool cfg_showWind
+    property bool cfg_showWindDefault: true
     property bool cfg_showPressure
+    property bool cfg_showPressureDefault: true
     property bool cfg_showVisibility
+    property bool cfg_showVisibilityDefault: false
     property bool cfg_showSunTimes
+    property bool cfg_showSunTimesDefault: false
     property int cfg_forecastDays
+    property int cfg_forecastDaysDefault: 5
 
-    // Arama sonuçları: { name: "Ankara, Turkey, TR", source: "bbcukmet|weather|Ankara, Turkey, TR|323786" }
+    // Arama sonuçları: { name: "Ankara", label: "Ankara, Ankara, Türkiye", lat, lon }
     property var results: []
-    property string pendingSource: ""
+    property var searchRequest: null
     // Son arama yanıt verdi mi (sonuç yoksa "bulunamadı" yazısı için)
     property bool searched: false
 
-    // Kayıtlı kaynaktan yer adı: bbcukmet|weather|<yer>|<ekstra kimliği>.
+    // Kayıtlı kaynaktan yer adı.
     function currentPlaceName() {
-        const parts = String(root.cfg_source || "").split("|");
-        return parts.length >= 3 ? parts[2] : "";
+        const parsed = OpenMeteo.parseSource(root.cfg_source);
+        if (parsed) {
+            return parsed.name;
+        }
+        if (OpenMeteo.isLegacySource(root.cfg_source)) {
+            return OpenMeteo.legacyPlaceName(root.cfg_source);
+        }
+        return "";
     }
 
-    // validate yanıtı: bbcukmet|valid|multiple|place|<ad>|extra|<kimlik>|place|...
-    function parsePlaces(validate) {
-        const parts = String(validate || "").split("|");
-        const places = [];
-        if (parts.length < 2 || parts[1] !== "valid") {
-            return places;
-        }
-        for (let i = 0; i < parts.length; ++i) {
-            if (parts[i] !== "place" || i + 1 >= parts.length) {
-                continue;
-            }
-            const name = parts[i + 1];
-            let id = "";
-            if (parts[i + 2] === "extra" && i + 3 < parts.length) {
-                id = parts[i + 3];
-            }
-            if (name.length > 0 && id.length > 0) {
-                places.push({
-                    name: name,
-                    source: "bbcukmet|weather|" + name + "|" + id
-                });
+    function searchLanguage() {
+        return String(Qt.locale().name || "en").split(/[_-]/)[0];
+    }
+
+    function abortSearch() {
+        const pending = root.searchRequest;
+        root.searchRequest = null;
+        if (pending) {
+            try {
+                pending.abort();
+            } catch (e) {
             }
         }
-        return places;
     }
 
     function search() {
         const text = searchField.text.trim();
         root.searched = false;
+        root.abortSearch();
         if (text.length === 0) {
             root.results = [];
             return;
         }
-        if (root.pendingSource.length > 0) {
-            weather.disconnectSource(root.pendingSource);
-        }
-        root.pendingSource = "bbcukmet|validate|" + text;
-        weather.connectSource(root.pendingSource);
+        const xhr = new XMLHttpRequest();
+        root.searchRequest = xhr;
+        xhr.open("GET", OpenMeteo.searchUrl(text, root.searchLanguage()));
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4 || root.searchRequest !== xhr) {
+                return;
+            }
+            root.searchRequest = null;
+            if (xhr.status !== 200) {
+                root.results = [];
+                root.searched = true;
+                return;
+            }
+            try {
+                root.results = OpenMeteo.parseSearch(xhr.responseText);
+            } catch (e) {
+                root.results = [];
+            }
+            root.searched = true;
+        };
+        xhr.send();
     }
 
     function selectPlace(place) {
-        root.cfg_source = place.source;
-        searchField.text = place.name;
+        root.cfg_source = OpenMeteo.makeSource(place.lat, place.lon, place.label);
+        searchField.text = place.label;
+        root.abortSearch();
         searchDelay.stop(); // seçilen adı yeniden aramaya gerek yok
         root.results = [];
         root.searched = false;
     }
 
-    // Yazarken her tuşta veri motorunu yormamak için kısa bir bekleme.
+    // Yazarken her tuşta istek atmamak için kısa bir bekleme.
     Timer {
         id: searchDelay
 
-        interval: 350
+        interval: 400
         repeat: false
         onTriggered: root.search()
-    }
-
-    P5Support.DataSource {
-        id: weather
-
-        engine: "weather"
-        interval: 0
-
-        onNewData: (source, data) => {
-            if (source !== root.pendingSource) {
-                return;
-            }
-            root.results = root.parsePlaces(String(data.validate || ""));
-            root.searched = true;
-            weather.disconnectSource(source);
-            root.pendingSource = "";
-        }
     }
 
     Component.onCompleted: {
@@ -154,7 +163,7 @@ KCM.SimpleKCM {
                 required property var modelData
 
                 width: resultsList.width
-                text: modelData.name
+                text: modelData.label
                 onClicked: root.selectPlace(modelData)
             }
         }
