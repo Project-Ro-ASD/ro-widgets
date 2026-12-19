@@ -66,13 +66,18 @@ Item {
         if (!root.backend || !root.backend.hasBattery) {
             return ""
         }
-        const showPercent = Plasmoid.configuration.showBatteryPercentage
-        const percent = showPercent ? (root.backend.batteryPercent + "%") : ""
+        // Açılır pencerede yüzde hep yazılır; "panelde yüzde" ayarı yalnız panel simgesi içindir.
+        // Kalan süre yoksa (dolu, takılı) durum yazılır, satır boş kalmasın.
+        const percent = root.backend.batteryPercent + "%"
         if (root.backend.remainingMsec > 0) {
             const time = KCoreAddons.Format.formatDuration(root.backend.remainingMsec, KCoreAddons.FormatTypes.HideSeconds)
-            return percent !== "" ? (percent + " · " + time) : time
+            return percent + " · " + time
         }
-        return percent
+        const state = root.backend.charging ? i18n("Charging")
+            : !root.backend.pluggedIn ? i18n("Discharging")
+            : root.backend.batteryPercent >= 100 ? i18nd("plasma_applet_org.kde.plasma.battery", "Fully Charged")
+            : i18nd("plasma_applet_org.kde.plasma.battery", "Not Charging")
+        return percent + " · " + state
     }
 
     function tabIndex(id) {
