@@ -81,9 +81,11 @@ Item {
         case "klavye":
             return root.backend.keyboardLayouts.length > 1;
         case "pano":
-            return true;
+            // Pano yalnız Pulse'tayken panel simgesi de gizlenir.
+            return !root.backend.clipboardInPulse;
         }
-        return root.sectionItemIds.indexOf(id) !== -1;
+        // Pulse'a taşınan bölümün (Bildirimler) panel simgesi gizlenir.
+        return root.sectionItemIds.indexOf(id) !== -1 && !root.backend.sectionHidden(id);
     }
 
     function iconFor(id) {

@@ -18,8 +18,8 @@ Rectangle {
 
     property var backend
 
-    // Oynatıcı yokken kart gizlenir; ColumnLayout gizli öğeye aralık da ayırmaz.
-    visible: root.backend ? root.backend.mediaAvailable : false
+    // Oynatıcı yokken ya da müzik yalnız Pulse'tayken kart gizlenir; ColumnLayout gizli öğeye aralık da ayırmaz.
+    visible: root.backend ? root.backend.mediaCardShown : false
     implicitHeight: 56
     Layout.fillWidth: true
     Layout.preferredHeight: implicitHeight

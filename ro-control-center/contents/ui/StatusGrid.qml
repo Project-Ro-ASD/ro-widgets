@@ -25,6 +25,8 @@ Repeater {
     model: (statusTiles.order ?? catalog.tiles.map(tile => tile.id))
         .map(id => catalog.find(id))
         .filter(tile => tile !== null && tile.section !== undefined)
+        // Pulse'a taşınan bölümün (Bildirimler) kutucuğu düşer.
+        .filter(tile => !(statusTiles.backend && statusTiles.backend.sectionHidden(tile.section)))
 
     delegate: Tile {
         required property var modelData
