@@ -55,6 +55,11 @@
       <label>Show sunrise and sunset times</label>
       <default>false</default>
     </entry>
+    <!-- Son hava durumu kilit ekranına verilir (~/.config/ro-weather-lockscreenrc). -->
+    <entry name="showOnLockScreen" type="Bool">
+      <label>Show the current weather on the lock screen</label>
+      <default>true</default>
+    </entry>
     <!-- Gösterilecek tahmin günü sayısı: 3, 5 veya 7. -->
     <entry name="forecastDays" type="Int">
       <label>Forecast days: 3, 5 or 7</label>

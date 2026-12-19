@@ -230,6 +230,11 @@ msgstr "Görüşü göster:"
 msgid "Show sunrise and sunset:"
 msgstr "Gün doğumu ve batımını göster:"
 
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show on the lock screen:"
+msgstr "Kilit ekranında göster:"
+
 #: contents/ui/main.qml
 #, kde-format
 msgctxt "@label wind speed"

@@ -32,7 +32,8 @@ PlasmoidItem {
             showPressure: "bool",
             showVisibility: "bool",
             showSunTimes: "bool",
-            forecastDays: "int"
+            forecastDays: "int",
+            showOnLockScreen: "bool"
         })
         configuration: Plasmoid.configuration
     }
@@ -277,6 +278,7 @@ PlasmoidItem {
                 try {
                     root.data = OpenMeteo.parseForecast(xhr.responseText);
                     root.error = "";
+                    root.publishLockScreen();
                 } catch (e) {
                     root.error = i18n("Could not load weather data.");
                 }
@@ -285,6 +287,32 @@ PlasmoidItem {
             }
         };
         xhr.send();
+    }
+
+    // Kilit ekranı ağa çıkamaz (kscreenlocker ağ erişimini kapatır); son durum RoLockScreenWeather ile
+    // ~/.config/ro-weather-lockscreenrc dosyasına yazılır, Ro kilit ekranı onu okur.
+    function publishLockScreen() {
+        lockScreenWeather.publish(Plasmoid.configuration.showOnLockScreen && root.loaded, {
+            temperature: root.temperature(root.data["temperature"]),
+            icon: root.conditionIcon,
+            condition: root.conditionText,
+            place: root.placeName,
+            updated: Math.floor(Date.now() / 1000)
+        });
+    }
+
+    RoLockScreenWeather {
+        id: lockScreenWeather
+    }
+
+    Connections {
+        target: Plasmoid.configuration
+        ignoreUnknownSignals: true
+        function onValueChanged(key, value) {
+            if (key === "showOnLockScreen") {
+                root.publishLockScreen();
+            }
+        }
     }
 
     function migrateLegacy() {
@@ -298,7 +326,8 @@ PlasmoidItem {
         root.request = xhr;
         root.error = "";
         root.loading = true;
-        xhr.open("GET", OpenMeteo.searchUrl(placeName, root.localeLanguage()));
+        // Eski ad "Ankara, Turkey, TR" biçiminde; Open-Meteo yalnız yer adıyla sonuç veriyor.
+        xhr.open("GET", OpenMeteo.searchUrl(placeName.split(",")[0].trim(), root.localeLanguage()));
         xhr.onreadystatechange = function () {
             if (xhr.readyState !== 4 || root.request !== xhr) {
                 return;

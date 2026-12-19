@@ -38,6 +38,8 @@ KCM.SimpleKCM {
     property bool cfg_showVisibilityDefault: false
     property bool cfg_showSunTimes
     property bool cfg_showSunTimesDefault: false
+    property bool cfg_showOnLockScreen
+    property bool cfg_showOnLockScreenDefault: true
     property int cfg_forecastDays
     property int cfg_forecastDaysDefault: 5
 
@@ -291,6 +293,12 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Show sunrise and sunset:")
             checked: root.cfg_showSunTimes
             onToggled: root.cfg_showSunTimes = checked
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Show on the lock screen:")
+            checked: root.cfg_showOnLockScreen
+            onToggled: root.cfg_showOnLockScreen = checked
         }
     }
 }

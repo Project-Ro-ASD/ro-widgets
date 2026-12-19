@@ -223,6 +223,11 @@ msgstr ""
 msgid "Show sunrise and sunset:"
 msgstr ""
 
+#: contents/ui/ConfigGeneral.qml
+#, kde-format
+msgid "Show on the lock screen:"
+msgstr ""
+
 #: contents/ui/main.qml
 #, kde-format
 msgctxt "@label wind speed"

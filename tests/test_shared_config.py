@@ -47,6 +47,7 @@ CONTRACT = {
         "showPressure": "bool",
         "showVisibility": "bool",
         "showSunTimes": "bool",
+        "showOnLockScreen": "bool",
         "forecastDays": "int",
     }),
     "ro-control-center": ("ControlCenter", {

@@ -2,4 +2,5 @@ singleton RoTokens 1.0 RoTokens.qml
 Style 1.0 Style.qml
 ConfigGeneral 1.0 ConfigGeneral.qml
 RoSharedConfig 1.0 RoSharedConfig.qml
+RoLockScreenWeather 1.0 RoLockScreenWeather.qml
 main 1.0 main.qml
