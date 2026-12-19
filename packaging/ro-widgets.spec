@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.8.3}
+Version:        %{?ro_version}%{!?ro_version:0.8.4}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,11 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sat Dec 19 2026 Project Ro-ASD - 0.8.4-1
+- Ro Weather: current weather is handed to the Ro lock screen
+  (~/.config/ro-weather-lockscreenrc); new "Show on the lock screen" option, on by default
+- Ro Weather: old BBC locations such as "Ankara, Turkey, TR" now convert to Open-Meteo
+
 * Fri Dec 18 2026 Project Ro-ASD - 0.8.3-1
 - Ro Weather: data from Open-Meteo; the Plasma 6.8 weather engine has no
   providers left, so the widget stayed on a spinner (#89). Old BBC locations
