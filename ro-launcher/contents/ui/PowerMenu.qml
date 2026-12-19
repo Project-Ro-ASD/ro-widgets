@@ -138,11 +138,10 @@ Item {
                 Layout.fillHeight: true
                 radius: height / 2
                 opacity: enabled ? 1.0 : 0.4
-                // Hover belirgin nötr ton ve çok küçük büyüme (kategori penceresi düğmeleriyle aynı); vurgu rengi
-                // yalnızca basılıyken. Zemin (%7,5) ile hover (%8) arasındaki fark gözle seçilmiyordu.
-                color: capMouse.pressed ? root.st.accentSoft : (capMouse.containsMouse ? root.st.pressed : root.st.glassRaised)
+                // Normalde nötr cam; üstüne gelince vurgunun ara tonu, basılıyken tam vurgu (kullanıcı kararı 2026-12-19)
+                color: capMouse.pressed ? root.st.accent : (capMouse.containsMouse ? root.st.accentSoft : root.st.glassRaised)
                 border.color: cap.kbdFocused ? Kirigami.Theme.highlightColor
-                    : (capMouse.pressed ? root.st.accentBorder : (capMouse.containsMouse ? root.st.borderStrong : "transparent"))
+                    : (capMouse.pressed || capMouse.containsMouse ? root.st.accentBorder : "transparent")
                 border.width: cap.kbdFocused ? 2 : root.st.borderWidth
                 scale: capMouse.pressed ? 0.98 : (capMouse.containsMouse ? 1.03 : 1.0)
 
@@ -158,9 +157,11 @@ Item {
                         source: cap.iconSource
                         Layout.preferredWidth: 18
                         Layout.preferredHeight: 18
+                        color: capMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor
                     }
 
                     PlasmaComponents.Label {
+                        color: capMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor
                         text: cap.label
                         font.pointSize: root.st.fontNormal
                         font.weight: Font.Medium
