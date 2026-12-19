@@ -51,6 +51,12 @@ Item {
         return (configured !== undefined && configured !== null) ? configured : root.allItemIds;
     }
 
+    // Paneldeki klavye metnine tıklayınca doğrudan sonraki düzene geçilir mi?
+    // 4 veya daha fazla düzen varsa ya da ayar "page" ise liste sayfası açılır.
+    readonly property bool keyboardSwitchesDirectly: Plasmoid.configuration.keyboardClick !== "page"
+        && root.backend
+        && root.backend.keyboardLayouts.length <= 3
+
     // Simgeler kullanıcının sırasıyla (trayItems; Hızlı Ayarlar düzenleme kipinde sürüklenerek değişir)
     readonly property var visibleItems: root.configuredItems
         .filter((id, index, list) => root.allItemIds.indexOf(id) !== -1 && list.indexOf(id) === index && root.isAvailable(id))
@@ -176,8 +182,10 @@ Item {
                     : !root.backend.pluggedIn ? i18n("Discharging")
                     : root.backend.batteryPercent >= 100 ? i18nd("plasma_applet_org.kde.plasma.battery", "Fully Charged")
                     : i18nd("plasma_applet_org.kde.plasma.battery", "Not Charging"));
-        case "klavye":
-            return i18n("Keyboard Layout") + " · " + root.backend.currentLayoutShortName;
+        case "klavye": {
+            const base = i18n("Keyboard Layout") + " · " + root.backend.currentLayoutShortName;
+            return root.keyboardSwitchesDirectly ? base + "\n" + i18n("Click to switch layout") : base;
+        }
         case "pano":
             return i18n("Clipboard");
         case "bildirim":
@@ -188,6 +196,10 @@ Item {
     }
 
     function activate(id) {
+        if (id === "klavye" && root.keyboardSwitchesDirectly) {
+            root.backend.nextLayout();
+            return;
+        }
         root.sectionActivated(id);
     }
 

@@ -22,7 +22,8 @@ PlasmoidItem {
             tileHidden: "list",
             showMediaCard: "bool",
             showSliders: "bool",
-            showBatteryPercentage: "bool"
+            showBatteryPercentage: "bool",
+            keyboardClick: "string"
         })
         configuration: Plasmoid.configuration
     }
