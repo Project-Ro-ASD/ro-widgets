@@ -687,6 +687,8 @@ Item {
     // Etkin oynatıcı yokken null olur; parça adı boşsa da kart gösterilmez.
     readonly property var mediaPlayer: mprisModel.currentPlayer
     readonly property bool mediaAvailable: !!mediaPlayer && !!mediaPlayer.track
+    // Müzik Pulse'ta gösteriliyorsa Kontrol Merkezi'nin medya kartı gizlenir.
+    readonly property bool mediaCardShown: mediaAvailable && !pulsePlacement.musicInPulse
     readonly property string mediaTitle: mediaAvailable ? mediaPlayer.track : ""
     readonly property string mediaArtist: mediaAvailable ? mediaPlayer.artist : ""
     readonly property string mediaArtUrl: mediaAvailable ? mediaPlayer.artUrl : ""
@@ -710,5 +712,22 @@ Item {
         if (mediaAvailable) {
             mediaPlayer.Previous();
         }
+    }
+
+    // --- Ro Pulse yerleşimi ---
+
+    // Pulse açıkken kullanıcı bildirim, müzik ve panoyu yalnız Pulse'ta göstermeyi seçebilir;
+    // o parçalar burada gizlenir. Pulse yoksa ya da kapanırsa hepsi geri gelir.
+    PulsePlacement { id: pulsePlacement }
+
+    readonly property bool pulseRunning: pulsePlacement.running
+    readonly property bool musicInPulse: pulsePlacement.musicInPulse
+    readonly property bool clipboardInPulse: pulsePlacement.clipboardInPulse
+    readonly property bool notificationsInPulse: pulsePlacement.notificationsInPulse
+    // Pulse'a taşındığı için açılmayan bölümler (sayfa, sekme, kutucuk ve panel simgesi).
+    readonly property var hiddenSections: (clipboardInPulse ? ["pano"] : []).concat(notificationsInPulse ? ["bildirim"] : [])
+
+    function sectionHidden(id) {
+        return hiddenSections.indexOf(id) !== -1;
     }
 }

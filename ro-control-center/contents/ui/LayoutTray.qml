@@ -24,7 +24,25 @@ Item {
     // Düzenleme kipi: ana sayfada kutucuklar yerine sürükle-bırak düzenleyicisi (TileEditor) görünür.
     property bool editing: false
 
-    onSectionChanged: root.editing = false
+    onSectionChanged: {
+        root.editing = false
+        root.leaveHiddenSection()
+    }
+
+    // Açık bölüm Pulse'a taşınırsa (ör. pano=pulse seçilirken Pano sayfası açıksa) ana sayfaya dönülür.
+    function leaveHiddenSection() {
+        if (root.section !== "" && root.backend && root.backend.sectionHidden(root.section)) {
+            Qt.callLater(root.goHome)
+        }
+    }
+
+    Connections {
+        target: root.backend
+        ignoreUnknownSignals: true
+        function onHiddenSectionsChanged() {
+            root.leaveHiddenSection()
+        }
+    }
 
     // Popup kapanınca düzenleme kipinden çıkılır.
     Connections {
@@ -166,10 +184,10 @@ Item {
     // Düzenleme kipinde klasik kart gizlenir; kartlar düzeninde HomeCards yüklü kalır.
     readonly property bool classicMediaCard: !root.editing && root.homeStyle === "classic"
         && Plasmoid.configuration.showMediaCard
-        && (root.backend ? root.backend.mediaAvailable : false)
+        && (root.backend ? root.backend.mediaCardShown : false)
     readonly property bool cardsMediaCard: root.homeStyle === "cards"
         && Plasmoid.configuration.showMediaCard
-        && (root.backend ? root.backend.mediaAvailable : false)
+        && (root.backend ? root.backend.mediaCardShown : false)
     // homeColumn içeriğine giren kart payı (düzenlemede HomeCards yer almaz).
     readonly property real mediaCardContentSlot: (root.classicMediaCard || (!root.editing && root.cardsMediaCard))
         ? root.mediaCardSlot : 0
@@ -177,6 +195,8 @@ Item {
     // Gösterilen kutucuklar, sırasıyla; klavye düzeni kutucuğu tek düzen varken anlamsız olduğundan düşer.
     readonly property var shownTiles: tileCatalog.shown(Plasmoid.configuration.tileOrder, Plasmoid.configuration.tileHidden)
         .filter(id => id !== "klavye" || (root.backend ? root.backend.keyboardLayouts.length > 1 : false))
+        // Pulse'a taşınan bölümün (Bildirimler) kutucuğu düşer.
+        .filter(id => !(root.backend && root.backend.sectionHidden(id)))
 
     readonly property var tileComponents: ({
         wifi: wifiTile, bluetooth: bluetoothTile, dnd: dndTile, gece: geceTile,

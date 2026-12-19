@@ -41,6 +41,25 @@ Item {
     readonly property var statusList: ["bildirim", "aygit", "kdeconnect", "kasa", "ekranyap", "girdi"]
     // StackLayout sırası: sekmeler, gizli klavye sayfası, ardından durum sayfaları.
     readonly property var pageList: tabList.map(tab => tab.id).concat(["klavye"]).concat(statusList)
+    // Pulse'a taşınan bölümün (Pano) sekmesi gösterilmez; sayfa sırası (pageList) değişmez.
+    readonly property var shownTabs: tabList.filter(tab => !(root.backend && root.backend.sectionHidden(tab.id)))
+
+    onCurrentTabChanged: root.leaveHiddenTab()
+
+    // Açık sekme Pulse'a taşınırsa Genel'e dönülür.
+    function leaveHiddenTab() {
+        if (root.backend && root.backend.sectionHidden(root.currentTab)) {
+            Qt.callLater(() => root.currentTab = "genel")
+        }
+    }
+
+    Connections {
+        target: root.backend
+        ignoreUnknownSignals: true
+        function onHiddenSectionsChanged() {
+            root.leaveHiddenTab()
+        }
+    }
 
     // Genel sekmesindeki pil özeti: "%64 · 0:52".
     function batterySummary() {
@@ -111,7 +130,7 @@ Item {
 
             TabColumn {
                 Layout.alignment: Qt.AlignTop
-                tabs: root.tabList
+                tabs: root.shownTabs
                 current: root.currentTab
                 onSelected: id => root.currentTab = id
             }
@@ -154,6 +173,7 @@ Item {
                             // MediaCard at top of quick settings grid when enabled
                             Loader {
                                 visible: Plasmoid.configuration.showMediaCard
+                                    && !(root.backend && root.backend.musicInPulse)
                                 Layout.fillWidth: true
                                 Layout.columnSpan: 2
                                 Layout.preferredHeight: 56

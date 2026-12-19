@@ -46,6 +46,26 @@ Item {
 
     // StackLayout sırası: sekmeler, ardından durum sayfaları.
     readonly property var pageList: tabList.map(tab => tab.id).concat(statusTabs.map(tab => tab.id))
+    // Pulse'a taşınan bölümlerin (Pano, Bildirimler) sekmesi gösterilmez; sayfa sırası (pageList) değişmez.
+    readonly property var shownTabs: tabList.filter(tab => !(root.backend && root.backend.sectionHidden(tab.id)))
+    readonly property var shownStatusTabs: statusTabs.filter(tab => !(root.backend && root.backend.sectionHidden(tab.id)))
+
+    onCurrentTabChanged: root.leaveHiddenTab()
+
+    // Açık sekme Pulse'a taşınırsa ilk sekmeye dönülür.
+    function leaveHiddenTab() {
+        if (root.backend && root.backend.sectionHidden(root.currentTab)) {
+            Qt.callLater(() => root.currentTab = "ag")
+        }
+    }
+
+    Connections {
+        target: root.backend
+        ignoreUnknownSignals: true
+        function onHiddenSectionsChanged() {
+            root.leaveHiddenTab()
+        }
+    }
 
     function tabIndex(id) {
         const index = pageList.indexOf(id)
@@ -149,7 +169,7 @@ Item {
 
                     TabColumn {
                         Layout.alignment: Qt.AlignHCenter
-                        tabs: root.tabList
+                        tabs: root.shownTabs
                         current: root.currentTab
                         onSelected: id => root.currentTab = id
                     }
@@ -166,7 +186,7 @@ Item {
 
                     TabColumn {
                         Layout.alignment: Qt.AlignHCenter
-                        tabs: root.statusTabs
+                        tabs: root.shownStatusTabs
                         current: root.currentTab
                         onSelected: id => root.currentTab = id
                     }
