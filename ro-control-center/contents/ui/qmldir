@@ -31,3 +31,4 @@ DisplayConfigPage 1.0 DisplayConfigPage.qml
 InputMethodPage 1.0 InputMethodPage.qml
 DevicesPage 1.0 DevicesPage.qml
 VaultsPage 1.0 VaultsPage.qml
+PulsePlacement 1.0 PulsePlacement.qml
