@@ -23,6 +23,8 @@ Item {
     implicitWidth: 420 + 44 + 2 * RoTokens.spaceMd + 1
     implicitHeight: content.implicitHeight
 
+    focus: true
+
     Style {
         id: st
     }
@@ -101,6 +103,167 @@ Item {
         }
     }
 
+    TileCatalog {
+        id: tileCatalog
+        backend: root.backend
+    }
+
+    readonly property real mediaCardSlot: 56 + RoTokens.spaceMd
+    readonly property bool mediaCardVisible: Plasmoid.configuration.showMediaCard
+        && (root.backend ? root.backend.mediaCardShown : false)
+
+    // Gösterilen kutucuklar, sırasıyla; tek düzen varken klavye kutucuğu düşer.
+    readonly property var shownTiles: tileCatalog.shown(Plasmoid.configuration.tileOrder, Plasmoid.configuration.tileHidden)
+        .filter(id => id !== "klavye" || (root.backend ? root.backend.keyboardLayouts.length > 1 : false))
+        .filter(id => !(root.backend && root.backend.sectionHidden(id)))
+
+    readonly property var tileComponents: ({
+        wifi: wifiTile, bluetooth: bluetoothTile, dnd: dndTile, gece: geceTile,
+        tema: temaTile, klavye: klavyeTile, ucak: ucakTile
+    })
+
+    Component {
+        id: wifiTile
+
+        Tile {
+            iconName: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic"
+            label: root.backend ? root.backend.networkTileLabel : i18n("Network")
+            status: root.backend ? root.backend.networkTileStatus : ""
+            on: root.backend ? root.backend.networkTileActive : false
+            hasDetails: true
+            onClicked: {
+                if (root.backend && root.backend.wirelessAvailable) {
+                    root.backend.setWifiEnabled(!root.backend.wifiEnabled)
+                } else {
+                    detailsClicked()
+                }
+            }
+            onDetailsClicked: root.currentTab = "ag"
+        }
+    }
+
+    Component {
+        id: bluetoothTile
+
+        Tile {
+            iconName: "bluetooth-disabled-symbolic"
+            label: i18n("Bluetooth")
+            status: root.backend && root.backend.bluetoothEnabled ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.bluetoothEnabled : false
+            hasDetails: true
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setBluetoothEnabled(!root.backend.bluetoothEnabled)
+                }
+            }
+            onDetailsClicked: root.currentTab = "bluetooth"
+        }
+    }
+
+    Component {
+        id: dndTile
+
+        Tile {
+            iconName: "notifications-disabled-symbolic"
+            label: i18n("Do Not Disturb")
+            status: root.backend && root.backend.dndEnabled ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.dndEnabled : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setDndEnabled(!root.backend.dndEnabled)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: geceTile
+
+        Tile {
+            iconName: "night-light-symbolic"
+            label: i18n("Night Light")
+            status: root.backend && root.backend.nightLightActive ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.nightLightActive : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.toggleNightLight()
+                }
+            }
+        }
+    }
+
+    Component {
+        id: temaTile
+
+        Tile {
+            iconName: "weather-clear-night-symbolic"
+            label: i18n("Dark Theme")
+            status: root.backend && root.backend.darkMode ? i18n("Dark") : i18n("Light")
+            on: root.backend ? root.backend.darkMode : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setDarkMode(!root.backend.darkMode)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: klavyeTile
+
+        Tile {
+            iconName: "input-keyboard-symbolic"
+            label: i18n("Keyboard Layout")
+            status: root.backend && root.backend.currentLayout >= 0 && root.backend.keyboardLayouts.length > root.backend.currentLayout
+                ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
+                : ""
+            hasDetails: true
+            onClicked: {
+                if (root.backend) {
+                    root.backend.nextKeyboardLayout()
+                }
+            }
+            onDetailsClicked: root.currentTab = "klavye"
+        }
+    }
+
+    Component {
+        id: ucakTile
+
+        Tile {
+            iconName: "airplane-mode-symbolic"
+            label: i18n("Airplane Mode")
+            status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
+            on: root.backend ? root.backend.airplaneMode : false
+            onClicked: {
+                if (root.backend) {
+                    root.backend.setAirplaneMode(!root.backend.airplaneMode)
+                }
+            }
+        }
+    }
+
+    Component {
+        id: statusTile
+
+        Tile {
+            property string tileId: ""
+            readonly property var info: tileCatalog.find(tileId)
+            iconName: info ? info.icon : ""
+            label: info ? info.label : ""
+            hasDetails: true
+            onClicked: if (info) root.currentTab = info.section
+            onDetailsClicked: if (info) root.currentTab = info.section
+        }
+    }
+
+    Keys.onPressed: event => {
+        if (root.currentTab !== "genel" && (event.key === Qt.Key_Escape || event.key === Qt.Key_Backspace)) {
+            root.currentTab = "genel"
+            event.accepted = true
+        }
+    }
+
     ColumnLayout {
         id: content
         anchors.fill: parent
@@ -159,146 +322,51 @@ Item {
                     PC3.ScrollView {
                         id: homeScroll
                         Layout.fillWidth: true
+                        Layout.fillHeight: true
                         // İç boşluk da sayılmazsa içerik birkaç piksel taşar ve kaydırma çubuğu boşuna çıkar.
-                        implicitHeight: Math.min(homeGrid.implicitHeight, 4 * 52 + 3 * RoTokens.spaceSm)
+                        // Medya kartı payı kaydırma yüksekliğinden düşülür: oynatıcı açılıp kapanınca popup boyu değişmez.
+                        implicitHeight: Math.min(homeColumn.implicitHeight - (root.mediaCardVisible ? root.mediaCardSlot : 0),
+                                4 * 52 + 3 * RoTokens.spaceSm)
                             + topPadding + bottomPadding
                         contentWidth: availableWidth
                         PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AsNeeded
                         PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
-                        GridLayout {
-                            id: homeGrid
+                        ColumnLayout {
+                            id: homeColumn
                             // Kaydırma çubuğu satırların üstüne binmesin.
                             width: homeScroll.availableWidth
-                                - (homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0)
-                            columns: 2
-                            columnSpacing: RoTokens.spaceSm
-                            rowSpacing: RoTokens.spaceSm
+                                - (homeScroll.effectiveScrollBarWidth > 0 ? RoTokens.spaceSm : 0)
+                            spacing: RoTokens.spaceMd
 
-                            // MediaCard at top of quick settings grid when enabled
-                            Loader {
-                                visible: Plasmoid.configuration.showMediaCard
-                                    && !(root.backend && root.backend.musicInPulse)
-                                Layout.fillWidth: true
-                                Layout.columnSpan: 2
-                                Layout.preferredHeight: 56
-                                active: visible
-                                sourceComponent: MediaCard {
-                                    backend: root.backend
-                                }
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic"
-                                label: root.backend ? root.backend.networkTileLabel : i18n("Network")
-                                status: root.backend ? root.backend.networkTileStatus : ""
-                                on: root.backend ? root.backend.networkTileActive : false
-                                hasDetails: true
-                                onClicked: {
-                                    if (root.backend && root.backend.wirelessAvailable) {
-                                        root.backend.setWifiEnabled(!root.backend.wifiEnabled)
-                                    } else {
-                                        detailsClicked()
-                                    }
-                                }
-                                onDetailsClicked: root.currentTab = "ag"
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "bluetooth-disabled-symbolic"
-                                label: i18n("Bluetooth")
-                                status: root.backend && root.backend.bluetoothEnabled ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.bluetoothEnabled : false
-                                hasDetails: true
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setBluetoothEnabled(!root.backend.bluetoothEnabled)
-                                    }
-                                }
-                                onDetailsClicked: root.currentTab = "bluetooth"
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "notifications-disabled-symbolic"
-                                label: i18n("Do Not Disturb")
-                                status: root.backend && root.backend.dndEnabled ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.dndEnabled : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setDndEnabled(!root.backend.dndEnabled)
-                                    }
-                                }
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "night-light-symbolic"
-                                label: i18n("Night Light")
-                                status: root.backend && root.backend.nightLightActive ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.nightLightActive : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.toggleNightLight()
-                                    }
-                                }
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "weather-clear-night-symbolic"
-                                label: i18n("Dark Theme")
-                                status: root.backend && root.backend.darkMode ? i18n("Dark") : i18n("Light")
-                                on: root.backend ? root.backend.darkMode : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setDarkMode(!root.backend.darkMode)
-                                    }
-                                }
-                            }
-
-                            Tile {
-                                visible: root.backend ? root.backend.keyboardLayouts.length > 1 : false
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "input-keyboard-symbolic"
-                                label: i18n("Keyboard Layout")
-                                status: root.backend && root.backend.currentLayout >= 0 && root.backend.keyboardLayouts.length > root.backend.currentLayout
-                                    ? root.backend.keyboardLayouts[root.backend.currentLayout].longName
-                                    : ""
-                                hasDetails: true
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.nextLayout()
-                                    }
-                                }
-                                onDetailsClicked: root.currentTab = "klavye"
-                            }
-
-                            Tile {
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 52
-                                iconName: "airplane-mode-symbolic"
-                                label: i18n("Airplane Mode")
-                                status: root.backend && root.backend.airplaneMode ? i18n("On") : i18n("Off")
-                                on: root.backend ? root.backend.airplaneMode : false
-                                onClicked: {
-                                    if (root.backend) {
-                                        root.backend.setAirplaneMode(!root.backend.airplaneMode)
-                                    }
-                                }
-                            }
-
-                            StatusGrid {
+                            MediaCard {
+                                visible: root.mediaCardVisible
                                 backend: root.backend
-                                onSectionRequested: id => root.currentTab = id
+                            }
+
+                            GridLayout {
+                                id: homeGrid
+                                Layout.fillWidth: true
+                                columns: 2
+                                columnSpacing: RoTokens.spaceSm
+                                rowSpacing: RoTokens.spaceSm
+
+                                // Kutucuklar kullanıcının sırasıyla; sayı tekse son kutucuk iki sütuna yayılır.
+                                Repeater {
+                                    id: tileRepeater
+                                    model: root.shownTiles
+
+                                    delegate: Loader {
+                                        required property string modelData
+                                        required property int index
+
+                                        Layout.fillWidth: true
+                                        Layout.preferredHeight: 52
+                                        Layout.columnSpan: index === tileRepeater.count - 1 && tileRepeater.count % 2 === 1 ? 2 : 1
+                                        sourceComponent: root.tileComponents[modelData] ?? statusTile
+                                        onLoaded: if (item.tileId !== undefined) item.tileId = modelData
+                                    }
+                                }
                             }
                         }
                     }
@@ -306,12 +374,14 @@ Item {
                     ColumnLayout {
                         id: homeFixed
                         Layout.fillWidth: true
+                        // Kaydırma çubuğu görünürken alttaki satırlar da kutucuklar kadar daralır; sağ kenarlar hizalı kalır.
+                        Layout.rightMargin: homeScroll.effectiveScrollBarWidth > 0 ? homeScroll.effectiveScrollBarWidth + RoTokens.spaceSm : 0
                         spacing: RoTokens.spaceMd
 
                         ColumnLayout {
                             visible: root.backend ? root.backend.powerProfilesAvailable : false
                             Layout.fillWidth: true
-                            spacing: 4
+                            spacing: RoTokens.spaceXs
 
                             PC3.Label {
                                 text: i18n("Power profile")
@@ -337,8 +407,8 @@ Item {
 
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.margins: 8
-                                spacing: 8
+                                anchors.margins: RoTokens.spaceSm
+                                spacing: RoTokens.spaceSm
 
                                 Kirigami.Icon {
                                     Layout.preferredWidth: 16

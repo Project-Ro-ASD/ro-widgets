@@ -9,8 +9,10 @@ import QtQuick.Layouts
 import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 import org.kde.coreaddons as KCoreAddons
+import org.kde.plasma.plasmoid
 
 ColumnLayout {
+    Kirigami.Theme.inherit: true
     id: root
 
     property var backend
@@ -33,6 +35,16 @@ ColumnLayout {
         return i18n("Balanced")
     }
 
+    function powerProfileIcon(profile) {
+        if (profile === "power-saver") {
+            return "power-profile-power-saver-symbolic"
+        }
+        if (profile === "performance") {
+            return "power-profile-performance-symbolic"
+        }
+        return "power-profile-balanced-symbolic"
+    }
+
     function cyclePowerProfile() {
         if (!root.backend || !root.backend.powerProfiles || root.backend.powerProfiles.length === 0) {
             return
@@ -52,20 +64,26 @@ ColumnLayout {
         if (root.backend.remainingMsec > 0) {
             return percent + " · " + KCoreAddons.Format.formatDuration(root.backend.remainingMsec, KCoreAddons.FormatTypes.HideSeconds)
         }
-        return percent
+        const state = root.backend.charging ? i18n("Charging")
+            : !root.backend.pluggedIn ? i18n("Discharging")
+            : root.backend.batteryPercent >= 100 ? i18nd("plasma_applet_org.kde.plasma.battery", "Fully Charged")
+            : i18nd("plasma_applet_org.kde.plasma.battery", "Not Charging")
+        return percent + " · " + state
     }
 
     MediaCard {
+        visible: Plasmoid.configuration.showMediaCard && (root.backend ? root.backend.mediaCardShown : false)
         backend: root.backend
     }
 
     ColumnLayout {
+        visible: Plasmoid.configuration.showSliders
         Layout.fillWidth: true
         spacing: RoTokens.spaceSm
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 8
+            spacing: RoTokens.spaceSm
 
             SliderRow {
                 Layout.fillWidth: true
@@ -85,9 +103,14 @@ ColumnLayout {
             }
 
             PC3.ToolButton {
+                flat: true
                 icon.name: "go-next-symbolic"
-                Layout.preferredWidth: 32
-                Layout.preferredHeight: 32
+                Layout.preferredWidth: 28
+                Layout.preferredHeight: 28
+                Accessible.name: i18n("Audio")
+                PC3.ToolTip.text: i18n("Audio")
+                PC3.ToolTip.visible: hovered
+                PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
                 onClicked: root.sectionRequested("ses")
             }
         }
@@ -95,7 +118,7 @@ ColumnLayout {
         RowLayout {
             visible: root.backend ? root.backend.brightnessAvailable : false
             Layout.fillWidth: true
-            spacing: 8
+            spacing: RoTokens.spaceSm
 
             SliderRow {
                 Layout.fillWidth: true
@@ -109,8 +132,8 @@ ColumnLayout {
             }
 
             Item {
-                Layout.preferredWidth: 32
-                Layout.preferredHeight: 32
+                Layout.preferredWidth: 28
+                Layout.preferredHeight: 28
             }
         }
     }
@@ -126,8 +149,8 @@ ColumnLayout {
 
         RowLayout {
             anchors.fill: parent
-            anchors.margins: 8
-            spacing: 8
+            anchors.margins: RoTokens.spaceSm
+            spacing: RoTokens.spaceSm
 
             Kirigami.Icon {
                 Layout.preferredWidth: 16
@@ -291,7 +314,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.columnSpan: tileGrid.visibleTiles % 2 === 1 ? 2 : 1
             Layout.preferredHeight: 52
-            iconName: "power-profile-balanced-symbolic"
+            iconName: root.powerProfileIcon(root.backend ? root.backend.activeProfile : "balanced")
             label: i18n("Power Profile")
             status: root.powerProfileLabel(root.backend ? root.backend.activeProfile : "balanced")
             on: root.backend ? (root.backend.activeProfile !== "balanced" && root.backend.activeProfile !== "") : false

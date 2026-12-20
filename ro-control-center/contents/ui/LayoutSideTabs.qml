@@ -18,8 +18,11 @@ Item {
     property var backend
     property string currentTab: "ag"
 
-    implicitWidth: 420
+    // Sol sekme kolonu ve boşluk kadar geniş: sayfalar LayoutTray ve LayoutRo ile aynı 420 px genişliği alır.
+    implicitWidth: 420 + 44 + RoTokens.spaceSm + 2 * RoTokens.spaceMd
     implicitHeight: content.implicitHeight
+
+    focus: true
 
     Style {
         id: st
@@ -72,6 +75,13 @@ Item {
         return index < 0 ? 0 : index
     }
 
+    Keys.onPressed: event => {
+        if (root.currentTab !== "ag" && (event.key === Qt.Key_Escape || event.key === Qt.Key_Backspace)) {
+            root.currentTab = "ag"
+            event.accepted = true
+        }
+    }
+
     component PillToggle: Rectangle {
         id: pill
         property string iconName: ""
@@ -82,32 +92,50 @@ Item {
         signal clicked()
 
         Layout.fillWidth: true
-        Layout.preferredHeight: 36
+        Layout.preferredHeight: 46
         radius: st.radiusCard
         color: active ? st.accent : (pillMouse.containsMouse ? st.hover : st.glassRaised)
         border.width: active ? 0 : st.borderWidth
         border.color: st.glassBorder
 
+        Accessible.role: Accessible.Button
+        Accessible.name: pill.labelText
+        Accessible.onPressAction: pill.clicked()
+
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-            spacing: 8
+            anchors.leftMargin: RoTokens.spaceMd
+            anchors.rightMargin: RoTokens.spaceMd
+            spacing: RoTokens.spaceSm
 
             Kirigami.Icon {
-                Layout.preferredWidth: 18
-                Layout.preferredHeight: 18
+                Layout.preferredWidth: 20
+                Layout.preferredHeight: 20
                 source: pill.iconName
                 isMask: true
                 color: pill.active ? st.onAccent : Kirigami.Theme.textColor
             }
 
-            PC3.Label {
+            ColumnLayout {
                 Layout.fillWidth: true
-                text: pill.subText !== "" ? (pill.labelText + " · " + pill.subText) : pill.labelText
-                color: pill.active ? st.onAccent : Kirigami.Theme.textColor
-                font.pointSize: st.fontSmall
-                elide: Text.ElideRight
+                spacing: 0
+
+                PC3.Label {
+                    Layout.fillWidth: true
+                    text: pill.labelText
+                    color: pill.active ? st.onAccent : Kirigami.Theme.textColor
+                    elide: Text.ElideRight
+                }
+
+                PC3.Label {
+                    visible: pill.subText !== ""
+                    Layout.fillWidth: true
+                    text: pill.subText
+                    color: pill.active ? st.onAccent : st.textMuted
+                    opacity: pill.active ? 0.8 : 1.0
+                    font.pointSize: st.fontSmall
+                    elide: Text.ElideRight
+                }
             }
         }
 
@@ -149,88 +177,103 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             // Kolon uzasa da popup büyümesin; sekme kolonu kendi içinde kayar.
-            Layout.preferredHeight: 360
-            spacing: 8
+            Layout.preferredHeight: 380
+            spacing: RoTokens.spaceSm
 
-            PC3.ScrollView {
-                id: sideScroll
-                // Sütun sekme genişliğinde; ince sütunda kaydırma çubuğu simgelerle içerik arasında şerit gibi
-                // duruyordu, gizlenir. Tekerlek ve sürükleme yine kaydırır; alttaki yarım görünen simge ipucu verir.
+            ColumnLayout {
+                Layout.fillWidth: false
                 Layout.preferredWidth: 44
+                Layout.minimumWidth: 44
+                Layout.maximumWidth: 44
                 Layout.fillHeight: true
-                contentWidth: availableWidth
-                PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AlwaysOff
-                PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
+                spacing: RoTokens.spaceXs
 
-                ColumnLayout {
-                    id: sideColumn
-                    width: sideScroll.availableWidth
-                    spacing: 6
+                PC3.ScrollView {
+                    id: sideScroll
+                    clip: true
+                    // Sütun sekme genişliğinde; ince sütunda kaydırma çubuğu simgelerle içerik arasında şerit gibi
+                    // duruyordu, gizlenir. Tekerlek ve sürükleme yine kaydırır; alttaki yarım görünen simge ipucu verir.
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    contentWidth: availableWidth
+                    PC3.ScrollBar.vertical.policy: PC3.ScrollBar.AlwaysOff
+                    PC3.ScrollBar.horizontal.policy: PC3.ScrollBar.AlwaysOff
 
-                    TabColumn {
-                        Layout.alignment: Qt.AlignHCenter
-                        tabs: root.shownTabs
-                        current: root.currentTab
-                        onSelected: id => root.currentTab = id
-                    }
+                    ColumnLayout {
+                        id: sideColumn
+                        width: sideScroll.availableWidth
+                        spacing: RoTokens.spaceXs
 
-                    // Durum sayfaları ince bir çizgiyle ayrılır.
-                    Rectangle {
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 1
-                        Layout.alignment: Qt.AlignHCenter
-                        Layout.topMargin: RoTokens.spaceXs
-                        Layout.bottomMargin: RoTokens.spaceXs
-                        color: st.glassBorder
-                    }
-
-                    TabColumn {
-                        Layout.alignment: Qt.AlignHCenter
-                        tabs: root.shownStatusTabs
-                        current: root.currentTab
-                        onSelected: id => root.currentTab = id
-                    }
-
-                    Item {
-                        Layout.fillHeight: true
-                    }
-
-                    Rectangle {
-                        id: dndButton
-                        readonly property bool dndActive: root.backend ? root.backend.dndEnabled : false
-
-                        Layout.preferredWidth: 44
-                        Layout.preferredHeight: 44
-                        Layout.alignment: Qt.AlignHCenter
-                        radius: st.radiusCard
-                        color: dndActive ? st.accent : (dndMouse.containsMouse ? st.hover : st.glassRaised)
-                        border.width: dndActive ? 0 : st.borderWidth
-                        border.color: st.glassBorder
-
-                        Kirigami.Icon {
-                            anchors.centerIn: parent
-                            width: 20
-                            height: 20
-                            source: "notifications-disabled-symbolic"
-                            isMask: true
-                            color: dndButton.dndActive ? st.onAccent : Kirigami.Theme.textColor
+                        TabColumn {
+                            Layout.alignment: Qt.AlignHCenter
+                            tabs: root.shownTabs
+                            current: root.currentTab
+                            onSelected: id => root.currentTab = id
                         }
 
-                        MouseArea {
-                            id: dndMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: {
-                                if (root.backend) {
-                                    root.backend.setDndEnabled(!root.backend.dndEnabled)
-                                }
+                        // Durum sayfaları ince bir çizgiyle ayrılır.
+                        Rectangle {
+                            Layout.preferredWidth: 32
+                            Layout.preferredHeight: 1
+                            Layout.alignment: Qt.AlignHCenter
+                            Layout.topMargin: RoTokens.spaceXs
+                            Layout.bottomMargin: RoTokens.spaceXs
+                            color: st.glassBorder
+                        }
+
+                        TabColumn {
+                            Layout.alignment: Qt.AlignHCenter
+                            tabs: root.shownStatusTabs
+                            current: root.currentTab
+                            onSelected: id => root.currentTab = id
+                        }
+                    }
+                }
+
+                // Rahatsız etme düğmesi sekme kolonunun altında hep görünür kalsın.
+                Rectangle {
+                    id: dndButton
+                    readonly property bool dndActive: root.backend ? root.backend.dndEnabled : false
+
+                    Layout.preferredWidth: 44
+                    Layout.preferredHeight: 44
+                    Layout.alignment: Qt.AlignHCenter
+                    radius: st.radiusCard
+                    color: dndActive ? st.accent : (dndMouse.containsMouse ? st.hover : st.glassRaised)
+                    border.width: dndActive ? 0 : st.borderWidth
+                    border.color: st.glassBorder
+
+                    Accessible.role: Accessible.Button
+                    Accessible.name: i18n("Do Not Disturb")
+                    Accessible.onPressAction: {
+                        if (root.backend) {
+                            root.backend.setDndEnabled(!root.backend.dndEnabled)
+                        }
+                    }
+
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: 20
+                        height: 20
+                        source: "notifications-disabled-symbolic"
+                        isMask: true
+                        color: dndButton.dndActive ? st.onAccent : Kirigami.Theme.textColor
+                    }
+
+                    MouseArea {
+                        id: dndMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            if (root.backend) {
+                                root.backend.setDndEnabled(!root.backend.dndEnabled)
                             }
                         }
-
-                        PC3.ToolTip.text: i18n("Do Not Disturb")
-                        PC3.ToolTip.visible: dndMouse.containsMouse
-                        PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
                     }
+
+                    PC3.ToolTip.text: i18n("Do Not Disturb")
+                    PC3.ToolTip.visible: dndMouse.containsMouse
+                    PC3.ToolTip.delay: Kirigami.Units.toolTipDelay
                 }
             }
 
@@ -244,7 +287,7 @@ Item {
 
                 StackLayout {
                     anchors.fill: parent
-                    anchors.margins: 12
+                    anchors.margins: RoTokens.spaceMd
                     currentIndex: root.tabIndex(root.currentTab)
 
                     Loader {
@@ -370,7 +413,7 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 8
+            spacing: RoTokens.spaceSm
 
             PillToggle {
                 iconName: "night-light-symbolic"
