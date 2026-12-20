@@ -39,11 +39,26 @@ Item {
     readonly property bool isSearching: searchText.trim().length > 0
     property bool showAllApps: false
 
-    // Keyboard navigation state: "search", "pinned", "recent", "allapps", "settings", "power"
+    // Keyboard navigation state:
+    //   home: "search", "pinned", "recent", "allapps", "settings", "power"
+    //   all-apps: "search", "allapps-back", "allapps-chips", "allapps-grid", "settings", "power"
     property string focusSection: "pinned"
     property bool kbdActive: false
     property int pinnedIndex: 0
     property int recentIndex: 0
+    property int allAppsGridIndex: 0
+
+    onShowAllAppsChanged: {
+        if (root.showAllApps) {
+            allAppsChips.resetToDefault();
+            root.allAppsGridIndex = 0;
+            if (allAppsGrid.count > 0) allAppsGrid.positionViewAtBeginning();
+            root.focusSection = "allapps-back";
+            root.forceActiveFocus();
+        } else {
+            root.focusSection = "allapps";
+        }
+    }
 
     readonly property bool showRecentFiles: Plasmoid.configuration.showRecentFiles ?? true
     readonly property int recentFilesLimit: Math.max(1, Math.min(20, Plasmoid.configuration.recentFilesLimit ?? 4))
@@ -219,6 +234,22 @@ Item {
         ActionMenu.menu.open(mouseX, mouseY);
     }
 
+    function openCategoryContextMenu(visualDelegate, customCatIndex, mouseX, mouseY) {
+        const actions = kickoff.categoryStore?.categoryActions(customCatIndex) ?? [];
+        if (actions.length === 0) return;
+        ActionMenu.plasmoid = kickoff;
+        ActionMenu.menu.visualParent = visualDelegate;
+        ActionMenu.actionList = actions;
+        ActionMenu.menu.open(mouseX, mouseY);
+    }
+
+    function ensureAllAppsGridVisible() {
+        if (allAppsGrid.count > 0) {
+            allAppsGrid.currentIndex = root.allAppsGridIndex;
+            allAppsGrid.positionViewAtIndex(root.allAppsGridIndex, GridView.Contain);
+        }
+    }
+
     function performDrag(handler, delegateItem, iconItem, url, appId) {
         if (!kickoff?.dragSource) return;
         if (!handler.active) {
@@ -273,7 +304,7 @@ Item {
             return;
         }
 
-        if (event.key === Qt.Key_Escape) {
+        if (event.key === Qt.Key_Escape || (event.key === Qt.Key_Backspace && root.showAllApps && !searchInput.activeFocus)) {
             if (root.isSearching) {
                 searchInput.clear();
                 event.accepted = true;
@@ -286,7 +317,7 @@ Item {
         }
 
         // Start typing directly from the popup -> route into search field
-        if (!searchInput.activeFocus && !root.showAllApps && event.text.length > 0
+        if (!searchInput.activeFocus && event.text.length > 0
                 && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
                 && event.key !== Qt.Key_Return && event.key !== Qt.Key_Enter
                 && event.key !== Qt.Key_Tab && event.key !== Qt.Key_Backtab
@@ -297,7 +328,120 @@ Item {
             return;
         }
 
-        if (root.isSearching || root.showAllApps) return;
+        if (root.isSearching) return;
+
+        // Keyboard navigation inside All Applications view
+        if (root.showAllApps) {
+            const gridCount = allAppsGrid.count;
+            const gridCols = allAppsGrid.cols;
+            switch (event.key) {
+            case Qt.Key_Down:
+                root.kbdActive = true;
+                if (root.focusSection === "search") {
+                    root.focusSection = "allapps-back";
+                } else if (root.focusSection === "allapps-back") {
+                    root.focusSection = "allapps-chips";
+                    allAppsChips.ensureVisible(allAppsChips.activeIndex);
+                } else if (root.focusSection === "allapps-chips") {
+                    if (gridCount > 0) {
+                        root.focusSection = "allapps-grid";
+                        root.allAppsGridIndex = 0;
+                        root.ensureAllAppsGridVisible();
+                    } else {
+                        root.focusSection = "settings";
+                    }
+                } else if (root.focusSection === "allapps-grid") {
+                    if (gridCount > 0 && root.allAppsGridIndex + gridCols < gridCount) {
+                        root.allAppsGridIndex += gridCols;
+                        root.ensureAllAppsGridVisible();
+                    } else if (gridCount > 0 && Math.floor(root.allAppsGridIndex / gridCols) < Math.floor((gridCount - 1) / gridCols)) {
+                        root.allAppsGridIndex = gridCount - 1;
+                        root.ensureAllAppsGridVisible();
+                    } else {
+                        root.focusSection = "settings";
+                    }
+                }
+                event.accepted = true;
+                break;
+
+            case Qt.Key_Up:
+                root.kbdActive = true;
+                if (root.focusSection === "allapps-back") {
+                    root.focusSection = "search";
+                    searchInput.forceActiveFocus();
+                } else if (root.focusSection === "allapps-chips") {
+                    root.focusSection = "allapps-back";
+                } else if (root.focusSection === "allapps-grid") {
+                    if (gridCount > 0 && root.allAppsGridIndex - gridCols >= 0) {
+                        root.allAppsGridIndex -= gridCols;
+                        root.ensureAllAppsGridVisible();
+                    } else {
+                        root.focusSection = "allapps-chips";
+                        allAppsChips.ensureVisible(allAppsChips.activeIndex);
+                    }
+                } else if (root.focusSection === "settings" || root.focusSection === "power") {
+                    if (gridCount > 0) {
+                        root.focusSection = "allapps-grid";
+                        root.allAppsGridIndex = gridCount - 1;
+                        root.ensureAllAppsGridVisible();
+                    } else {
+                        root.focusSection = "allapps-chips";
+                    }
+                }
+                event.accepted = true;
+                break;
+
+            case Qt.Key_Right:
+                root.kbdActive = true;
+                if (root.focusSection === "allapps-chips") {
+                    allAppsChips.moveSelection(1);
+                } else if (root.focusSection === "allapps-grid" && gridCount > 0) {
+                    root.allAppsGridIndex = Math.min(gridCount - 1, root.allAppsGridIndex + 1);
+                    root.ensureAllAppsGridVisible();
+                } else if (root.focusSection === "settings") {
+                    root.focusSection = "power";
+                }
+                event.accepted = true;
+                break;
+
+            case Qt.Key_Left:
+                root.kbdActive = true;
+                if (root.focusSection === "allapps-chips") {
+                    allAppsChips.moveSelection(-1);
+                } else if (root.focusSection === "allapps-grid" && gridCount > 0) {
+                    root.allAppsGridIndex = Math.max(0, root.allAppsGridIndex - 1);
+                    root.ensureAllAppsGridVisible();
+                } else if (root.focusSection === "power") {
+                    root.focusSection = "settings";
+                }
+                event.accepted = true;
+                break;
+
+            case Qt.Key_Return:
+            case Qt.Key_Enter:
+            case Qt.Key_Space:
+                if (!root.kbdActive) break;
+                if (root.focusSection === "allapps-back") {
+                    root.showAllApps = false;
+                    root.forceActiveFocus();
+                } else if (root.focusSection === "allapps-chips") {
+                    if (gridCount > 0) {
+                        root.focusSection = "allapps-grid";
+                        root.allAppsGridIndex = 0;
+                        root.ensureAllAppsGridVisible();
+                    }
+                } else if (root.focusSection === "allapps-grid" && gridCount > 0) {
+                    root.launch(allAppsChips.currentContentModel, root.allAppsGridIndex);
+                } else if (root.focusSection === "settings") {
+                    KCM.KCMLauncher.openSystemSettings("");
+                } else if (root.focusSection === "power") {
+                    root.powerOverlayToggleRequested();
+                }
+                event.accepted = true;
+                break;
+            }
+            return;
+        }
 
         const favCount = Math.min(pinnedGrid.count, 18);
         const cols = 6;
@@ -493,6 +637,10 @@ Item {
                         case Qt.Key_Down:
                             if (root.isSearching) {
                                 searchResults.moveSelection(1);
+                            } else if (root.showAllApps) {
+                                root.kbdActive = true;
+                                root.focusSection = "allapps-back";
+                                root.forceActiveFocus();
                             } else {
                                 root.kbdActive = true;
                                 root.focusSection = pinnedGrid.count > 0 ? "pinned" : (recentRepeater.count > 0 ? "recent" : "settings");
@@ -855,10 +1003,10 @@ Item {
                 }
             }
 
-            // ALL APPLICATIONS VIEW (reuses ApplicationsPage)
+            // ALL APPLICATIONS VIEW (Back row + shared CategoryChipRow + 5-col app grid)
             ColumnLayout {
                 anchors.fill: parent
-                spacing: 8
+                spacing: 10
                 visible: !root.isSearching && root.showAllApps
 
                 RowLayout {
@@ -870,9 +1018,13 @@ Item {
                         Layout.preferredHeight: 28
                         Layout.preferredWidth: backRow.implicitWidth + 18
                         radius: root.st.radiusItem
-                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
-                        border.width: root.st.borderWidth
-                        border.color: root.st.glassBorder
+                        readonly property bool isKbdFocused: root.kbdActive && root.focusSection === "allapps-back"
+                        color: backMouse.pressed ? root.st.pressed
+                            : ((backMouse.containsMouse || isKbdFocused) ? root.st.accentSoft : root.st.glassRaised)
+                        border.width: isKbdFocused ? 2 : root.st.borderWidth
+                        border.color: isKbdFocused ? root.st.accentBorder : root.st.glassBorder
+
+                        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
                         RowLayout {
                             id: backRow
@@ -899,7 +1051,11 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: root.showAllApps = false
+                            onEntered: root.kbdActive = false
+                            onClicked: {
+                                root.showAllApps = false;
+                                root.forceActiveFocus();
+                            }
                         }
                     }
 
@@ -913,12 +1069,145 @@ Item {
                     }
                 }
 
-                Loader {
+                // Shared category chip row (All Applications first, then rootModel & custom categories)
+                CategoryChipRow {
+                    id: allAppsChips
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 34
+                    includePinned: false
+                    includePlaces: false
+                    kbdFocused: root.kbdActive && root.focusSection === "allapps-chips"
+                    onKbdInteracted: root.kbdActive = false
+                    onChipClicked: {
+                        root.kbdActive = false;
+                        root.focusSection = "allapps-chips";
+                    }
+                    onCategoryContextMenuRequested: (visualDelegate, customCatIndex, mouseX, mouseY) => {
+                        root.openCategoryContextMenu(visualDelegate, customCatIndex, mouseX, mouseY);
+                    }
+                    onNewCategoryRequested: kickoff.categoryStore?.requestNewCategory("")
+                    onSelectionReset: root.allAppsGridIndex = 0
+                    onActiveIndexChanged: {
+                        root.allAppsGridIndex = 0;
+                        if (allAppsGrid.count > 0) allAppsGrid.positionViewAtBeginning();
+                    }
+                }
+
+                // 5-column app grid for the selected category chip
+                Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    active: root.showAllApps && !root.isSearching
-                    sourceComponent: ApplicationsPage {
-                        preferredSideBarWidth: 170
+                    clip: true
+
+                    GridView {
+                        id: allAppsGrid
+                        anchors.fill: parent
+                        clip: true
+                        readonly property int cols: 5
+                        cellWidth: Math.max(60, Math.floor(width / cols))
+                        cellHeight: 84
+                        boundsBehavior: Flickable.StopAtBounds
+                        model: (root.showAllApps && !root.isSearching) ? allAppsChips.currentContentModel : null
+
+                        delegate: Item {
+                            id: allAppDelegate
+                            required property var model
+                            required property int index
+
+                            readonly property var view: allAppsGrid
+                            readonly property bool isSelected: root.kbdActive && root.focusSection === "allapps-grid" && root.allAppsGridIndex === index
+                            readonly property string favId: model.favoriteId ?? model.url ?? ""
+                            readonly property string itemUrl: model.url ?? ""
+
+                            width: allAppsGrid.cellWidth
+                            height: allAppsGrid.cellHeight
+
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.margins: 3
+                                radius: root.st.radiusItem
+                                color: allAppMouse.pressed ? root.st.pressed
+                                    : (allAppDelegate.isSelected ? root.st.accentSoft
+                                        : (allAppMouse.containsMouse ? root.st.accentSoft : "transparent"))
+                                border.width: allAppDelegate.isSelected ? root.st.borderWidth : 0
+                                border.color: root.st.accentBorder
+
+                                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+
+                                ColumnLayout {
+                                    anchors.fill: parent
+                                    anchors.margins: 6
+                                    spacing: 5
+
+                                    Kirigami.Icon {
+                                        id: allAppIcon
+                                        Layout.preferredWidth: 36
+                                        Layout.preferredHeight: 36
+                                        Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
+                                        source: allAppDelegate.model.decoration ?? "application-x-executable"
+                                    }
+
+                                    PlasmaComponents.Label {
+                                        Layout.fillWidth: true
+                                        Layout.alignment: Qt.AlignHCenter
+                                        horizontalAlignment: Text.AlignHCenter
+                                        text: allAppDelegate.model.display ?? ""
+                                        color: Kirigami.Theme.textColor
+                                        font.pointSize: root.st.fontSmall
+                                        maximumLineCount: 2
+                                        wrapMode: Text.WordWrap
+                                        elide: Text.ElideRight
+                                        lineHeight: 1.05
+                                    }
+                                }
+                            }
+
+                            DragHandler {
+                                id: allAppDrag
+                                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
+                                target: null
+                                onActiveChanged: root.performDrag(this, allAppDelegate, allAppIcon, allAppDelegate.itemUrl, allAppDelegate.favId)
+                            }
+
+                            MouseArea {
+                                id: allAppMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                                cursorShape: allAppDrag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                onEntered: root.kbdActive = false
+                                onClicked: mouse => {
+                                    if (allAppDrag.active) return;
+                                    root.allAppsGridIndex = allAppDelegate.index;
+                                    root.focusSection = "allapps-grid";
+                                    if (mouse.button === Qt.RightButton) {
+                                        root.openActionMenu(
+                                            allAppDelegate,
+                                            allAppsGrid.model,
+                                            allAppDelegate.index,
+                                            allAppDelegate.model.actionList ?? allAppDelegate.model.actions,
+                                            allAppDelegate.favId,
+                                            mouse.x,
+                                            mouse.y
+                                        );
+                                    } else {
+                                        root.launch(allAppsGrid.model, allAppDelegate.index);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Empty custom category hint
+                    PlasmaComponents.Label {
+                        anchors.centerIn: parent
+                        width: parent.width - 32
+                        visible: allAppsChips.activeEntry?.kind === "customCat" && allAppsGrid.count === 0
+                        text: i18n("Right-click an application and choose “Add to Category”.")
+                        color: root.st.textMuted
+                        horizontalAlignment: Text.AlignHCenter
+                        wrapMode: Text.Wrap
+                        font.pointSize: root.st.fontSmall
                     }
                 }
             }

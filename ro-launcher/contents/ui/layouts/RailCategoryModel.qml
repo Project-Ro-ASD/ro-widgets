@@ -18,27 +18,31 @@ Item {
     visible: false
 
     property int revision: 0
+    property bool includePinned: true
+    property bool includePlaces: true
     readonly property bool showRecentFiles: Plasmoid.configuration.showRecentFiles ?? true
     readonly property bool categoriesEnabled: kickoff.categoryStore?.enabled ?? false
 
-    // Default selected entry is "All Applications" (index 1).
-    readonly property int defaultIndex: 1
+    // Default selected entry is "All Applications" (index 1 when Pinned is included, else 0).
+    readonly property int defaultIndex: root.includePinned ? 1 : 0
 
     readonly property var entries: {
         root.revision;
         const list = [];
 
         // 0: Pinned / Favorites
-        list.push({
-            kind: "pinned",
-            label: i18n("Pinned"),
-            icon: "starred-symbolic",
-            rowIndex: 0,
-            isSeparator: false,
-            isAction: false
-        });
+        if (root.includePinned) {
+            list.push({
+                kind: "pinned",
+                label: i18n("Pinned"),
+                icon: "starred-symbolic",
+                rowIndex: 0,
+                isSeparator: false,
+                isAction: false
+            });
+        }
 
-        // 1: All Applications
+        // All Applications
         list.push({
             kind: "allApps",
             label: i18nd("libkicker", "All Applications"),
@@ -69,52 +73,54 @@ Item {
         }
 
         // Places section (mirrors PlacesPage.qml in classic layout)
-        list.push({
-            kind: "separator",
-            label: "",
-            icon: "",
-            rowIndex: -1,
-            isSeparator: true,
-            isAction: false
-        });
-
-        const hasLid = KickoffSingleton.powerManagement?.data?.["PowerDevil"]?.["Is Lid Present"] ?? false;
-        list.push({
-            kind: "placeComputer",
-            label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "category in Places sidebar", "Computer"),
-            icon: hasLid ? "computer-laptop" : "computer",
-            rowIndex: -1,
-            isSeparator: false,
-            isAction: false
-        });
-
-        list.push({
-            kind: "placeHistory",
-            label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "category in Places sidebar", "History"),
-            icon: "view-history",
-            rowIndex: -1,
-            isSeparator: false,
-            isAction: false
-        });
-
-        list.push({
-            kind: "placeFrequent",
-            label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "category in Places sidebar", "Frequently Used"),
-            icon: "clock",
-            rowIndex: -1,
-            isSeparator: false,
-            isAction: false
-        });
-
-        if (root.showRecentFiles) {
+        if (root.includePlaces) {
             list.push({
-                kind: "recentFiles",
-                label: i18n("Recent Files"),
-                icon: "document-open-recent",
+                kind: "separator",
+                label: "",
+                icon: "",
+                rowIndex: -1,
+                isSeparator: true,
+                isAction: false
+            });
+
+            const hasLid = KickoffSingleton.powerManagement?.data?.["PowerDevil"]?.["Is Lid Present"] ?? false;
+            list.push({
+                kind: "placeComputer",
+                label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "category in Places sidebar", "Computer"),
+                icon: hasLid ? "computer-laptop" : "computer",
                 rowIndex: -1,
                 isSeparator: false,
                 isAction: false
             });
+
+            list.push({
+                kind: "placeHistory",
+                label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "category in Places sidebar", "History"),
+                icon: "view-history",
+                rowIndex: -1,
+                isSeparator: false,
+                isAction: false
+            });
+
+            list.push({
+                kind: "placeFrequent",
+                label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "category in Places sidebar", "Frequently Used"),
+                icon: "clock",
+                rowIndex: -1,
+                isSeparator: false,
+                isAction: false
+            });
+
+            if (root.showRecentFiles) {
+                list.push({
+                    kind: "recentFiles",
+                    label: i18n("Recent Files"),
+                    icon: "document-open-recent",
+                    rowIndex: -1,
+                    isSeparator: false,
+                    isAction: false
+                });
+            }
         }
 
         // User custom categories (CategoryStore)

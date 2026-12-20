@@ -35,27 +35,14 @@ Item {
         id: styleItem
     }
 
-    RailCategoryModel {
-        id: catModel
-    }
-
     readonly property string searchText: searchInput.text
     readonly property bool isSearching: searchText.trim().length > 0
     readonly property bool showUserHeader: Plasmoid.configuration.showUserHeader ?? true
     readonly property bool switchCategoryOnHover: Plasmoid.configuration.switchCategoryOnHover ?? false
 
-    property int activeCategoryIndex: catModel.defaultIndex
-    readonly property var activeEntry: {
-        const list = catModel.entries;
-        if (list.length === 0) return null;
-        if (root.activeCategoryIndex >= 0 && root.activeCategoryIndex < list.length
-                && catModel.isSelectable(list[root.activeCategoryIndex])) {
-            return list[root.activeCategoryIndex];
-        }
-        return list[catModel.defaultIndex] ?? list[0];
-    }
-    readonly property bool isListView: catModel.isListViewEntry(root.activeEntry)
-    readonly property var currentContentModel: catModel.modelForEntry(root.activeEntry)
+    readonly property var activeEntry: chipBar.activeEntry
+    readonly property bool isListView: chipBar.isListView
+    readonly property var currentContentModel: chipBar.currentContentModel
     readonly property bool isPinnedView: root.activeEntry?.kind === "pinned"
     readonly property bool isEmptyCustomCat: root.activeEntry?.kind === "customCat"
         && ((root.isListView ? contentList.count : contentGrid.count) === 0)
@@ -64,25 +51,6 @@ Item {
     property string focusSection: "content"
     property bool kbdActive: false
     property int contentIndex: 0
-
-    // Keep activeCategoryIndex valid when categories change
-    Connections {
-        target: catModel
-        function onRevisionChanged() {
-            const list = catModel.entries;
-            if (root.activeCategoryIndex >= list.length
-                    || !catModel.isSelectable(list[root.activeCategoryIndex])) {
-                root.activeCategoryIndex = catModel.defaultIndex;
-            }
-            root.contentIndex = 0;
-        }
-    }
-
-    onActiveCategoryIndexChanged: {
-        root.contentIndex = 0;
-        if (contentGrid.count > 0) contentGrid.positionViewAtBeginning();
-        if (contentList.count > 0) contentList.positionViewAtBeginning();
-    }
 
     // User profile refresh (mirrors RoLayout.qml)
     property int faceRevision: 0
@@ -137,7 +105,7 @@ Item {
     function resetToHome() {
         searchInput.clear();
         searchInput.focus = false;
-        root.activeCategoryIndex = catModel.defaultIndex;
+        chipBar.resetToDefault();
         root.kbdActive = false;
         root.focusSection = "content";
         root.contentIndex = 0;
@@ -282,7 +250,7 @@ Item {
             root.kbdActive = true;
             if (root.focusSection === "search") {
                 root.focusSection = "chips";
-                chipList.positionViewAtIndex(root.activeCategoryIndex, ListView.Contain);
+                chipBar.ensureVisible(chipBar.activeIndex);
             } else if (root.focusSection === "chips") {
                 if (count > 0) {
                     root.focusSection = "content";
@@ -316,7 +284,7 @@ Item {
                     root.ensureContentVisible();
                 } else {
                     root.focusSection = "chips";
-                    chipList.positionViewAtIndex(root.activeCategoryIndex, ListView.Contain);
+                    chipBar.ensureVisible(chipBar.activeIndex);
                 }
             } else if (root.focusSection === "settings" || root.focusSection === "power") {
                 if (count > 0) {
@@ -333,11 +301,7 @@ Item {
         case Qt.Key_Right:
             root.kbdActive = true;
             if (root.focusSection === "chips") {
-                const next = catModel.findNextSelectable(root.activeCategoryIndex, 1);
-                if (next >= 0) {
-                    root.activeCategoryIndex = next;
-                    chipList.positionViewAtIndex(next, ListView.Contain);
-                }
+                chipBar.moveSelection(1);
             } else if (root.focusSection === "content" && count > 0) {
                 root.contentIndex = Math.min(count - 1, root.contentIndex + 1);
                 root.ensureContentVisible();
@@ -350,11 +314,7 @@ Item {
         case Qt.Key_Left:
             root.kbdActive = true;
             if (root.focusSection === "chips") {
-                const prev = catModel.findNextSelectable(root.activeCategoryIndex, -1);
-                if (prev >= 0) {
-                    root.activeCategoryIndex = prev;
-                    chipList.positionViewAtIndex(prev, ListView.Contain);
-                }
+                chipBar.moveSelection(-1);
             } else if (root.focusSection === "content" && count > 0) {
                 root.contentIndex = Math.max(0, root.contentIndex - 1);
                 root.ensureContentVisible();
@@ -460,7 +420,7 @@ Item {
                             } else {
                                 root.kbdActive = true;
                                 root.focusSection = "chips";
-                                chipList.positionViewAtIndex(root.activeCategoryIndex, ListView.Contain);
+                                chipBar.ensureVisible(chipBar.activeIndex);
                                 root.forceActiveFocus();
                             }
                             event.accepted = true;
@@ -507,168 +467,26 @@ Item {
                 visible: !root.isSearching
 
                 // Horizontal scrollable row of category chips (pills, one selected)
-                Item {
+                CategoryChipRow {
+                    id: chipBar
                     Layout.fillWidth: true
                     Layout.preferredHeight: 34
-
-                    ListView {
-                        id: chipList
-                        anchors.fill: parent
-                        orientation: ListView.Horizontal
-                        clip: true
-                        spacing: 6
-                        boundsBehavior: Flickable.StopAtBounds
-                        model: catModel.entries
-
-                        // Vertical mouse wheel scrolls the chip row horizontally
-                        WheelHandler {
-                            target: null
-                            onWheel: event => {
-                                const delta = event.angleDelta.x !== 0 ? event.angleDelta.x : event.angleDelta.y;
-                                const maxX = Math.max(0, chipList.contentWidth - chipList.width);
-                                chipList.contentX = Math.max(0, Math.min(maxX, chipList.contentX - delta));
-                                event.accepted = true;
-                            }
-                        }
-
-                        delegate: Item {
-                            id: chipDelegate
-                            required property var modelData
-                            required property int index
-
-                            readonly property bool isSep: modelData.isSeparator === true
-                            readonly property bool isAct: modelData.isAction === true
-                            readonly property bool isSelected: !isSep && !isAct && index === root.activeCategoryIndex
-                            readonly property bool isKbdFocused: isSelected && root.kbdActive && root.focusSection === "chips"
-
-                            height: 34
-                            width: isSep ? 9 : (chipRow.implicitWidth + 22)
-
-                            // Vertical separator dot/line
-                            Rectangle {
-                                visible: chipDelegate.isSep
-                                anchors.centerIn: parent
-                                width: 1
-                                height: 18
-                                color: root.st.divider
-                            }
-
-                            // Chip pill
-                            Rectangle {
-                                visible: !chipDelegate.isSep
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: parent.width
-                                height: 32
-                                radius: 16
-                                color: chipDelegate.isSelected ? root.st.accent
-                                    : (chipMouse.pressed ? root.st.pressed
-                                        : (chipMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
-                                border.width: chipDelegate.isKbdFocused ? 2 : (chipDelegate.isSelected ? 0 : root.st.borderWidth)
-                                border.color: chipDelegate.isKbdFocused ? Kirigami.Theme.highlightColor : root.st.glassBorder
-
-                                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
-
-                                RowLayout {
-                                    id: chipRow
-                                    anchors.centerIn: parent
-                                    spacing: 6
-
-                                    Kirigami.Icon {
-                                        Layout.preferredWidth: 15
-                                        Layout.preferredHeight: 15
-                                        source: chipDelegate.modelData.icon
-                                        isMask: chipDelegate.modelData.kind === "pinned"
-                                            || chipDelegate.modelData.kind === "placeComputer"
-                                            || chipDelegate.modelData.kind === "placeHistory"
-                                            || chipDelegate.modelData.kind === "placeFrequent"
-                                            || chipDelegate.modelData.kind === "recentFiles"
-                                            || chipDelegate.modelData.kind === "customCat"
-                                            || chipDelegate.modelData.kind === "newCategory"
-                                        color: chipDelegate.isSelected ? root.st.onAccent : root.st.textMuted
-                                    }
-
-                                    PlasmaComponents.Label {
-                                        text: chipDelegate.modelData.label
-                                        color: chipDelegate.isSelected ? root.st.onAccent
-                                            : (chipDelegate.isAct ? root.st.textMuted : Kirigami.Theme.textColor)
-                                        font.pointSize: root.st.fontSmall
-                                        font.weight: chipDelegate.isSelected ? Font.DemiBold : Font.Normal
-                                    }
-                                }
-
-                                MouseArea {
-                                    id: chipMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    acceptedButtons: Qt.LeftButton | Qt.RightButton
-                                    cursorShape: Qt.PointingHandCursor
-                                    onEntered: {
-                                        root.kbdActive = false;
-                                        if (root.switchCategoryOnHover && !chipDelegate.isSep && !chipDelegate.isAct) {
-                                            root.activeCategoryIndex = chipDelegate.index;
-                                        }
-                                    }
-                                    onClicked: mouse => {
-                                        if (chipDelegate.isSep) return;
-                                        if (mouse.button === Qt.RightButton) {
-                                            if (chipDelegate.modelData.kind === "customCat") {
-                                                root.openCategoryContextMenu(chipDelegate, chipDelegate.modelData.rowIndex, mouse.x, mouse.y);
-                                            }
-                                            return;
-                                        }
-                                        if (chipDelegate.isAct && chipDelegate.modelData.kind === "newCategory") {
-                                            kickoff.categoryStore.requestNewCategory("");
-                                            return;
-                                        }
-                                        root.kbdActive = false;
-                                        root.focusSection = "chips";
-                                        root.activeCategoryIndex = chipDelegate.index;
-                                    }
-                                }
-                            }
-                        }
+                    kbdFocused: root.kbdActive && root.focusSection === "chips"
+                    switchOnHover: root.switchCategoryOnHover
+                    onKbdInteracted: root.kbdActive = false
+                    onChipClicked: {
+                        root.kbdActive = false;
+                        root.focusSection = "chips";
                     }
-
-                    // Left edge fade cue when scrolled right
-                    Item {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: 28
-                        clip: true
-                        visible: chipList.contentX > 1
-
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: parent.height
-                            height: parent.width
-                            rotation: -90
-                            gradient: Gradient {
-                                GradientStop { position: 0.0; color: root.st.withAlpha(Kirigami.Theme.backgroundColor, 0.95) }
-                                GradientStop { position: 1.0; color: "transparent" }
-                            }
-                        }
+                    onCategoryContextMenuRequested: (visualDelegate, customCatIndex, mouseX, mouseY) => {
+                        root.openCategoryContextMenu(visualDelegate, customCatIndex, mouseX, mouseY);
                     }
-
-                    // Right edge fade cue when more chips overflow off the right edge
-                    Item {
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.bottom: parent.bottom
-                        width: 32
-                        clip: true
-                        visible: chipList.contentWidth > chipList.width + 1 && chipList.contentX < chipList.contentWidth - chipList.width - 1
-
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: parent.height
-                            height: parent.width
-                            rotation: 90
-                            gradient: Gradient {
-                                GradientStop { position: 0.0; color: root.st.withAlpha(Kirigami.Theme.backgroundColor, 0.95) }
-                                GradientStop { position: 1.0; color: "transparent" }
-                            }
-                        }
+                    onNewCategoryRequested: kickoff.categoryStore?.requestNewCategory("")
+                    onSelectionReset: root.contentIndex = 0
+                    onActiveIndexChanged: {
+                        root.contentIndex = 0;
+                        if (contentGrid.count > 0) contentGrid.positionViewAtBeginning();
+                        if (contentList.count > 0) contentList.positionViewAtBeginning();
                     }
                 }
 
