@@ -600,6 +600,7 @@ Item {
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 cursorShape: Qt.PointingHandCursor
                                 onEntered: {
+                                    root.kbdActive = false;
                                     if (root.switchCategoryOnHover && !railDelegate.isSep && !railDelegate.isAct) {
                                         root.activeCategoryIndex = railDelegate.index;
                                     }
@@ -730,6 +731,7 @@ Item {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: appDrag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                    onEntered: root.kbdActive = false
                                     onClicked: mouse => {
                                         if (appDrag.active) return;
                                         root.contentIndex = appDelegate.index;
@@ -831,6 +833,7 @@ Item {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: Qt.PointingHandCursor
+                                    onEntered: root.kbdActive = false
                                     onClicked: mouse => {
                                         root.contentIndex = listDelegate.index;
                                         root.focusSection = "content";
@@ -995,7 +998,7 @@ Item {
                     Layout.preferredHeight: 34
                     radius: root.st.radiusItem
                     color: settingsMouse.pressed ? root.st.pressed
-                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.hover : root.st.glassRaised)
+                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.glassHover : root.st.glassRaised)
                     border.width: (root.kbdActive && root.focusSection === "settings") ? 2 : root.st.borderWidth
                     border.color: (root.kbdActive && root.focusSection === "settings") ? root.st.accent : root.st.glassBorder
 

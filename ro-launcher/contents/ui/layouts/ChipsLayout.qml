@@ -562,7 +562,7 @@ Item {
                                 radius: 16
                                 color: chipDelegate.isSelected ? root.st.accent
                                     : (chipMouse.pressed ? root.st.pressed
-                                        : (chipMouse.containsMouse ? root.st.hover : root.st.glassRaised))
+                                        : (chipMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
                                 border.width: chipDelegate.isKbdFocused ? 2 : (chipDelegate.isSelected ? 0 : root.st.borderWidth)
                                 border.color: chipDelegate.isKbdFocused ? Kirigami.Theme.highlightColor : root.st.glassBorder
 
@@ -603,6 +603,7 @@ Item {
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: Qt.PointingHandCursor
                                     onEntered: {
+                                        root.kbdActive = false;
                                         if (root.switchCategoryOnHover && !chipDelegate.isSep && !chipDelegate.isAct) {
                                             root.activeCategoryIndex = chipDelegate.index;
                                         }
@@ -624,6 +625,48 @@ Item {
                                         root.activeCategoryIndex = chipDelegate.index;
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    // Left edge fade cue when scrolled right
+                    Item {
+                        anchors.left: parent.left
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        width: 28
+                        clip: true
+                        visible: chipList.contentX > 1
+
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: parent.height
+                            height: parent.width
+                            rotation: -90
+                            gradient: Gradient {
+                                GradientStop { position: 0.0; color: root.st.withAlpha(Kirigami.Theme.backgroundColor, 0.95) }
+                                GradientStop { position: 1.0; color: "transparent" }
+                            }
+                        }
+                    }
+
+                    // Right edge fade cue when more chips overflow off the right edge
+                    Item {
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        width: 32
+                        clip: true
+                        visible: chipList.contentWidth > chipList.width + 1 && chipList.contentX < chipList.contentWidth - chipList.width - 1
+
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: parent.height
+                            height: parent.width
+                            rotation: 90
+                            gradient: Gradient {
+                                GradientStop { position: 0.0; color: root.st.withAlpha(Kirigami.Theme.backgroundColor, 0.95) }
+                                GradientStop { position: 1.0; color: "transparent" }
                             }
                         }
                     }
@@ -712,6 +755,7 @@ Item {
                                 hoverEnabled: true
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 cursorShape: appDrag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                onEntered: root.kbdActive = false
                                 onClicked: mouse => {
                                     if (appDrag.active) return;
                                     root.contentIndex = appDelegate.index;
@@ -813,6 +857,7 @@ Item {
                                 hoverEnabled: true
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 cursorShape: Qt.PointingHandCursor
+                                onEntered: root.kbdActive = false
                                 onClicked: mouse => {
                                     root.contentIndex = listDelegate.index;
                                     root.focusSection = "content";
@@ -976,7 +1021,7 @@ Item {
                     Layout.preferredHeight: 34
                     radius: root.st.radiusItem
                     color: settingsMouse.pressed ? root.st.pressed
-                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.hover : root.st.glassRaised)
+                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.glassHover : root.st.glassRaised)
                     border.width: (root.kbdActive && root.focusSection === "settings") ? 2 : root.st.borderWidth
                     border.color: (root.kbdActive && root.focusSection === "settings") ? root.st.accent : root.st.glassBorder
 

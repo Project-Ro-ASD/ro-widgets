@@ -127,6 +127,7 @@ ListView {
             hoverEnabled: true
             acceptedButtons: Qt.LeftButton | Qt.RightButton
             cursorShape: sDragHandler.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+            onEntered: root.currentIndex = searchDelegate.index
             onClicked: mouse => {
                 if (sDragHandler.active) return;
                 root.currentIndex = searchDelegate.index;

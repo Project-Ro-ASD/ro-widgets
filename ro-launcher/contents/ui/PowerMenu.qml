@@ -39,6 +39,7 @@ Item {
 
     // Internal keyboard navigation state
     property int _activeIndex: 0
+    property bool _kbdFocusVisible: false
     // Confirm step state: null | { key, label, icon, question, action }
     property var _pendingAction: null
     property int _confirmChoice: 0 // 0 = confirm, 1 = cancel
@@ -117,16 +118,19 @@ Item {
         if (open) {
             _pendingAction = null;
             _confirmChoice = 0;
-            _activeIndex = 0;
+            _activeIndex = root.kbdIndex >= 0 && root.kbdIndex < visibleActions.length ? root.kbdIndex : 0;
+            _kbdFocusVisible = root.kbdIndex >= 0;
             powerCard.forceActiveFocus();
         } else {
             _pendingAction = null;
+            _kbdFocusVisible = false;
         }
     }
 
     onKbdIndexChanged: {
         if (open && kbdIndex >= 0 && kbdIndex < visibleActions.length) {
             _activeIndex = kbdIndex;
+            _kbdFocusVisible = true;
         }
     }
 
@@ -236,6 +240,7 @@ Item {
             if (root._pendingAction) {
                 if (event.key === Qt.Key_Left || event.key === Qt.Key_Right
                         || event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+                    root._kbdFocusVisible = true;
                     root._confirmChoice = root._confirmChoice === 0 ? 1 : 0;
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
@@ -253,9 +258,11 @@ Item {
             if (count === 0) return;
 
             if (event.key === Qt.Key_Right || event.key === Qt.Key_Tab) {
+                root._kbdFocusVisible = true;
                 root._activeIndex = (root._activeIndex + 1) % count;
                 event.accepted = true;
             } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Backtab) {
+                root._kbdFocusVisible = true;
                 root._activeIndex = (root._activeIndex - 1 + count) % count;
                 event.accepted = true;
             } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
@@ -295,12 +302,13 @@ Item {
                         height: btn.diameter
                         radius: width / 2
                         color: btn.filledDanger
-                            ? (btnMouse.pressed ? Qt.darker(root.st.danger, 1.15) : root.st.danger)
+                            ? (btnMouse.pressed ? Qt.darker(root.st.danger, 1.2)
+                                : (btnMouse.containsMouse ? Qt.lighter(root.st.danger, 1.18) : root.st.danger))
                             : (btnMouse.pressed ? root.st.accent : (btnMouse.containsMouse ? root.st.accentSoft : root.st.glassRaised))
                         border.color: btn.focused
                             ? Kirigami.Theme.highlightColor
                             : (btn.filledDanger
-                                ? root.st.danger
+                                ? (btnMouse.containsMouse ? Qt.lighter(root.st.danger, 1.32) : root.st.danger)
                                 : (btnMouse.containsMouse ? root.st.accentBorder : root.st.glassBorder))
                         border.width: btn.focused ? 2 : root.st.borderWidth
                         scale: btnMouse.pressed ? 0.94 : (btnMouse.containsMouse ? 1.05 : 1.0)
@@ -359,10 +367,11 @@ Item {
 
                         iconSource: modelData.icon
                         label: modelData.label
-                        focused: root.open && !root._pendingAction && root._activeIndex === index
+                        focused: root.open && !root._pendingAction && root._kbdFocusVisible && root._activeIndex === index
                         filledDanger: modelData.danger && (modelData.key === "shutdown")
                         onTriggered: {
                             root._activeIndex = index;
+                            root._kbdFocusVisible = false;
                             root.triggerAction(modelData);
                         }
                     }
@@ -393,7 +402,7 @@ Item {
                         filledDanger: true
                         iconSource: root._pendingAction?.icon ?? ""
                         label: root._pendingAction?.label ?? ""
-                        focused: root.open && !!root._pendingAction && root._confirmChoice === 0
+                        focused: root.open && !!root._pendingAction && root._kbdFocusVisible && root._confirmChoice === 0
                         onTriggered: root.execute(root._pendingAction)
                     }
 
@@ -403,7 +412,7 @@ Item {
                         filledDanger: false
                         iconSource: "window-close"
                         label: i18n("Cancel")
-                        focused: root.open && !!root._pendingAction && root._confirmChoice === 1
+                        focused: root.open && !!root._pendingAction && root._kbdFocusVisible && root._confirmChoice === 1
                         onTriggered: root._pendingAction = null
                     }
                 }

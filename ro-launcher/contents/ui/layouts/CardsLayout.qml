@@ -750,36 +750,6 @@ Item {
                     }
                 }
             }
-
-            // Header power button (triggers shared PowerMenu)
-            Rectangle {
-                Layout.preferredWidth: 36
-                Layout.preferredHeight: 36
-                radius: root.st.radiusItem
-                color: headerPwrMouse.pressed ? root.st.pressed
-                    : (headerPwrMouse.containsMouse ? root.st.danger : root.st.glassRaised)
-                border.width: root.st.borderWidth
-                border.color: headerPwrMouse.containsMouse ? root.st.danger : root.st.glassBorder
-
-                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
-
-                Kirigami.Icon {
-                    anchors.centerIn: parent
-                    width: 16
-                    height: 16
-                    source: "system-shutdown-symbolic"
-                    isMask: true
-                    color: headerPwrMouse.containsMouse ? root.st.onDanger : Kirigami.Theme.textColor
-                }
-
-                MouseArea {
-                    id: headerPwrMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.powerOverlayToggleRequested()
-                }
-            }
         }
 
         // Main content area: home (cards), category page, or search results
@@ -960,6 +930,7 @@ Item {
                                         hoverEnabled: true
                                         acceptedButtons: Qt.LeftButton | Qt.RightButton
                                         cursorShape: favDrag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                        onEntered: root.kbdActive = false
                                         onClicked: mouse => {
                                             if (favDrag.active) return;
                                             root.pinnedIndex = favDelegate.index;
@@ -1091,6 +1062,7 @@ Item {
                                         hoverEnabled: true
                                         acceptedButtons: Qt.LeftButton | Qt.RightButton
                                         cursorShape: Qt.PointingHandCursor
+                                        onEntered: root.kbdActive = false
                                         onClicked: mouse => {
                                             root.recentIndex = recDelegate.index;
                                             root.focusSection = "recent";
@@ -1204,6 +1176,7 @@ Item {
                                         hoverEnabled: true
                                         acceptedButtons: Qt.LeftButton | Qt.RightButton
                                         cursorShape: Qt.PointingHandCursor
+                                        onEntered: root.kbdActive = false
                                         onClicked: mouse => {
                                             root.placesIndex = placeDelegate.index;
                                             root.focusSection = "places";
@@ -1245,7 +1218,7 @@ Item {
                         Layout.preferredHeight: 28
                         Layout.preferredWidth: backRow.implicitWidth + 18
                         radius: root.st.radiusItem
-                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
                         border.width: root.st.borderWidth
                         border.color: root.st.glassBorder
 
@@ -1371,7 +1344,7 @@ Item {
                                 width: pillRow.implicitWidth + 18
                                 radius: 15
                                 color: pillMouse.pressed ? root.st.pressed
-                                    : (pillDelegate.isSelected ? root.st.accentSoft : (pillMouse.containsMouse ? root.st.hover : root.st.glassRaised))
+                                    : (pillDelegate.isSelected ? root.st.accentSoft : (pillMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
                                 border.width: root.st.borderWidth
                                 border.color: pillDelegate.isSelected ? root.st.accentBorder : root.st.glassBorder
 
@@ -1402,6 +1375,7 @@ Item {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
+                                    onEntered: root.kbdActive = false
                                     onClicked: {
                                         root.pillIndex = pillDelegate.index;
                                         root.focusSection = "pills";
@@ -1420,7 +1394,7 @@ Item {
                     Layout.preferredHeight: 34
                     radius: root.st.radiusItem
                     color: settingsMouse.pressed ? root.st.pressed
-                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.hover : root.st.glassRaised)
+                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.glassHover : root.st.glassRaised)
                     border.width: (root.kbdActive && root.focusSection === "settings") ? 2 : root.st.borderWidth
                     border.color: (root.kbdActive && root.focusSection === "settings") ? root.st.accent : root.st.glassBorder
 

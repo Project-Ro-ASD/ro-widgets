@@ -117,7 +117,7 @@ Item {
     }
 
     // Launcher'ın kendi düğme dili (güç menüsü kapsülleriyle aynı): nötr hover, odakta vurgu halkası
-    component DialogButton: Rectangle {
+    component DialogButton: Item {
         id: btn
         property string text: ""
         property string iconName: ""
@@ -126,54 +126,56 @@ Item {
         signal clicked()
         // Hover'da dolu vurgu / tehlike rengine geçen düğmede yazı o rengin üstündeki renk olur
         readonly property bool onFill: btnMouse.containsMouse && !btnMouse.pressed && primary
+        readonly property color negative: Kirigami.Theme.negativeTextColor
 
         implicitWidth: btnRow.implicitWidth + 28
         implicitHeight: 34
-        radius: root.st.radiusItem
         opacity: enabled ? 1.0 : 0.45
         activeFocusOnTab: true
-        // Hover: belirgin renk geçişi ve çok küçük büyüme; basınca hafif küçülür
-        // Silme düğmesi hover'da temanın hata renginin yarı saydamı + o renkte kenar (koyu negatif zemin
-        // rengi kahverengi görünüyordu); yazı normal metin rengi kalır
-        readonly property color negative: Kirigami.Theme.negativeTextColor
-        color: btnMouse.pressed ? root.st.pressed
-            : btnMouse.containsMouse ? (destructive ? Qt.rgba(negative.r, negative.g, negative.b, 0.22)
-                                        : primary ? root.st.accentBorder : root.st.pressed)
-            : primary ? root.st.accentSoft : root.st.glassRaised
-        scale: btnMouse.pressed ? 0.98 : (btnMouse.containsMouse ? 1.03 : 1.0)
-        Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
-        border.color: activeFocus ? Kirigami.Theme.focusColor
-            : (destructive && btnMouse.containsMouse) ? negative
-            : (primary ? root.st.accentBorder : root.st.glassBorder)
-        border.width: activeFocus ? 2 : root.st.borderWidth
 
         Accessible.role: Accessible.Button
         Accessible.name: text
         Accessible.onPressAction: btn.clicked()
-
-        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
         Keys.onReturnPressed: btn.clicked()
         Keys.onEnterPressed: btn.clicked()
         Keys.onSpacePressed: btn.clicked()
         Keys.onEscapePressed: root.close()
 
-        RowLayout {
-            id: btnRow
-            anchors.centerIn: parent
-            spacing: 6
+        // Scale the visual child, not the hit area (btnMouse stays on unscaled btn).
+        Rectangle {
+            anchors.fill: parent
+            radius: root.st.radiusItem
+            color: btnMouse.pressed ? root.st.pressed
+                : btnMouse.containsMouse ? (btn.destructive ? Qt.rgba(btn.negative.r, btn.negative.g, btn.negative.b, 0.22)
+                                            : btn.primary ? root.st.accentBorder : root.st.glassHover)
+                : btn.primary ? root.st.accentSoft : root.st.glassRaised
+            scale: btnMouse.pressed ? 0.98 : (btnMouse.containsMouse ? 1.03 : 1.0)
+            Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
+            border.color: btn.activeFocus ? Kirigami.Theme.focusColor
+                : (btn.destructive && btnMouse.containsMouse) ? btn.negative
+                : (btn.primary ? root.st.accentBorder : root.st.glassBorder)
+            border.width: btn.activeFocus ? 2 : root.st.borderWidth
 
-            Kirigami.Icon {
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                source: btn.iconName
-                isMask: true
-                color: btn.onFill ? root.st.onAccent : Kirigami.Theme.textColor
-            }
+            Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
-            PlasmaComponents.Label {
-                text: btn.text
-                color: btn.onFill ? root.st.onAccent : Kirigami.Theme.textColor
+            RowLayout {
+                id: btnRow
+                anchors.centerIn: parent
+                spacing: 6
+
+                Kirigami.Icon {
+                    Layout.preferredWidth: 16
+                    Layout.preferredHeight: 16
+                    source: btn.iconName
+                    isMask: true
+                    color: btn.onFill ? root.st.onAccent : Kirigami.Theme.textColor
+                }
+
+                PlasmaComponents.Label {
+                    text: btn.text
+                    color: btn.onFill ? root.st.onAccent : Kirigami.Theme.textColor
+                }
             }
         }
 

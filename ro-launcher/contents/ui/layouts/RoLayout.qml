@@ -643,7 +643,7 @@ Item {
                                     color: favMouse.pressed ? root.st.pressed
                                         : (favDelegate.isSelected ? root.st.accentSoft : (favMouse.containsMouse ? root.st.hover : "transparent"))
                                     border.width: (favDelegate.isSelected || favMouse.containsMouse) ? root.st.borderWidth : 0
-                                    border.color: favDelegate.isSelected ? root.st.accentBorder : root.st.glassBorder
+                                    border.color: (favDelegate.isSelected || favMouse.containsMouse) ? root.st.accentBorder : root.st.glassBorder
 
                                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
@@ -688,6 +688,7 @@ Item {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: favDrag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                    onEntered: root.kbdActive = false
                                     onClicked: mouse => {
                                         if (favDrag.active) return;
                                         root.pinnedIndex = favDelegate.index;
@@ -775,9 +776,9 @@ Item {
                                 Layout.preferredHeight: 42
                                 radius: root.st.radiusItem
                                 color: recMouse.pressed ? root.st.pressed
-                                    : (recDelegate.isSelected ? root.st.accentSoft : (recMouse.containsMouse ? root.st.hover : root.st.glassRaised))
+                                    : (recDelegate.isSelected ? root.st.accentSoft : (recMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
                                 border.width: root.st.borderWidth
-                                border.color: recDelegate.isSelected ? root.st.accentBorder : root.st.glassBorder
+                                border.color: (recDelegate.isSelected || recMouse.containsMouse) ? root.st.accentBorder : root.st.glassBorder
 
                                 Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
@@ -822,6 +823,7 @@ Item {
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                                     cursorShape: Qt.PointingHandCursor
+                                    onEntered: root.kbdActive = false
                                     onClicked: mouse => {
                                         root.recentIndex = recDelegate.index;
                                         root.focusSection = "recent";
@@ -868,7 +870,7 @@ Item {
                         Layout.preferredHeight: 28
                         Layout.preferredWidth: backRow.implicitWidth + 18
                         radius: root.st.radiusItem
-                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
                         border.width: root.st.borderWidth
                         border.color: root.st.glassBorder
 
@@ -1048,7 +1050,7 @@ Item {
                     Layout.preferredHeight: 34
                     radius: root.st.radiusItem
                     color: settingsMouse.pressed ? root.st.pressed
-                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.hover : root.st.glassRaised)
+                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.glassHover : root.st.glassRaised)
                     border.width: (root.kbdActive && root.focusSection === "settings") ? 2 : root.st.borderWidth
                     border.color: (root.kbdActive && root.focusSection === "settings") ? root.st.accent : root.st.glassBorder
 

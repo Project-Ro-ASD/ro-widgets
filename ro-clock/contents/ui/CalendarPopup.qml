@@ -47,9 +47,9 @@ Rectangle {
         ? Qt.hsla(Kirigami.Theme.highlightColor.hslHue,
             Math.min(Kirigami.Theme.highlightColor.hslSaturation, 0.55), 0.27, 1.0)
         : Kirigami.Theme.highlightColor
-    readonly property color headerTextColor: root.darkTheme
-        ? Qt.lighter(Kirigami.Theme.textColor, 1.15)
-        : Kirigami.Theme.highlightedTextColor
+    readonly property color headerTextColor: Kirigami.ColorUtils.brightnessForColor(root.headerColor) === Kirigami.ColorUtils.Light
+        ? (root.darkTheme ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor)
+        : (root.darkTheme ? Kirigami.Theme.textColor : Kirigami.Theme.backgroundColor)
     readonly property real padding: Kirigami.Units.gridUnit
 
     Layout.preferredWidth: Kirigami.Units.gridUnit * 21

@@ -624,7 +624,7 @@ Item {
                                 anchors.margins: 2
                                 radius: root.st.radiusItem
                                 color: favMouse.pressed ? root.st.pressed
-                                    : (favDelegate.isSelected ? root.st.accentSoft : (favMouse.containsMouse ? root.st.hover : root.st.glassRaised))
+                                    : (favDelegate.isSelected ? root.st.accentSoft : (favMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
                                 border.width: root.st.borderWidth
                                 border.color: favDelegate.isSelected ? root.st.accentBorder : root.st.glassBorder
 
@@ -656,6 +656,7 @@ Item {
                                 hoverEnabled: true
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 cursorShape: favDrag.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                                onEntered: root.kbdActive = false
                                 onClicked: mouse => {
                                     if (favDrag.active) return;
                                     root.pinnedIndex = favDelegate.index;
@@ -723,7 +724,7 @@ Item {
                             Layout.preferredHeight: 48
                             radius: root.st.radiusItem
                             color: sugMouse.pressed ? root.st.pressed
-                                : (sugDelegate.isSelected ? root.st.accentSoft : (sugMouse.containsMouse ? root.st.hover : root.st.glassRaised))
+                                : (sugDelegate.isSelected ? root.st.accentSoft : (sugMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
                             border.width: root.st.borderWidth
                             border.color: sugDelegate.isSelected ? root.st.accentBorder : root.st.glassBorder
 
@@ -778,6 +779,7 @@ Item {
                                 hoverEnabled: true
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 cursorShape: Qt.PointingHandCursor
+                                onEntered: root.kbdActive = false
                                 onClicked: mouse => {
                                     root.suggestedIndex = sugDelegate.index;
                                     root.focusSection = "suggested";
@@ -831,7 +833,7 @@ Item {
                                 width: chipLbl.implicitWidth + 18
                                 radius: 13
                                 color: chipMouse.pressed ? root.st.pressed
-                                    : (chipDelegate.isSelected ? root.st.accentSoft : (chipMouse.containsMouse ? root.st.hover : root.st.glassRaised))
+                                    : (chipDelegate.isSelected ? root.st.accentSoft : (chipMouse.containsMouse ? root.st.glassHover : root.st.glassRaised))
                                 border.width: root.st.borderWidth
                                 border.color: chipDelegate.isSelected ? root.st.accentBorder : root.st.glassBorder
 
@@ -850,6 +852,7 @@ Item {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
+                                    onEntered: root.kbdActive = false
                                     onClicked: {
                                         root.chipIndex = chipDelegate.index;
                                         root.focusSection = "chips";
@@ -876,7 +879,7 @@ Item {
                         Layout.preferredHeight: 28
                         Layout.preferredWidth: backRow.implicitWidth + 18
                         radius: root.st.radiusItem
-                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+                        color: backMouse.pressed ? root.st.pressed : (backMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
                         border.width: root.st.borderWidth
                         border.color: root.st.glassBorder
 
@@ -992,7 +995,7 @@ Item {
                     Layout.preferredHeight: 34
                     radius: root.st.radiusItem
                     color: settingsMouse.pressed ? root.st.pressed
-                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.hover : root.st.glassRaised)
+                        : ((settingsMouse.containsMouse || (root.kbdActive && root.focusSection === "settings")) ? root.st.glassHover : root.st.glassRaised)
                     border.width: (root.kbdActive && root.focusSection === "settings") ? 2 : root.st.borderWidth
                     border.color: (root.kbdActive && root.focusSection === "settings") ? root.st.accent : root.st.glassBorder
 

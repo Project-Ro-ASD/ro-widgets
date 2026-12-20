@@ -175,9 +175,17 @@ Item {
         }
 
         RowLayout {
+            id: mainRow
             Layout.fillWidth: true
-            // Kolon uzasa da popup büyümesin; sekme kolonu kendi içinde kayar.
-            Layout.preferredHeight: 380
+            // Size to the active page (clamped 220..420) so short pages like Wi-Fi have no dead space;
+            // the left icon rail scrolls inside this height.
+            readonly property real activePageHeight: {
+                const idx = pageStack.currentIndex
+                const loader = (idx >= 0 && idx < pageStack.children.length) ? pageStack.children[idx] : null
+                const h = loader && loader.item ? loader.item.implicitHeight : 0
+                return Math.max(220, Math.min(420, (h > 0 ? h : 280) + RoTokens.spaceMd * 2))
+            }
+            Layout.preferredHeight: activePageHeight
             spacing: RoTokens.spaceSm
 
             ColumnLayout {
@@ -286,6 +294,7 @@ Item {
                 radius: st.radiusCard
 
                 StackLayout {
+                    id: pageStack
                     anchors.fill: parent
                     anchors.margins: RoTokens.spaceMd
                     currentIndex: root.tabIndex(root.currentTab)

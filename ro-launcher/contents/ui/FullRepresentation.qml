@@ -312,7 +312,7 @@ EmptyPage {
                 width: allAppsRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
                 radius: root.st.radiusItem
                 visible: !normalPageItem.useClassicView && !normalPageItem.isExpanded
-                color: allAppsMouse.pressed ? root.st.pressed : (allAppsMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+                color: allAppsMouse.pressed ? root.st.pressed : (allAppsMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
                 border.color: root.st.glassBorder
                 border.width: root.st.borderWidth
 
@@ -399,6 +399,9 @@ EmptyPage {
 
         MouseArea {
             anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.AllButtons
+            preventStealing: true
             onClicked: {
                 root.powerOverlayVisible = false;
                 categoryDialog.close();

@@ -1041,7 +1041,10 @@ Item {
 
                 MouseArea {
                     id: headerMouse
-                    anchors.fill: parent
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: Math.max(0, parent.width - menuButton.width - 4)
                     hoverEnabled: true
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     cursorShape: Qt.PointingHandCursor
@@ -1564,7 +1567,7 @@ Item {
                     Layout.leftMargin: 2
                     Layout.bottomMargin: 4
                     radius: root.st.radiusItem
-                    color: addMouse.pressed ? root.st.pressed : (addMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+                    color: addMouse.pressed ? root.st.pressed : (addMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
                     border.color: root.st.glassBorder
                     border.width: root.st.borderWidth
 
