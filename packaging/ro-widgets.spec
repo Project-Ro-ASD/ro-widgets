@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.8.5}
+Version:        %{?ro_version}%{!?ro_version:0.8.6}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,13 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sun Dec 20 2026 Project Ro-ASD - 0.8.6-1
+- ro-weather: source attribution moved to the top right; popup spacing tidied
+- ro-launcher: power menu hover no longer flickers (colours animate, scale 1.02)
+- ro-control-center: clicking the keyboard layout switches to the next layout when
+  there are three or fewer; otherwise, or with rorc [ControlCenter] keyboardClick=page,
+  the layout list opens
+
 * Sat Dec 19 2026 Project Ro-ASD - 0.8.5-1
 - ro-launcher: power menu capsules turn soft accent on hover, full accent while pressed
 - ro-control-center: popup battery row always shows percentage and time or charge state
