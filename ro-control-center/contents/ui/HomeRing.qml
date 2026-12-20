@@ -11,6 +11,7 @@ import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 
 ColumnLayout {
+    Kirigami.Theme.inherit: true
     id: root
 
     property var backend
@@ -32,6 +33,16 @@ ColumnLayout {
             return i18n("Performance")
         }
         return i18n("Balanced")
+    }
+
+    function powerProfileIcon(profile) {
+        if (profile === "power-saver") {
+            return "power-profile-power-saver-symbolic"
+        }
+        if (profile === "performance") {
+            return "power-profile-performance-symbolic"
+        }
+        return "power-profile-balanced-symbolic"
     }
 
     function cyclePowerProfile() {
@@ -60,11 +71,15 @@ ColumnLayout {
         radius: st.radiusItem
         color: active ? st.accentSoft : (rowMouse.containsMouse || arrowMouse.containsMouse ? st.hover : "transparent")
 
+        Accessible.role: Accessible.Button
+        Accessible.name: title
+        Accessible.onPressAction: rowRoot.clicked()
+
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 8
-            anchors.rightMargin: 8
-            spacing: 8
+            anchors.leftMargin: RoTokens.spaceSm
+            anchors.rightMargin: rowRoot.hasDetails ? 0 : RoTokens.spaceSm
+            spacing: RoTokens.spaceSm
 
             Kirigami.Icon {
                 Layout.preferredWidth: 18
@@ -83,13 +98,15 @@ ColumnLayout {
 
             PC3.Label {
                 text: rowRoot.statusText
+                Layout.maximumWidth: 100
+                elide: Text.ElideRight
                 color: st.textMuted
                 font.pointSize: st.fontSmall
             }
 
             Item {
                 visible: rowRoot.hasDetails
-                Layout.preferredWidth: 18
+                Layout.preferredWidth: 24
                 Layout.fillHeight: true
 
                 Kirigami.Icon {
@@ -135,11 +152,13 @@ ColumnLayout {
             Layout.preferredHeight: 150
             Layout.alignment: Qt.AlignVCenter
 
+            readonly property bool hasBrt: root.backend ? root.backend.brightnessAvailable : false
+            readonly property string shownRing: (hasBrt && root.activeRing === "brightness") ? "brightness" : "volume"
             readonly property real volVal: root.backend ? root.backend.volume : 0
             readonly property real brtVal: root.backend ? root.backend.brightness : 0
             // Seçili halka vurgu renginde, öbürü soluk; iki halka aynı renkte olunca hangisinin ne olduğu anlaşılmıyordu.
-            readonly property color volColor: root.activeRing === "brightness" ? st.withAlpha(st.accent, 0.35) : st.accent
-            readonly property color brtColor: root.activeRing === "brightness" ? st.accent : st.withAlpha(st.accent, 0.35)
+            readonly property color volColor: shownRing === "brightness" ? st.withAlpha(st.accent, 0.35) : st.accent
+            readonly property color brtColor: shownRing === "brightness" ? st.accent : st.withAlpha(st.accent, 0.35)
 
             Shape {
                 anchors.fill: parent
@@ -179,7 +198,7 @@ ColumnLayout {
 
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: st.border
+                    strokeColor: ringItem.hasBrt ? st.border : "transparent"
                     strokeWidth: 8
                     capStyle: ShapePath.RoundCap
 
@@ -195,7 +214,7 @@ ColumnLayout {
 
                 ShapePath {
                     fillColor: "transparent"
-                    strokeColor: ringItem.brtColor
+                    strokeColor: ringItem.hasBrt ? ringItem.brtColor : "transparent"
                     strokeWidth: 8
                     capStyle: ShapePath.RoundCap
 
@@ -215,14 +234,14 @@ ColumnLayout {
                 spacing: 0
 
                 PC3.Label {
-                    text: Math.round((root.activeRing === "brightness" ? ringItem.brtVal : ringItem.volVal) * 100) + "%"
+                    text: Math.round((ringItem.shownRing === "brightness" ? ringItem.brtVal : ringItem.volVal) * 100) + "%"
                     Layout.alignment: Qt.AlignHCenter
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.6
                     color: Kirigami.Theme.textColor
                 }
 
                 PC3.Label {
-                    text: root.activeRing === "brightness" ? i18n("Brightness") : i18n("Volume")
+                    text: ringItem.shownRing === "brightness" ? i18n("Brightness") : i18n("Volume")
                     Layout.alignment: Qt.AlignHCenter
                     color: st.textMuted
                     font.pointSize: st.fontSmall
@@ -232,23 +251,36 @@ ColumnLayout {
             RowLayout {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: 8
-                spacing: 8
+                anchors.bottomMargin: RoTokens.spaceSm
+                spacing: RoTokens.spaceSm
 
                 Kirigami.Icon {
-                    Layout.preferredWidth: 14
-                    Layout.preferredHeight: 14
+                    Layout.preferredWidth: 16
+                    Layout.preferredHeight: 16
                     source: "audio-volume-high-symbolic"
                     isMask: true
-                    color: st.textMuted
+                    color: ringItem.shownRing === "volume" ? st.accent : st.textMuted
+
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.activeRing = "volume"
+                    }
                 }
 
                 Kirigami.Icon {
-                    Layout.preferredWidth: 14
-                    Layout.preferredHeight: 14
+                    visible: ringItem.hasBrt
+                    Layout.preferredWidth: 16
+                    Layout.preferredHeight: 16
                     source: "display-brightness-symbolic"
                     isMask: true
-                    color: st.textMuted
+                    color: ringItem.shownRing === "brightness" ? st.accent : st.textMuted
+
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.activeRing = "brightness"
+                    }
                 }
             }
 
@@ -295,7 +327,7 @@ ColumnLayout {
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: 4
+            spacing: RoTokens.spaceXs
 
             ToggleRow {
                 iconName: root.backend ? root.backend.networkTileIcon : "network-offline-symbolic"
@@ -364,7 +396,7 @@ ColumnLayout {
             }
 
             ToggleRow {
-                iconName: "power-profile-balanced-symbolic"
+                iconName: root.powerProfileIcon(root.backend ? root.backend.activeProfile : "balanced")
                 title: i18n("Power Profile")
                 statusText: root.powerProfileLabel(root.backend ? root.backend.activeProfile : "balanced")
                 active: root.backend ? (root.backend.activeProfile !== "balanced" && root.backend.activeProfile !== "") : false
@@ -381,15 +413,20 @@ ColumnLayout {
         border.width: st.borderWidth
         border.color: st.glassBorder
 
+        Accessible.role: Accessible.Button
+        Accessible.name: root.backend && root.backend.defaultSink
+            ? (root.backend.defaultSink.description || root.backend.defaultSink.name || i18n("Speaker"))
+            : i18n("Speaker")
+        Accessible.onPressAction: root.sectionRequested("ses")
+
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-            spacing: 8
+            anchors.margins: RoTokens.spaceSm
+            spacing: RoTokens.spaceSm
 
             Kirigami.Icon {
-                Layout.preferredWidth: 18
-                Layout.preferredHeight: 18
+                Layout.preferredWidth: 16
+                Layout.preferredHeight: 16
                 source: "audio-volume-high-symbolic"
                 isMask: true
                 color: Kirigami.Theme.textColor
@@ -405,8 +442,8 @@ ColumnLayout {
             }
 
             Kirigami.Icon {
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
+                Layout.preferredWidth: 14
+                Layout.preferredHeight: 14
                 source: "go-next-symbolic"
                 isMask: true
                 color: st.textMuted
