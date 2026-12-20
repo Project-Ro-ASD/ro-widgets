@@ -161,3 +161,11 @@ msgstr "Bilgisayar şimdi yeniden başlatılsın mı?"
 #: contents/ui/PowerMenu.qml
 msgid "Shut down the computer now?"
 msgstr "Bilgisayar şimdi kapatılsın mı?"
+
+#: contents/ui/layouts/CardsLayout.qml
+msgid "Places"
+msgstr "Yerler"
+
+#: contents/ui/layouts/CompactLayout.qml
+msgid "Suggested"
+msgstr "Önerilen"

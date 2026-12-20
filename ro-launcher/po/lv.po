@@ -163,3 +163,11 @@ msgstr ""
 #: contents/ui/PowerMenu.qml
 msgid "Shut down the computer now?"
 msgstr ""
+
+#: contents/ui/layouts/CardsLayout.qml
+msgid "Places"
+msgstr ""
+
+#: contents/ui/layouts/CompactLayout.qml
+msgid "Suggested"
+msgstr ""
