@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.9.0}
+Version:        %{?ro_version}%{!?ro_version:0.9.1}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,10 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Sun Dec 20 2026 Project Ro-ASD - 0.9.1-1
+- ro-launcher: Restart and Shut Down go straight to KDE's confirmation screen (no second
+  confirmation in the power menu)
+
 * Sun Dec 20 2026 Project Ro-ASD - 0.9.0-1
 - ro-launcher: layout setting (rorc [Launcher] layout) with seven layouts: Ro (new
   default), Classic (previous Ro launcher), KDE Kickoff, category rail, category chips,
