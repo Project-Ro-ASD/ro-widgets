@@ -90,12 +90,16 @@ msgid "Show less"
 msgstr "Daha az göster"
 
 #: servicemenu/ro-launcher-add-to-category.desktop
-msgid "Add to Ro Launcher Favorites"
-msgstr "Ro Launcher Sık Kullanılanlarına Ekle"
+msgid "Ro Launcher"
+msgstr "Ro Başlatıcı"
 
 #: servicemenu/ro-launcher-add-to-category.desktop
-msgid "Add to Ro Launcher Category…"
-msgstr "Ro Launcher Kategorisine Ekle…"
+msgid "Add to Pinned"
+msgstr "Sabitlenmişlere Ekle"
+
+#: servicemenu/ro-launcher-add-to-category.desktop
+msgid "Add to Category…"
+msgstr "Kategoriye Ekle…"
 
 #: servicemenu/ro-launcher-add-to-category
 msgid "Ro Launcher was not found in the panel."

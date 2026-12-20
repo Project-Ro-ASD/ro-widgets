@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Project Ro-ASD
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Bir .desktop dosyasının Name= satırlarına po/<dil>.po çevirilerini Name[<dil>]= olarak ekler.
+"""Bir .desktop dosyasının Name= ve X-KDE-Submenu= satırlarına po/<dil>.po çevirilerini Name[<dil>]= olarak ekler.
 
 Kullanım: tools/desktop-i18n.py <po-klasörü> <girdi.desktop> <çıktı.desktop>
 Yorum satırları atılır; çevirisi olmayan dilde satır eklenmez (İngilizce kalır).
@@ -38,12 +38,13 @@ def main(po_dir, source, target):
         if line.startswith("#"):
             continue
         out.append(line)
-        if line.startswith("Name="):
-            text = line[len("Name="):]
-            for lang, entries in catalogs.items():
-                translated = entries.get(text)
-                if translated:
-                    out.append(f"Name[{lang}]={translated}")
+        for key in ("Name", "X-KDE-Submenu"):
+            if line.startswith(key + "="):
+                text = line[len(key) + 1:]
+                for lang, entries in catalogs.items():
+                    translated = entries.get(text)
+                    if translated:
+                        out.append(f"{key}[{lang}]={translated}")
     Path(target).write_text("\n".join(out) + "\n", encoding="utf-8")
 
 

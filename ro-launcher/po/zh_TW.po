@@ -90,12 +90,16 @@ msgid "Show less"
 msgstr "收合"
 
 #: servicemenu/ro-launcher-add-to-category.desktop
-msgid "Add to Ro Launcher Favorites"
-msgstr "新增到 Ro Launcher 我的最愛"
+msgid "Ro Launcher"
+msgstr ""
 
 #: servicemenu/ro-launcher-add-to-category.desktop
-msgid "Add to Ro Launcher Category…"
-msgstr "新增到 Ro Launcher 分類…"
+msgid "Add to Pinned"
+msgstr ""
+
+#: servicemenu/ro-launcher-add-to-category.desktop
+msgid "Add to Category…"
+msgstr ""
 
 #: servicemenu/ro-launcher-add-to-category
 msgid "Ro Launcher was not found in the panel."
