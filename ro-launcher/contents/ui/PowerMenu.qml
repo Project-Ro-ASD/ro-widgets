@@ -12,7 +12,8 @@ import org.kde.plasma.private.sessions as Sessions
 import org.kde.kirigami as Kirigami
 
 // Shared Ro power menu: trigger button bottom-right + clean Ro card with
-// round icon buttons and labels, plus a confirm step for Restart / Shut Down.
+// round icon buttons and labels. Restart / Shut Down go straight to KDE's confirmation screen (ksmserver); the
+// optional confirm step below stays for actions that set needsConfirm.
 // Consistent with Ro Control Center and login-duz RoPowerMenu.qml.
 // Dimming scrim lives in FullRepresentation.
 Item {
@@ -96,7 +97,7 @@ Item {
             icon: "system-reboot",
             available: session.canReboot,
             danger: true,
-            needsConfirm: true,
+            needsConfirm: false, // KDE onay ekranı zaten soruyor
             question: i18n("Restart the computer now?"),
             run: () => session.requestReboot()
         },
@@ -106,7 +107,7 @@ Item {
             icon: "system-shutdown",
             available: session.canShutdown,
             danger: true,
-            needsConfirm: true,
+            needsConfirm: false, // KDE onay ekranı zaten soruyor
             question: i18n("Shut down the computer now?"),
             run: () => session.requestShutdown()
         }
