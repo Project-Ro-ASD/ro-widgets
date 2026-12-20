@@ -420,3 +420,19 @@ msgstr "Medya kartını göster"
 
 msgid "Show volume and brightness sliders"
 msgstr "Ses ve parlaklık kaydırıcılarını göster"
+
+#: contents/ui/CompactRow.qml:187
+msgid "Click to switch layout"
+msgstr "Düzen değiştirmek için tıklayın"
+
+#: contents/ui/ConfigGeneral.qml:173
+msgid "Clicking the keyboard layout in the panel:"
+msgstr "Paneldeki klavye düzenine tıklayınca:"
+
+#: contents/ui/ConfigGeneral.qml:178
+msgid "Opens the layout list"
+msgstr "Düzen listesi açılır"
+
+#: contents/ui/ConfigGeneral.qml:177
+msgid "Switches to the next layout"
+msgstr "Sıradaki düzene geçer"

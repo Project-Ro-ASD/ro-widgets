@@ -141,11 +141,14 @@ Item {
                 // Normalde nötr cam; üstüne gelince vurgunun ara tonu, basılıyken tam vurgu (kullanıcı kararı 2026-12-19)
                 color: capMouse.pressed ? root.st.accent : (capMouse.containsMouse ? root.st.accentSoft : root.st.glassRaised)
                 border.color: cap.kbdFocused ? Kirigami.Theme.highlightColor
-                    : (capMouse.pressed || capMouse.containsMouse ? root.st.accentBorder : "transparent")
+                    : (capMouse.pressed || capMouse.containsMouse ? root.st.accentBorder : Qt.alpha(root.st.accentBorder, 0))
                 border.width: cap.kbdFocused ? 2 : root.st.borderWidth
-                scale: capMouse.pressed ? 0.98 : (capMouse.containsMouse ? 1.03 : 1.0)
+                scale: capMouse.pressed ? 0.98 : (capMouse.containsMouse ? 1.02 : 1.0)
+                antialiasing: true
+                layer.enabled: false
 
                 Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+                Behavior on border.color { ColorAnimation { duration: root.st.durationShort } }
                 Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
 
                 RowLayout {
@@ -158,6 +161,8 @@ Item {
                         Layout.preferredWidth: 18
                         Layout.preferredHeight: 18
                         color: capMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor
+
+                        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
                     }
 
                     PlasmaComponents.Label {
@@ -165,6 +170,8 @@ Item {
                         text: cap.label
                         font.pointSize: root.st.fontNormal
                         font.weight: Font.Medium
+
+                        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
                     }
                 }
 

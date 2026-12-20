@@ -29,6 +29,8 @@ KCM.SimpleKCM {
     property bool cfg_showSlidersDefault
     property bool cfg_showBatteryPercentage
     property bool cfg_showBatteryPercentageDefault
+    property string cfg_keyboardClick
+    property string cfg_keyboardClickDefault
 
     function hasTrayItem(id) {
         return root.cfg_trayItems !== undefined && root.cfg_trayItems !== null
@@ -164,6 +166,19 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Show battery percentage in panel")
             checked: root.cfg_showBatteryPercentage
             onClicked: root.cfg_showBatteryPercentage = checked
+        }
+
+        QQC2.ComboBox {
+            id: keyboardClickCombo
+            Kirigami.FormData.label: i18n("Clicking the keyboard layout in the panel:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: "switch", text: i18n("Switches to the next layout") },
+                { value: "page", text: i18n("Opens the layout list") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_keyboardClick))
+            onActivated: root.cfg_keyboardClick = currentValue
         }
     }
 }

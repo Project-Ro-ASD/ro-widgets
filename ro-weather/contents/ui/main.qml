@@ -445,10 +445,14 @@ PlasmoidItem {
         }
     }
 
-    // Sabit boyutlu kart: veri gelince ya da yer değişince boyut değişmez.
+    // Açılır pencere yüksekliği içeriğe uyar; yer seçilmemiş/yükleniyor/hata durumunda kart yüksekliği korunur.
     fullRepresentation: Item {
+        readonly property real fittedHeight: root.configured && root.loaded
+            ? contentColumn.implicitHeight + st.spacingLarge * 2
+            : root.cardHeight
+
         Layout.minimumWidth: Kirigami.Units.gridUnit * 20
-        Layout.minimumHeight: root.cardHeight
+        Layout.minimumHeight: fittedHeight
         Layout.preferredWidth: Layout.minimumWidth
         Layout.preferredHeight: Layout.minimumHeight
         Layout.maximumWidth: Layout.minimumWidth
@@ -503,16 +507,43 @@ PlasmoidItem {
         }
 
         ColumnLayout {
-            anchors.fill: parent
+            id: contentColumn
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
             anchors.margins: st.spacingLarge
             visible: root.configured && root.loaded
             spacing: st.spacingMedium
 
-            PC3.Label {
+            RowLayout {
                 Layout.fillWidth: true
-                text: root.placeName
-                elide: Text.ElideRight
-                font.weight: Font.DemiBold
+                spacing: st.spacingSmall
+
+                PC3.Label {
+                    Layout.fillWidth: true
+                    text: root.placeName
+                    elide: Text.ElideRight
+                    font.weight: Font.DemiBold
+                }
+
+                PC3.Label {
+                    Layout.alignment: Qt.AlignRight | Qt.AlignBaseline
+                    Layout.maximumWidth: contentColumn.width * 0.6
+                    horizontalAlignment: Text.AlignRight
+                    text: i18n("Weather data by Open-Meteo.com")
+                    font.pointSize: Kirigami.Theme.smallFont.pointSize
+                    font.underline: attributionMouse.containsMouse
+                    opacity: 0.7
+                    elide: Text.ElideRight
+
+                    MouseArea {
+                        id: attributionMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: Qt.openUrlExternally("https://open-meteo.com/")
+                    }
+                }
             }
 
             RowLayout {
@@ -658,27 +689,6 @@ PlasmoidItem {
                 }
             }
 
-            Item {
-                Layout.fillHeight: true
-            }
-
-            PC3.Label {
-                Layout.fillWidth: true
-                horizontalAlignment: Text.AlignRight
-                text: i18n("Weather data by Open-Meteo.com")
-                font.pointSize: Kirigami.Theme.smallFont.pointSize
-                font.underline: attributionMouse.containsMouse
-                opacity: 0.7
-                elide: Text.ElideRight
-
-                MouseArea {
-                    id: attributionMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Qt.openUrlExternally("https://open-meteo.com/")
-                }
-            }
         }
     }
 }
