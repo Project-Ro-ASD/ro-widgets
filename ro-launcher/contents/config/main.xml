@@ -5,6 +5,10 @@
     http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
     <kcfgfile name=""/>
     <group name="General">
+        <entry name="layout" type="String">
+            <label>Launcher layout: ro (default), classic, rail, cards, compact, chips</label>
+            <default>ro</default>
+        </entry>
         <entry name="icon" type="String">
             <label>The name of the icon used in the compact representation (e.g. on a small panel).</label>
             <default>ro-start</default>

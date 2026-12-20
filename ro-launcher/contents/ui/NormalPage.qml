@@ -1770,116 +1770,22 @@ Item {
         }
 
         // ---------------------------------------------------------
-        // MOD D: Arama Sonuçları Listesi
-        // Stok Kickoff gibi gruplu: Uygulamalar, sonra konumlar, sonra dosyalar...
+        // MOD D: Arama Sonuçları Listesi (shared SearchResultsView)
         // ---------------------------------------------------------
-        ListView {
+        SearchResultsView {
             id: directSearchView
             anchors.fill: parent
             anchors.margins: 8
-            spacing: 4
             visible: root.isSearching
-            clip: true
-            currentIndex: 0
             // Kart uzarken içerik yukarıdan aşağı kayarak ve belirerek gelir
             opacity: root.expandProgress
             transform: Translate { y: -24 * (1 - root.expandProgress) }
-            model: kickoff.runnerModel.count ? kickoff.runnerModel.modelForRow(0) : null
-
-            section.property: "group"
-            section.criteria: ViewSection.FullString
-            section.delegate: PlasmaComponents.Label {
-                required property string section
-                width: directSearchView.width
-                topPadding: 8
-                bottomPadding: 4
-                leftPadding: 12
-                text: section
-                font.pointSize: root.st.fontSmall
-                font.weight: Font.DemiBold
-                color: root.st.textMuted
-                elide: Text.ElideRight
+            onLaunchRequested: (modelRef, rowIndex) => root.launch(modelRef, rowIndex)
+            onContextMenuRequested: (visualDelegate, modelDataRef, mouseX, mouseY) => {
+                root.openNativeActionMenu(visualDelegate, modelDataRef, mouseX, mouseY, true);
             }
-
-            delegate: Rectangle {
-                id: searchDelegate
-                width: directSearchView.width
-                height: 52
-                radius: root.st.radiusItem
-
-                readonly property var view: directSearchView
-                readonly property int index: model.index
-                readonly property string searchItemUrl: model.url ?? ""
-                readonly property string itemFavId: model.favoriteId ?? model.url ?? ""
-                // Enter ile açılacak öğe: vurgu rengi sadece burada
-                readonly property bool isCurrent: ListView.isCurrentItem
-
-                color: isCurrent ? root.st.accentSoft : (sItemMouse.containsMouse ? root.st.hover : "transparent")
-                border.color: isCurrent ? root.st.accentBorder : "transparent"
-                border.width: root.st.borderWidth
-
-                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 12
-                    spacing: 12
-
-                    Kirigami.Icon {
-                        id: searchIconItem
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 32
-                        source: model.decoration ?? model.icon ?? "application-x-executable"
-                    }
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        Layout.alignment: Qt.AlignVCenter
-                        spacing: 2
-
-                        PlasmaComponents.Label {
-                            Layout.fillWidth: true
-                            text: model.display ?? ""
-                            font.pointSize: root.st.fontNormal
-                            font.weight: Font.DemiBold
-                            elide: Text.ElideRight
-                        }
-
-                        PlasmaComponents.Label {
-                            Layout.fillWidth: true
-                            text: model.description ?? ""
-                            font.pointSize: root.st.fontSmall
-                            color: root.st.textMuted
-                            elide: Text.ElideRight
-                            visible: text.length > 0
-                        }
-                    }
-                }
-
-                DragHandler {
-                    id: sDragHandler
-                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
-                    target: null
-                    onActiveChanged: root.performDrag(this, searchDelegate, searchIconItem, searchDelegate.searchItemUrl, searchDelegate.itemFavId)
-                }
-
-                MouseArea {
-                    id: sItemMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
-                    cursorShape: sDragHandler.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
-                    onClicked: mouse => {
-                        if (sDragHandler.active) return;
-                        if (mouse.button === Qt.RightButton) {
-                            root.openNativeActionMenu(searchDelegate, model, mouse.x, mouse.y, true);
-                        } else {
-                            root.launch(directSearchView.model, searchDelegate.index);
-                        }
-                    }
-                }
+            onDragRequested: (handler, delegateItem, iconItem, url, appId) => {
+                root.performDrag(handler, delegateItem, iconItem, url, appId);
             }
         }
     }

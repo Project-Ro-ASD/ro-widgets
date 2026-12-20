@@ -113,3 +113,51 @@ msgstr "Son dosyaları göster"
 
 msgid "Show user name and avatar in header"
 msgstr "Üstte kullanıcı adı ve resmi göster"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Layout:"
+msgstr "Düzen:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Ro (default)"
+msgstr "Ro (varsayılan)"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Classic"
+msgstr "Klasik"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Rail"
+msgstr "Kategori rayı"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Cards"
+msgstr "Kartlar"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Compact"
+msgstr "Kompakt"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Chips"
+msgstr "Kategori çipleri"
+
+#: contents/ui/layouts/RoLayout.qml
+msgid "Pinned"
+msgstr "Sabitlenmiş"
+
+#: contents/ui/layouts/RoLayout.qml
+msgid "Recent"
+msgstr "Son kullanılanlar"
+
+#: contents/ui/layouts/RoLayout.qml
+msgid "Back"
+msgstr "Geri"
+
+#: contents/ui/PowerMenu.qml
+msgid "Restart the computer now?"
+msgstr "Bilgisayar şimdi yeniden başlatılsın mı?"
+
+#: contents/ui/PowerMenu.qml
+msgid "Shut down the computer now?"
+msgstr "Bilgisayar şimdi kapatılsın mı?"

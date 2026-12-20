@@ -16,6 +16,7 @@ SOURCE = REPO_ROOT / "tools" / "shared" / "RoSharedConfig.qml"
 # Sözleşme: widget -> (rorc grubu, anahtar -> tür)
 CONTRACT = {
     "ro-launcher": ("Launcher", {
+        "layout": "string",
         "icon": "string",
         "menuLabel": "string",
         "appNameFormat": "int",

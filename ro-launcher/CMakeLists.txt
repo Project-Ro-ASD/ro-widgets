@@ -28,6 +28,8 @@ QML_SOURCES
     SectionView.qml
     VerticalStackView.qml
     RoSharedConfig.qml
+    SearchResultsView.qml
+    layouts/RoLayout.qml
     main.qml
 RESOURCES
     main.xml

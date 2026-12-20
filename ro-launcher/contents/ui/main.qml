@@ -30,6 +30,7 @@ PlasmoidItem {
     RoSharedConfig {
         group: "Launcher"
         keys: ({
+            layout: "string",
             menuLabel: "string",
             appNameFormat: "int",
             favoritesDisplay: "int",
@@ -230,7 +231,7 @@ PlasmoidItem {
     // and the singleton can't access those
     readonly property real listDelegateHeight: 36
     // Used to show smaller Kickoff on small screens
-    readonly property int minimumGridRowCount: Math.min(Screen.desktopAvailableWidth, Screen.desktopAvailableHeight) * Screen.devicePixelRatio < KickoffSingleton.gridCellSize * 4 + (fullRepresentationItem ? fullRepresentationItem.normalPage.preferredSideBarWidth : KickoffSingleton.gridCellSize * 2) ? 2 : 4
+    readonly property int minimumGridRowCount: Math.min(Screen.desktopAvailableWidth, Screen.desktopAvailableHeight) * Screen.devicePixelRatio < KickoffSingleton.gridCellSize * 4 + (fullRepresentationItem?.normalPage ? fullRepresentationItem.normalPage.preferredSideBarWidth : KickoffSingleton.gridCellSize * 2) ? 2 : 4
     //END
 
     Plasmoid.icon: Plasmoid.configuration.icon

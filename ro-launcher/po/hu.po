@@ -115,3 +115,51 @@ msgstr ""
 
 msgid "Show user name and avatar in header"
 msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Layout:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Ro (default)"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Classic"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Rail"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Cards"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Compact"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Chips"
+msgstr ""
+
+#: contents/ui/layouts/RoLayout.qml
+msgid "Pinned"
+msgstr ""
+
+#: contents/ui/layouts/RoLayout.qml
+msgid "Recent"
+msgstr ""
+
+#: contents/ui/layouts/RoLayout.qml
+msgid "Back"
+msgstr ""
+
+#: contents/ui/PowerMenu.qml
+msgid "Restart the computer now?"
+msgstr ""
+
+#: contents/ui/PowerMenu.qml
+msgid "Shut down the computer now?"
+msgstr ""

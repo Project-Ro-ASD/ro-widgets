@@ -26,6 +26,10 @@ import "code/tools.js" as Tools
 KCM.SimpleKCM {
     id: root
 
+    property string cfg_layout
+    property string cfg_layoutDefault
+    readonly property bool isClassicLayout: layoutCombo.currentValue === "classic"
+
     property string cfg_menuLabel: menuLabel.text
     property string cfg_icon: Plasmoid.configuration.icon
     property alias cfg_appNameFormat: appNameFormat.currentIndex
@@ -47,6 +51,27 @@ KCM.SimpleKCM {
     property alias cfg_showUserHeader: showUserHeaderCheckbox.checked
 
     Kirigami.FormLayout {
+        QQC2.ComboBox {
+            id: layoutCombo
+            Kirigami.FormData.label: i18n("Layout:")
+            textRole: "text"
+            valueRole: "value"
+            model: [
+                { value: "ro", text: i18n("Ro (default)") },
+                { value: "classic", text: i18n("Classic") },
+                { value: "rail", text: i18n("Rail") },
+                { value: "cards", text: i18n("Cards") },
+                { value: "compact", text: i18n("Compact") },
+                { value: "chips", text: i18n("Chips") }
+            ]
+            Component.onCompleted: currentIndex = Math.max(0, indexOfValue(root.cfg_layout || "ro"))
+            onActivated: root.cfg_layout = currentValue
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
         QQC2.Button {
             id: iconButton
 
@@ -221,22 +246,25 @@ KCM.SimpleKCM {
 
         QQC2.CheckBox {
             id: switchCategoryOnHoverCheckbox
+            enabled: root.isClassicLayout
             text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:check", "Switch sidebar categories when hovering over them")
         }
 
         QQC2.CheckBox {
             id: useClassicCategoriesViewCheckbox
+            enabled: root.isClassicLayout
             text: i18n("Use classic categories and places navigation")
         }
 
         QQC2.CheckBox {
             id: showCustomCategoriesCheckbox
+            enabled: root.isClassicLayout
             text: i18n("Show custom categories")
         }
 
         QQC2.CheckBox {
             id: showAddCategoryButtonCheckbox
-            enabled: showCustomCategoriesCheckbox.checked
+            enabled: root.isClassicLayout && showCustomCategoriesCheckbox.checked
             text: i18n("Show the + button for new categories")
         }
 
@@ -274,6 +302,7 @@ KCM.SimpleKCM {
 
         QQC2.RadioButton {
             id: paneSwapOff
+            enabled: root.isClassicLayout
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@label:group prefix for radio button group", "Sidebar position:")
             text: mirrored ? i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio sidebar position", "Right") : i18ndc("plasma_applet_org.kde.plasma.kickoff", "option:radio sidebar position", "Left")
             QQC2.ButtonGroup.group: paneSwapGroup
@@ -283,6 +312,7 @@ KCM.SimpleKCM {
 
         QQC2.RadioButton {
             id: paneSwapOn
+            enabled: root.isClassicLayout
             text: mirrored ? i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio sidebar position", "Left") : i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio sidebar position", "Right")
             QQC2.ButtonGroup.group: paneSwapGroup
             property int index: 1
@@ -291,6 +321,7 @@ KCM.SimpleKCM {
 
         QQC2.RadioButton {
             id: showFavoritesInGrid
+            enabled: root.isClassicLayout
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@title:group prefix for radio button group", "Show favorites:")
             text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio Part of a sentence: 'Show favorites in a grid'", "In a grid")
             QQC2.ButtonGroup.group: favoritesDisplayGroup
@@ -300,6 +331,7 @@ KCM.SimpleKCM {
 
         QQC2.RadioButton {
             id: showFavoritesInList
+            enabled: root.isClassicLayout
             text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio Part of a sentence: 'Show favorites in a list'", "In a list")
             QQC2.ButtonGroup.group: favoritesDisplayGroup
             property int index: 1
@@ -308,6 +340,7 @@ KCM.SimpleKCM {
 
         QQC2.RadioButton {
             id: showAppsInGrid
+            enabled: root.isClassicLayout
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@title:group prefix for radio button group", "Show other applications:")
             text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio Part of a sentence: 'Show other applications in a grid'", "In a grid")
             QQC2.ButtonGroup.group: applicationsDisplayGroup
@@ -317,6 +350,7 @@ KCM.SimpleKCM {
 
         QQC2.RadioButton {
             id: showAppsInList
+            enabled: root.isClassicLayout
             text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@option:radio Part of a sentence: 'Show other applications in a list'", "In a list")
             QQC2.ButtonGroup.group: applicationsDisplayGroup
             property int index: 1

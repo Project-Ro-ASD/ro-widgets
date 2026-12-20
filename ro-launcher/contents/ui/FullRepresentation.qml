@@ -1,5 +1,6 @@
 /*
     SPDX-FileCopyrightText: 2026 Hasan OKSUZ
+    SPDX-FileCopyrightText: 2026 Project Ro-ASD
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -12,15 +13,64 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.ksvg as KSvg
 import Qt5Compat.GraphicalEffects
+import "layouts"
 
 // Popup'ın dış kenarı ve köşeleri Plasma temasının "dialogs/background" SVG'sinden gelir;
 // yuvarlaklık launcher'da değil temada ayarlanır.
+//
+// ============================================================================
+// LAYOUT SWITCHER CONTRACT
+// ============================================================================
+// Layouts are loaded dynamically by `layoutLoader` based on
+// `Plasmoid.configuration.layout`. Supported values:
+//   - "ro"      (default) -> layouts/RoLayout.qml
+//   - "classic"           -> Header + NormalPage + bottom-left All Apps button
+//   - "rail", "cards", "compact", "chips" (planned; currently fall back to "ro")
+// Unknown values also fall back to "ro".
+//
+// Every layout component placed under `contents/ui/layouts/` MUST:
+//   0. Include `import ".."` to access shared components and singletons
+//      (`Style`, `ActionMenu`, `SearchResultsView`, `KickoffDropArea`, etc.).
+//   1. Inherit Kirigami.Theme from this popup and create a local `Style` instance
+//      (`Style { id: styleItem }`) so colors always resolve in popup context (WGT-07).
+//   2. Read models from the `kickoff` root context (`kickoff.rootModel`,
+//      `kickoff.rootModel.favoritesModel`, `kickoff.runnerModel`,
+//      `kickoff.computerModel`, `kickoff.recentDocsModel`, `kickoff.recentAppsModel`,
+//      `kickoff.recentUsageModel`, `kickoff.categoryStore`).
+//   3. Assign `kickoff.searchField` to its TextField and `kickoff.contentArea` to
+//      its content root item so global Kicker bindings work.
+//   4. Reuse `SearchResultsView.qml` to display `kickoff.runnerModel` results
+//      when the user types in the search field.
+//   5. Reuse `ActionMenu` (singleton) and `Tools.createFavoriteActions` for
+//      right-click context menus (pin/unpin, categories, edit, etc.), and
+//      `model.trigger(rowIndex, "", null)` to launch items (closing via
+//      `kickoff.expanded = false` when `closeRequested && kickoff.hideOnWindowDeactivate`).
+//   6. Expose the following properties/signals/methods for FullRepresentation:
+//        - property bool powerOverlayVisible   (bound from FullRepresentation)
+//        - property int powerKbdIndex          (bound from FullRepresentation)
+//        - signal powerOverlayToggleRequested()
+//        - signal powerOverlayCloseRequested()
+//        - signal powerKbdActivated(int index)
+//        - function resetToHome()              (called when popup closes)
+//        - function focusInitial()             (called when popup opens)
+//   7. Reserve bottom-right space for the shared `PowerMenu` trigger button
+//      (34x34 at rightMargin 14 / bottomMargin 14 for new layouts; 38x38 at
+//      rightMargin 12 / bottomMargin 8 for "classic").
+//   8. Reuse existing shared views where appropriate (`ApplicationsPage.qml`,
+//      `PlacesPage.qml`, `KickoffGridView.qml`, `KickoffListView.qml`,
+//      `KickoffDropArea.qml`, `SearchResultsView.qml`).
+// ============================================================================
 EmptyPage {
     id: root
 
     // Renk seti popup'tan açıkça kalıtılsın. Yazılmayınca buradaki ve doğrudan çocuklardaki (başlık, güç menüsü,
     // kategori penceresi) Style örnekleri Kirigami.Theme'i siyah okuyordu: arama çubuğunda siyah kenar, simsiyah kartlar.
     Kirigami.Theme.inherit: true
+
+    readonly property string configuredLayout: String(Plasmoid.configuration.layout ?? "ro")
+    // Unknown values and not-yet-implemented layouts (rail, cards, compact, chips) fall back to "ro".
+    readonly property string effectiveLayout: configuredLayout === "classic" ? "classic" : "ro"
+    readonly property bool isClassicLayout: effectiveLayout === "classic"
 
     readonly property bool useClassic: Plasmoid.configuration.useClassicCategoriesView ?? false
     // Tema renkleri bu bileşenin bulunduğu yerden (popup) kalıtılsın diye yerel örnek
@@ -29,135 +79,184 @@ EmptyPage {
         id: styleItem
     }
 
-    // Klasik modda çift sütun sığsın diye genişliği 700px yapıyoruz
+    // Shared power overlay state across all layouts
+    property bool powerOverlayVisible: false
+    property int powerKbdIndex: -1
+
     // WGT-09: tasarım ölçüleri mantıksal piksel (ekran ölçeğiyle büyür) ama ekranın kullanılabilir alanını aşamaz.
-    // Küçük ekranda büyük ölçekte (ör. 1280×800 %150 = 853×533) sabit 560 yükseklik popup'ı ekrandan taşırıyordu.
-    // Panel ve popup kenarı için 4 gridUnit pay; Wayland'de desktopAvailable* panel alanını düşmeyebilir.
     readonly property real screenFitWidth: Screen.desktopAvailableWidth - Kirigami.Units.gridUnit * 2
     readonly property real screenFitHeight: Screen.desktopAvailableHeight - Kirigami.Units.gridUnit * 4
-    // Varsayılan boyut kullanılabilir ekran alanıyla orantılıdır (mantıksal piksel: ekran ölçeği zaten içinde, yani
-    // %100 / %150 / %200 ölçekte aynı oranlar): yükseklik alanın ~%60'ı (en az 420, en çok 720), genişlik ~%34'ü
-    // (en az 660, en çok 860). 720p'de popup ekranın yarısına yakın kalır, 1440p/4K'da dev kalmaz, küçücük de olmaz.
-    // Izgaralar satırı doldurur (hücre en az 90 px): varsayılan 660 px'te ana ekranda 6 sütun × 102 px, sekme
-    // ekranında 5 sütun × 91 px; ana ekranın kaydırma çubuğu kartların dışında. Kullanıcı popup'ı büyütüp küçültebilir
-    // (Plasma boyutu hatırlar).
     readonly property real availWidth: Screen.desktopAvailableWidth
     readonly property real availHeight: Screen.desktopAvailableHeight
-    Layout.minimumWidth: Math.min(useClassic ? 660 : 540, screenFitWidth)
-    Layout.preferredWidth: Math.min(Math.max(useClassic ? 720 : 660, Math.round(availWidth * 0.34)), 860, screenFitWidth)
+
+    Layout.minimumWidth: Math.min((isClassicLayout && useClassic) ? 660 : 540, screenFitWidth)
+    Layout.preferredWidth: Math.min(Math.max((isClassicLayout && useClassic) ? 720 : 640, Math.round(availWidth * 0.34)), 860, screenFitWidth)
     Layout.maximumWidth: Math.min(860, screenFitWidth)
 
     Layout.minimumHeight: Math.min(420, screenFitHeight)
     Layout.preferredHeight: Math.min(Math.max(420, Math.round(availHeight * 0.60)), 720, screenFitHeight)
     Layout.maximumHeight: Math.min(720, screenFitHeight)
 
-    property alias normalPage: normalPageItem
+    // Exposed for main.qml compatibility (only non-null when "classic" is active)
+    readonly property Item normalPage: layoutLoader.item?.normalPage ?? null
 
     Connections {
         target: kickoff
         function onExpandedChanged() {
             if (!kickoff.expanded) {
-                if (normalPageItem) {
-                    normalPageItem.resetToHome();
+                root.powerOverlayVisible = false;
+                if (layoutLoader.item && typeof layoutLoader.item.resetToHome === "function") {
+                    layoutLoader.item.resetToHome();
                 }
-            } else {
-                // Odak arama alanına değil sayfaya: imleç yanıp sönmez, yazılan harfler yine aramaya gider
+            } else if (layoutLoader.item && typeof layoutLoader.item.focusInitial === "function") {
+                layoutLoader.item.focusInitial();
+            }
+        }
+    }
+
+    Loader {
+        id: layoutLoader
+        anchors.fill: parent
+        sourceComponent: root.isClassicLayout ? classicComponent : roLayoutComponent
+        onLoaded: {
+            if (item && typeof item.resetToHome === "function") {
+                item.resetToHome();
+            }
+            if (item && typeof item.focusInitial === "function") {
+                item.focusInitial();
+            }
+        }
+    }
+
+    // "ro" layout (default, Prototype A)
+    Component {
+        id: roLayoutComponent
+
+        RoLayout {
+            id: roLayout
+            powerOverlayVisible: root.powerOverlayVisible
+            powerKbdIndex: root.powerKbdIndex
+            onPowerOverlayToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
+            onPowerOverlayCloseRequested: root.powerOverlayVisible = false
+            onPowerKbdActivated: index => powerMenu.activate(index)
+        }
+    }
+
+    // "classic" layout: today's Header + NormalPage + bottom-left All Applications button unchanged
+    Component {
+        id: classicComponent
+
+        Item {
+            id: classicRoot
+            property alias normalPage: normalPageItem
+            property bool powerOverlayVisible: root.powerOverlayVisible
+            property int powerKbdIndex: root.powerKbdIndex
+
+            function resetToHome() {
+                normalPageItem.resetToHome();
+            }
+
+            function focusInitial() {
                 normalPageItem.forceActiveFocus();
             }
+
+            onPowerOverlayVisibleChanged: {
+                if (normalPageItem.powerOverlayVisible !== powerOverlayVisible) {
+                    normalPageItem.powerOverlayVisible = powerOverlayVisible;
+                }
+            }
+
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: 4
+
+                Header {
+                    id: headerItem
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 52
+                    overlayOpen: root.powerOverlayVisible
+                    onBackgroundClicked: normalPageItem.resetToHome()
+                    onSearchRequested: normalPageItem.openSubPages()
+                    onSearchAccepted: normalPageItem.activateSearchResult()
+                    onSearchNavigate: delta => normalPageItem.moveSearchSelection(delta)
+                    onOverlayCloseRequested: root.powerOverlayVisible = false
+                    Component.onCompleted: kickoff.header = headerItem
+                }
+
+                NormalPage {
+                    id: normalPageItem
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    onPowerOverlayVisibleChanged: {
+                        if (root.powerOverlayVisible !== powerOverlayVisible) {
+                            root.powerOverlayVisible = powerOverlayVisible;
+                        }
+                    }
+                    onPowerKbdIndexChanged: root.powerKbdIndex = powerKbdIndex
+                    onPowerKbdActivated: index => powerMenu.activate(index)
+                }
+            }
+
+            Rectangle {
+                id: allAppsButton
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                anchors.leftMargin: 12
+                anchors.bottomMargin: 8
+                height: 38
+                width: allAppsRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
+                radius: root.st.radiusItem
+                visible: !normalPageItem.useClassicView && !normalPageItem.isExpanded
+                color: allAppsMouse.pressed ? root.st.pressed : (allAppsMouse.containsMouse ? root.st.hover : root.st.glassRaised)
+                border.color: root.st.glassBorder
+                border.width: root.st.borderWidth
+
+                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+
+                RowLayout {
+                    id: allAppsRow
+                    anchors.centerIn: parent
+                    spacing: Kirigami.Units.smallSpacing
+
+                    Kirigami.Icon {
+                        Layout.preferredWidth: 16
+                        Layout.preferredHeight: 16
+                        source: "applications-all"
+                    }
+                    PlasmaComponents.Label {
+                        text: i18nd("libkicker", "All Applications")
+                        font.pointSize: root.st.fontNormal
+                    }
+                    Kirigami.Icon {
+                        Layout.preferredWidth: 16
+                        Layout.preferredHeight: 16
+                        source: allAppsButton.LayoutMirroring.enabled ? "go-previous-symbolic" : "go-next-symbolic"
+                        isMask: true
+                        color: root.st.textMuted
+                    }
+                }
+
+                MouseArea {
+                    id: allAppsMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        normalPageItem.currentTab = 0;
+                        normalPageItem.openSubPages();
+                    }
+                }
+
+                Accessible.role: Accessible.Button
+                Accessible.name: i18nd("libkicker", "All Applications")
+            }
         }
     }
 
-    // Güç menüsü açılınca arkadaki her şey kararır (scrim aşağıda)
-    Item {
-        id: content
-        anchors.fill: parent
-
-        ColumnLayout {
-            anchors.fill: parent
-            spacing: 4
-
-            Header {
-                id: headerItem
-                Layout.fillWidth: true
-                Layout.preferredHeight: 52
-                overlayOpen: normalPageItem.powerOverlayVisible
-                onBackgroundClicked: normalPageItem.resetToHome()
-                onSearchRequested: normalPageItem.openSubPages()
-                onSearchAccepted: normalPageItem.activateSearchResult()
-                onSearchNavigate: delta => normalPageItem.moveSearchSelection(delta)
-                onOverlayCloseRequested: normalPageItem.powerOverlayVisible = false
-            }
-
-            NormalPage {
-                id: normalPageItem
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-            }
-        }
-    }
-
-    // Karartma: popup penceresinin tamamını (tema çerçevesi dahil) kaplar ve şeklini temanın
-    // dialog SVG'sinden alır; tema köşeleri nasıl çizerse karartma da birebir o şekle oturur.
-    // Modern ana ekranda tüm uygulamalara giden yol: yeni kullanıcı uygulama listesini aramaz.
-    // Güç düğmesinin karşısında, alt şeritte; kaydırılan alanın içinde kaybolmaz.
-    Rectangle {
-        id: allAppsButton
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-        anchors.leftMargin: 12
-        anchors.bottomMargin: 8
-        height: 38
-        width: allAppsRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
-        radius: root.st.radiusItem
-        visible: !normalPageItem.useClassicView && !normalPageItem.isExpanded
-        color: allAppsMouse.pressed ? root.st.pressed : (allAppsMouse.containsMouse ? root.st.hover : root.st.glassRaised)
-        border.color: root.st.glassBorder
-        border.width: root.st.borderWidth
-
-        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
-
-        RowLayout {
-            id: allAppsRow
-            anchors.centerIn: parent
-            spacing: Kirigami.Units.smallSpacing
-
-            Kirigami.Icon {
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                source: "applications-all"
-            }
-            PlasmaComponents.Label {
-                text: i18nd("libkicker", "All Applications")
-                font.pointSize: root.st.fontNormal
-            }
-            Kirigami.Icon {
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                source: allAppsButton.LayoutMirroring.enabled ? "go-previous-symbolic" : "go-next-symbolic"
-                isMask: true
-                color: root.st.textMuted
-            }
-        }
-
-        MouseArea {
-            id: allAppsMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                normalPageItem.currentTab = 0;
-                normalPageItem.openSubPages();
-            }
-        }
-
-        Accessible.role: Accessible.Button
-        Accessible.name: i18nd("libkicker", "All Applications")
-    }
-
+    // Shared dimming scrim (covers dialog frame via dialogs/background SVG mask)
     Item {
         id: scrim
 
-        // İçeriğin pencere içindeki konumu (dialog kenar boşlukları); boyut değişince yeniden hesaplanır
         readonly property point windowOffset: {
             root.width; root.height; root.Window.width; root.Window.height;
             return parent ? parent.mapToItem(null, 0, 0) : Qt.point(0, 0);
@@ -168,7 +267,7 @@ EmptyPage {
         height: root.Window.height > 0 ? root.Window.height : root.height
 
         visible: opacity > 0
-        opacity: normalPageItem.powerOverlayVisible || categoryDialog.open ? 1.0 : 0.0
+        opacity: root.powerOverlayVisible || categoryDialog.open ? 1.0 : 0.0
         Behavior on opacity { NumberAnimation { duration: root.st.durationShort } }
 
         KSvg.FrameSvgItem {
@@ -185,7 +284,6 @@ EmptyPage {
             visible: false
         }
 
-        // Şeffaf temalarda SVG'nin alfa değeri düşük olabilir; eşik maskesi şekli alır ama rengi soldurmaz
         ThresholdMask {
             anchors.fill: parent
             source: scrimFill
@@ -197,26 +295,23 @@ EmptyPage {
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                normalPageItem.powerOverlayVisible = false;
+                root.powerOverlayVisible = false;
                 categoryDialog.close();
             }
         }
     }
 
+    // Shared redesigned PowerMenu used by both "ro" and "classic"
     PowerMenu {
         id: powerMenu
         anchors.fill: parent
-        open: normalPageItem.powerOverlayVisible
-        kbdIndex: normalPageItem.powerKbdIndex
-        onToggleRequested: normalPageItem.powerOverlayVisible = !normalPageItem.powerOverlayVisible
-        onCloseRequested: normalPageItem.powerOverlayVisible = false
-    }
-
-    Connections {
-        target: normalPageItem
-        function onPowerKbdActivated(index) {
-            powerMenu.activate(index);
-        }
+        open: root.powerOverlayVisible
+        kbdIndex: root.powerKbdIndex
+        triggerSize: root.isClassicLayout ? 38 : 34
+        triggerRightMargin: root.isClassicLayout ? 12 : 14
+        triggerBottomMargin: root.isClassicLayout ? 8 : 14
+        onToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
+        onCloseRequested: root.powerOverlayVisible = false
     }
 
     // Kategori adı / silme onayı (CategoryStore isteğiyle açılır)
@@ -225,13 +320,5 @@ EmptyPage {
         anchors.fill: parent
         store: kickoff.categoryStore
         z: 10
-    }
-
-    Component.onCompleted: {
-        kickoff.header = headerItem;
-        if (normalPageItem) {
-            normalPageItem.resetToHome();
-        }
-        normalPageItem.forceActiveFocus();
     }
 }
