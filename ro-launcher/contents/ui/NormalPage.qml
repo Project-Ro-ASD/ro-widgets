@@ -954,7 +954,7 @@ Item {
         readonly property int rows: Math.ceil(appCount / columns)
         readonly property int visibleRows: showAll ? rows : Math.min(rows, 2)
 
-        implicitHeight: cardColumn.implicitHeight + 20
+        implicitHeight: cardColumn.implicitHeight + RoTokens.spaceMd * 2
         color: root.st.glass
         radius: root.st.radiusCard
         border.color: catDropArea.dropHighlight ? Kirigami.Theme.highlightColor : root.st.glassBorder
@@ -1020,8 +1020,8 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 10
-            spacing: 4
+            anchors.margins: RoTokens.spaceMd
+            spacing: RoTokens.spaceXs
 
             // Başlık
             Item {
@@ -1073,9 +1073,9 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: card.category?.name ?? ""
-                        font.pointSize: root.st.fontSmall
+                        font.pointSize: root.st.fontNormal
                         font.weight: Font.DemiBold
-                        color: root.st.textMuted
+                        color: Kirigami.Theme.textColor
                         elide: Text.ElideRight
                     }
 
@@ -1236,12 +1236,12 @@ Item {
             ColumnLayout {
                 id: homeColumn
                 width: homeFlick.width
-                spacing: 10
+                spacing: RoTokens.spaceMd
 
                 // Favoriler kartı: bütün satırlar görünür, kaydırma dıştaki alanda
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: favColumn.implicitHeight + 20
+                    Layout.preferredHeight: favColumn.implicitHeight + RoTokens.spaceMd * 2
                     color: root.st.glass
                     radius: root.st.radiusCard
                     border.color: root.st.glassBorder
@@ -1250,14 +1250,14 @@ Item {
                     ColumnLayout {
                         id: favColumn
                         anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 4
+                        anchors.margins: RoTokens.spaceMd
+                        spacing: RoTokens.spaceXs
 
                         PlasmaComponents.Label {
                             text: i18nd("libkicker", "Favorites")
-                            font.pointSize: root.st.fontSmall
+                            font.pointSize: root.st.fontNormal
                             font.weight: Font.DemiBold
-                            color: root.st.textMuted
+                            color: Kirigami.Theme.textColor
                             Layout.leftMargin: 6
                             Layout.topMargin: 2
                         }
@@ -1433,7 +1433,7 @@ Item {
                 Rectangle {
                     id: recentFilesCard
                     Layout.fillWidth: true
-                    Layout.preferredHeight: recentColumn.implicitHeight + 20
+                    Layout.preferredHeight: recentColumn.implicitHeight + RoTokens.spaceMd * 2
                     visible: root.hasRecentFiles()
                     color: root.st.glass
                     radius: root.st.radiusCard
@@ -1446,14 +1446,14 @@ Item {
                     ColumnLayout {
                         id: recentColumn
                         anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 4
+                        anchors.margins: RoTokens.spaceMd
+                        spacing: RoTokens.spaceXs
 
                         PlasmaComponents.Label {
                             text: i18n("Recent Files")
-                            font.pointSize: root.st.fontSmall
+                            font.pointSize: root.st.fontNormal
                             font.weight: Font.DemiBold
-                            color: root.st.textMuted
+                            color: Kirigami.Theme.textColor
                             Layout.leftMargin: 6
                             Layout.topMargin: 2
                         }
@@ -1515,7 +1515,7 @@ Item {
                                                 readonly property string sub: root.recentFileSubtitle(model.url ?? model.favoriteId, model.description)
                                                 visible: sub.length > 0
                                                 text: sub
-                                                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                                                font.pointSize: root.st.fontSmall
                                                 color: root.st.textMuted
                                                 elide: Text.ElideMiddle
                                             }
@@ -1565,7 +1565,7 @@ Item {
                     Layout.bottomMargin: 4
                     radius: root.st.radiusItem
                     color: addMouse.pressed ? root.st.pressed : (addMouse.containsMouse ? root.st.hover : root.st.glassRaised)
-                    border.color: root.st.border
+                    border.color: root.st.glassBorder
                     border.width: root.st.borderWidth
 
                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -1575,6 +1575,8 @@ Item {
                         width: 18
                         height: 18
                         source: "list-add"
+                        isMask: true
+                        color: Kirigami.Theme.textColor
                     }
 
                     MouseArea {
@@ -1671,7 +1673,7 @@ Item {
                 Layout.topMargin: 12
                 Layout.bottomMargin: 12
                 Layout.preferredWidth: 1
-                color: root.st.divider
+                color: root.st.glassBorder
             }
 
             Item {
@@ -1912,7 +1914,7 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: height / 2
+                    radius: root.st.radiusItem
                     color: cTab.active ? root.st.accentSoft : (cTabMouse.containsMouse ? root.st.hover : "transparent")
 
                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -1976,7 +1978,7 @@ Item {
         anchors.bottomMargin: 5
         width: 44
         height: 44
-        radius: 22
+        radius: root.st.radiusItem + 3
         z: 5
         color: "transparent"
         border.color: Kirigami.Theme.highlightColor

@@ -16,7 +16,7 @@ import org.kde.kcmutils as KCM
 
 Item {
     id: root
-    height: 54
+    height: 52
 
     signal backgroundClicked()
     signal searchRequested()
@@ -83,14 +83,14 @@ Item {
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: 12
-        anchors.rightMargin: 12
-        spacing: 12
+        anchors.leftMargin: RoTokens.spaceMd
+        anchors.rightMargin: RoTokens.spaceMd
+        spacing: RoTokens.spaceMd
 
         // Profil Alanı
         RowLayout {
             Layout.alignment: Qt.AlignVCenter
-            spacing: 8
+            spacing: RoTokens.spaceSm
             visible: root.showUserHeader
 
             Item {
@@ -102,7 +102,7 @@ Item {
                     anchors.fill: parent
                     radius: width / 2
                     color: root.st.glassRaised
-                    border.color: root.st.border
+                    border.color: root.st.glassBorder
                     border.width: root.st.borderWidth
                 }
 
@@ -137,6 +137,8 @@ Item {
                     width: 20
                     height: 20
                     source: "user"
+                    isMask: true
+                    color: Kirigami.Theme.textColor
                     visible: userAvatarImg.status !== Image.Ready || userAvatarImg.source.toString().length === 0
                 }
 
@@ -171,9 +173,11 @@ Item {
 
             Kirigami.Icon {
                 anchors.centerIn: parent
-                width: 22
-                height: 22
+                width: 18
+                height: 18
                 source: "configure"
+                isMask: true
+                color: Kirigami.Theme.textColor
             }
 
             MouseArea {
@@ -190,25 +194,26 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 38
             Layout.alignment: Qt.AlignVCenter
-            radius: height / 2
+            radius: root.st.radiusItem
             color: root.st.glassRaised
             // Vurgu rengi sadece odaktayken. Kalınlık sabit: değişirse içerik kaymış gibi görünüyor.
-            border.color: innerSearch.activeFocus ? root.st.accent : root.st.border
+            border.color: innerSearch.activeFocus ? root.st.accent : root.st.glassBorder
             border.width: root.st.borderWidth
 
             Behavior on border.color { ColorAnimation { duration: root.st.durationShort } }
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 14
-                anchors.rightMargin: 12
-                spacing: 8
+                anchors.leftMargin: RoTokens.spaceMd
+                anchors.rightMargin: RoTokens.spaceMd
+                spacing: RoTokens.spaceSm
 
                 Kirigami.Icon {
                     Layout.preferredWidth: 18
                     Layout.preferredHeight: 18
                     source: "search"
-                    opacity: 0.6
+                    isMask: true
+                    color: root.st.textMuted
                 }
 
                 QQC2.TextField {
@@ -266,6 +271,8 @@ Item {
                     Layout.preferredWidth: 16
                     Layout.preferredHeight: 16
                     source: "edit-clear"
+                    isMask: true
+                    color: Kirigami.Theme.textColor
                     // Yerini hep korusun: görünüp kaybolurken metin alanı daralıp genişlemesin
                     readonly property bool shown: innerSearch.text.length > 0
                     enabled: shown

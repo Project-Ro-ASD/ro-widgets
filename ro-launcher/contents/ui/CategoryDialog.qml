@@ -144,7 +144,7 @@ Item {
         Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
         border.color: activeFocus ? Kirigami.Theme.focusColor
             : (destructive && btnMouse.containsMouse) ? negative
-            : (primary ? root.st.accentBorder : root.st.border)
+            : (primary ? root.st.accentBorder : root.st.glassBorder)
         border.width: activeFocus ? 2 : root.st.borderWidth
 
         Accessible.role: Accessible.Button

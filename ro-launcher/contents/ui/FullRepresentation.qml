@@ -108,10 +108,10 @@ EmptyPage {
         anchors.bottomMargin: 8
         height: 38
         width: allAppsRow.implicitWidth + 2 * Kirigami.Units.largeSpacing
-        radius: height / 2
+        radius: root.st.radiusItem
         visible: !normalPageItem.useClassicView && !normalPageItem.isExpanded
         color: allAppsMouse.pressed ? root.st.pressed : (allAppsMouse.containsMouse ? root.st.hover : root.st.glassRaised)
-        border.color: root.st.border
+        border.color: root.st.glassBorder
         border.width: root.st.borderWidth
 
         Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -133,7 +133,9 @@ EmptyPage {
             Kirigami.Icon {
                 Layout.preferredWidth: 16
                 Layout.preferredHeight: 16
-                source: allAppsButton.LayoutMirroring.enabled ? "go-previous" : "go-next"
+                source: allAppsButton.LayoutMirroring.enabled ? "go-previous-symbolic" : "go-next-symbolic"
+                isMask: true
+                color: root.st.textMuted
             }
         }
 

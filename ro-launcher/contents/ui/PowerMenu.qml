@@ -55,10 +55,10 @@ Item {
         anchors.bottomMargin: 8
         width: 38
         height: 38
-        radius: height / 2
+        radius: root.st.radiusItem
         // Sadece bu düğme "tehlike" rengini kullanır
         color: pwrMouse.containsMouse || root.open ? root.st.danger : root.st.glassRaised
-        border.color: root.st.border
+        border.color: root.st.glassBorder
         border.width: root.st.borderWidth
 
         Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -68,6 +68,7 @@ Item {
             width: 18
             height: 18
             source: "system-shutdown"
+            isMask: true
             color: pwrMouse.containsMouse || root.open ? root.st.onDanger : Kirigami.Theme.textColor
         }
 
@@ -136,7 +137,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredWidth: capsuleGrid.capWidth
                 Layout.fillHeight: true
-                radius: height / 2
+                radius: root.st.radiusItem
                 opacity: enabled ? 1.0 : 0.4
                 // Normalde nötr cam; üstüne gelince vurgunun ara tonu, basılıyken tam vurgu (kullanıcı kararı 2026-12-19)
                 color: capMouse.pressed ? root.st.accent : (capMouse.containsMouse ? root.st.accentSoft : root.st.glassRaised)
