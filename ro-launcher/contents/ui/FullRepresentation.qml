@@ -25,7 +25,9 @@ import "layouts"
 // `Plasmoid.configuration.layout`. Supported values:
 //   - "ro"      (default) -> layouts/RoLayout.qml
 //   - "classic"           -> Header + NormalPage + bottom-left All Apps button
-//   - "rail", "cards", "compact", "chips" (planned; currently fall back to "ro")
+//   - "rail"              -> layouts/RailLayout.qml
+//   - "chips"             -> layouts/ChipsLayout.qml
+//   - "cards", "compact" (planned; currently fall back to "ro")
 // Unknown values also fall back to "ro".
 //
 // Every layout component placed under `contents/ui/layouts/` MUST:
@@ -68,8 +70,10 @@ EmptyPage {
     Kirigami.Theme.inherit: true
 
     readonly property string configuredLayout: String(Plasmoid.configuration.layout ?? "ro")
-    // Unknown values and not-yet-implemented layouts (rail, cards, compact, chips) fall back to "ro".
-    readonly property string effectiveLayout: configuredLayout === "classic" ? "classic" : "ro"
+    // Unknown values and not-yet-implemented layouts (cards, compact) fall back to "ro".
+    readonly property string effectiveLayout: (configuredLayout === "classic"
+        || configuredLayout === "rail"
+        || configuredLayout === "chips") ? configuredLayout : "ro"
     readonly property bool isClassicLayout: effectiveLayout === "classic"
 
     readonly property bool useClassic: Plasmoid.configuration.useClassicCategoriesView ?? false
@@ -117,7 +121,14 @@ EmptyPage {
     Loader {
         id: layoutLoader
         anchors.fill: parent
-        sourceComponent: root.isClassicLayout ? classicComponent : roLayoutComponent
+        sourceComponent: {
+            switch (root.effectiveLayout) {
+            case "classic": return classicComponent;
+            case "rail": return railLayoutComponent;
+            case "chips": return chipsLayoutComponent;
+            default: return roLayoutComponent;
+            }
+        }
         onLoaded: {
             if (item && typeof item.resetToHome === "function") {
                 item.resetToHome();
@@ -134,6 +145,34 @@ EmptyPage {
 
         RoLayout {
             id: roLayout
+            powerOverlayVisible: root.powerOverlayVisible
+            powerKbdIndex: root.powerKbdIndex
+            onPowerOverlayToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
+            onPowerOverlayCloseRequested: root.powerOverlayVisible = false
+            onPowerKbdActivated: index => powerMenu.activate(index)
+        }
+    }
+
+    // "rail" layout (Prototype B)
+    Component {
+        id: railLayoutComponent
+
+        RailLayout {
+            id: railLayout
+            powerOverlayVisible: root.powerOverlayVisible
+            powerKbdIndex: root.powerKbdIndex
+            onPowerOverlayToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
+            onPowerOverlayCloseRequested: root.powerOverlayVisible = false
+            onPowerKbdActivated: index => powerMenu.activate(index)
+        }
+    }
+
+    // "chips" layout (Prototype F)
+    Component {
+        id: chipsLayoutComponent
+
+        ChipsLayout {
+            id: chipsLayout
             powerOverlayVisible: root.powerOverlayVisible
             powerKbdIndex: root.powerKbdIndex
             onPowerOverlayToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
