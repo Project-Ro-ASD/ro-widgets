@@ -57,6 +57,7 @@ CONTRACT = {
         "showMediaCard": "bool",
         "showSliders": "bool",
         "showBatteryPercentage": "bool",
+        "keyboardClick": "string",
     }),
     "ro-clock": ("Clock", {
         "use24hFormat": "int",
