@@ -113,7 +113,7 @@ for w in sorted(widgets):
             if 'SPDX-License-Identifier' not in text:
                 err(f'{f.relative_to(ROOT)}: SPDX lisans başlığı yok')
             if f.suffix == '.desktop':
-                own_strings |= set(re.findall(r'^Name=(.+)$', text, re.M))
+                own_strings |= set(re.findall(r'^(?:Name|X-KDE-Submenu)=(.+)$', text, re.M))
             else:
                 own_strings |= set(re.findall(r'\b_\(\s*"((?:[^"\\]|\\.)*)"\s*\)', text))
 

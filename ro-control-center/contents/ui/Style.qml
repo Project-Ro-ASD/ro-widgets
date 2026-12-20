@@ -41,9 +41,13 @@ Item {
     readonly property color glassShadow: withAlpha(Qt.darker(Kirigami.Theme.backgroundColor, 2.5), 0.35)
     //END
 
-    //BEGIN Durumlar (nötr)
-    readonly property color hover: withAlpha(Kirigami.Theme.textColor, 0.08)
-    readonly property color pressed: withAlpha(Kirigami.Theme.textColor, 0.14)
+    //BEGIN Durumlar (vurgu tonlu hover; glassHover opak kart zemini üstünde griye dönmesin)
+    readonly property color hover: withAlpha(Kirigami.Theme.highlightColor, 0.14)
+    readonly property color glassHover: withAlpha(Kirigami.ColorUtils.linearInterpolation(
+        RoTokens.secondary(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor,
+                           Kirigami.Theme.highlightColor, 0.075),
+        Kirigami.Theme.highlightColor, 0.18), RoTokens.opacityGlassStrong)
+    readonly property color pressed: withAlpha(Kirigami.Theme.highlightColor, 0.26)
     readonly property color border: withAlpha(Kirigami.Theme.textColor, 0.12)
     readonly property color borderStrong: withAlpha(Kirigami.Theme.textColor, 0.20)
     readonly property color divider: withAlpha(Kirigami.Theme.textColor, 0.10)
@@ -60,7 +64,12 @@ Item {
     readonly property color accent: Kirigami.Theme.highlightColor
     readonly property color accentSoft: withAlpha(Kirigami.Theme.highlightColor, 0.22)
     readonly property color accentBorder: withAlpha(Kirigami.Theme.highlightColor, 0.60)
-    readonly property color onAccent: Kirigami.Theme.highlightedTextColor
+    readonly property color _darkInk: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
+        ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
+    readonly property color _lightInk: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
+        ? Kirigami.Theme.textColor : Kirigami.Theme.backgroundColor
+    readonly property color onAccent: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.highlightColor) === Kirigami.ColorUtils.Light
+        ? _darkInk : _lightInk
     readonly property color danger: Kirigami.Theme.negativeBackgroundColor
     readonly property color onDanger: Kirigami.Theme.negativeTextColor
     //END

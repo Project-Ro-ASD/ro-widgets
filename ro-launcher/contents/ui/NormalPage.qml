@@ -954,7 +954,7 @@ Item {
         readonly property int rows: Math.ceil(appCount / columns)
         readonly property int visibleRows: showAll ? rows : Math.min(rows, 2)
 
-        implicitHeight: cardColumn.implicitHeight + 20
+        implicitHeight: cardColumn.implicitHeight + RoTokens.spaceMd * 2
         color: root.st.glass
         radius: root.st.radiusCard
         border.color: catDropArea.dropHighlight ? Kirigami.Theme.highlightColor : root.st.glassBorder
@@ -1020,8 +1020,8 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 10
-            spacing: 4
+            anchors.margins: RoTokens.spaceMd
+            spacing: RoTokens.spaceXs
 
             // Başlık
             Item {
@@ -1041,7 +1041,10 @@ Item {
 
                 MouseArea {
                     id: headerMouse
-                    anchors.fill: parent
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: Math.max(0, parent.width - menuButton.width - 4)
                     hoverEnabled: true
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     cursorShape: Qt.PointingHandCursor
@@ -1073,9 +1076,9 @@ Item {
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
                         text: card.category?.name ?? ""
-                        font.pointSize: root.st.fontSmall
+                        font.pointSize: root.st.fontNormal
                         font.weight: Font.DemiBold
-                        color: root.st.textMuted
+                        color: Kirigami.Theme.textColor
                         elide: Text.ElideRight
                     }
 
@@ -1236,12 +1239,12 @@ Item {
             ColumnLayout {
                 id: homeColumn
                 width: homeFlick.width
-                spacing: 10
+                spacing: RoTokens.spaceMd
 
                 // Favoriler kartı: bütün satırlar görünür, kaydırma dıştaki alanda
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: favColumn.implicitHeight + 20
+                    Layout.preferredHeight: favColumn.implicitHeight + RoTokens.spaceMd * 2
                     color: root.st.glass
                     radius: root.st.radiusCard
                     border.color: root.st.glassBorder
@@ -1250,14 +1253,14 @@ Item {
                     ColumnLayout {
                         id: favColumn
                         anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 4
+                        anchors.margins: RoTokens.spaceMd
+                        spacing: RoTokens.spaceXs
 
                         PlasmaComponents.Label {
                             text: i18nd("libkicker", "Favorites")
-                            font.pointSize: root.st.fontSmall
+                            font.pointSize: root.st.fontNormal
                             font.weight: Font.DemiBold
-                            color: root.st.textMuted
+                            color: Kirigami.Theme.textColor
                             Layout.leftMargin: 6
                             Layout.topMargin: 2
                         }
@@ -1433,7 +1436,7 @@ Item {
                 Rectangle {
                     id: recentFilesCard
                     Layout.fillWidth: true
-                    Layout.preferredHeight: recentColumn.implicitHeight + 20
+                    Layout.preferredHeight: recentColumn.implicitHeight + RoTokens.spaceMd * 2
                     visible: root.hasRecentFiles()
                     color: root.st.glass
                     radius: root.st.radiusCard
@@ -1446,14 +1449,14 @@ Item {
                     ColumnLayout {
                         id: recentColumn
                         anchors.fill: parent
-                        anchors.margins: 10
-                        spacing: 4
+                        anchors.margins: RoTokens.spaceMd
+                        spacing: RoTokens.spaceXs
 
                         PlasmaComponents.Label {
                             text: i18n("Recent Files")
-                            font.pointSize: root.st.fontSmall
+                            font.pointSize: root.st.fontNormal
                             font.weight: Font.DemiBold
-                            color: root.st.textMuted
+                            color: Kirigami.Theme.textColor
                             Layout.leftMargin: 6
                             Layout.topMargin: 2
                         }
@@ -1515,7 +1518,7 @@ Item {
                                                 readonly property string sub: root.recentFileSubtitle(model.url ?? model.favoriteId, model.description)
                                                 visible: sub.length > 0
                                                 text: sub
-                                                font.pointSize: Kirigami.Theme.smallFont.pointSize
+                                                font.pointSize: root.st.fontSmall
                                                 color: root.st.textMuted
                                                 elide: Text.ElideMiddle
                                             }
@@ -1564,8 +1567,8 @@ Item {
                     Layout.leftMargin: 2
                     Layout.bottomMargin: 4
                     radius: root.st.radiusItem
-                    color: addMouse.pressed ? root.st.pressed : (addMouse.containsMouse ? root.st.hover : root.st.glassRaised)
-                    border.color: root.st.border
+                    color: addMouse.pressed ? root.st.pressed : (addMouse.containsMouse ? root.st.glassHover : root.st.glassRaised)
+                    border.color: root.st.glassBorder
                     border.width: root.st.borderWidth
 
                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -1575,6 +1578,8 @@ Item {
                         width: 18
                         height: 18
                         source: "list-add"
+                        isMask: true
+                        color: Kirigami.Theme.textColor
                     }
 
                     MouseArea {
@@ -1671,7 +1676,7 @@ Item {
                 Layout.topMargin: 12
                 Layout.bottomMargin: 12
                 Layout.preferredWidth: 1
-                color: root.st.divider
+                color: root.st.glassBorder
             }
 
             Item {
@@ -1768,116 +1773,22 @@ Item {
         }
 
         // ---------------------------------------------------------
-        // MOD D: Arama Sonuçları Listesi
-        // Stok Kickoff gibi gruplu: Uygulamalar, sonra konumlar, sonra dosyalar...
+        // MOD D: Arama Sonuçları Listesi (shared SearchResultsView)
         // ---------------------------------------------------------
-        ListView {
+        SearchResultsView {
             id: directSearchView
             anchors.fill: parent
             anchors.margins: 8
-            spacing: 4
             visible: root.isSearching
-            clip: true
-            currentIndex: 0
             // Kart uzarken içerik yukarıdan aşağı kayarak ve belirerek gelir
             opacity: root.expandProgress
             transform: Translate { y: -24 * (1 - root.expandProgress) }
-            model: kickoff.runnerModel.count ? kickoff.runnerModel.modelForRow(0) : null
-
-            section.property: "group"
-            section.criteria: ViewSection.FullString
-            section.delegate: PlasmaComponents.Label {
-                required property string section
-                width: directSearchView.width
-                topPadding: 8
-                bottomPadding: 4
-                leftPadding: 12
-                text: section
-                font.pointSize: root.st.fontSmall
-                font.weight: Font.DemiBold
-                color: root.st.textMuted
-                elide: Text.ElideRight
+            onLaunchRequested: (modelRef, rowIndex) => root.launch(modelRef, rowIndex)
+            onContextMenuRequested: (visualDelegate, modelDataRef, mouseX, mouseY) => {
+                root.openNativeActionMenu(visualDelegate, modelDataRef, mouseX, mouseY, true);
             }
-
-            delegate: Rectangle {
-                id: searchDelegate
-                width: directSearchView.width
-                height: 52
-                radius: root.st.radiusItem
-
-                readonly property var view: directSearchView
-                readonly property int index: model.index
-                readonly property string searchItemUrl: model.url ?? ""
-                readonly property string itemFavId: model.favoriteId ?? model.url ?? ""
-                // Enter ile açılacak öğe: vurgu rengi sadece burada
-                readonly property bool isCurrent: ListView.isCurrentItem
-
-                color: isCurrent ? root.st.accentSoft : (sItemMouse.containsMouse ? root.st.hover : "transparent")
-                border.color: isCurrent ? root.st.accentBorder : "transparent"
-                border.width: root.st.borderWidth
-
-                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 12
-                    anchors.rightMargin: 12
-                    spacing: 12
-
-                    Kirigami.Icon {
-                        id: searchIconItem
-                        Layout.alignment: Qt.AlignVCenter
-                        Layout.preferredWidth: 32
-                        Layout.preferredHeight: 32
-                        source: model.decoration ?? model.icon ?? "application-x-executable"
-                    }
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        Layout.alignment: Qt.AlignVCenter
-                        spacing: 2
-
-                        PlasmaComponents.Label {
-                            Layout.fillWidth: true
-                            text: model.display ?? ""
-                            font.pointSize: root.st.fontNormal
-                            font.weight: Font.DemiBold
-                            elide: Text.ElideRight
-                        }
-
-                        PlasmaComponents.Label {
-                            Layout.fillWidth: true
-                            text: model.description ?? ""
-                            font.pointSize: root.st.fontSmall
-                            color: root.st.textMuted
-                            elide: Text.ElideRight
-                            visible: text.length > 0
-                        }
-                    }
-                }
-
-                DragHandler {
-                    id: sDragHandler
-                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
-                    target: null
-                    onActiveChanged: root.performDrag(this, searchDelegate, searchIconItem, searchDelegate.searchItemUrl, searchDelegate.itemFavId)
-                }
-
-                MouseArea {
-                    id: sItemMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    acceptedButtons: Qt.LeftButton | Qt.RightButton
-                    cursorShape: sDragHandler.active ? Qt.ClosedHandCursor : Qt.PointingHandCursor
-                    onClicked: mouse => {
-                        if (sDragHandler.active) return;
-                        if (mouse.button === Qt.RightButton) {
-                            root.openNativeActionMenu(searchDelegate, model, mouse.x, mouse.y, true);
-                        } else {
-                            root.launch(directSearchView.model, searchDelegate.index);
-                        }
-                    }
-                }
+            onDragRequested: (handler, delegateItem, iconItem, url, appId) => {
+                root.performDrag(handler, delegateItem, iconItem, url, appId);
             }
         }
     }
@@ -1912,7 +1823,7 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: height / 2
+                    radius: root.st.radiusItem
                     color: cTab.active ? root.st.accentSoft : (cTabMouse.containsMouse ? root.st.hover : "transparent")
 
                     Behavior on color { ColorAnimation { duration: root.st.durationShort } }
@@ -1976,7 +1887,7 @@ Item {
         anchors.bottomMargin: 5
         width: 44
         height: 44
-        radius: 22
+        radius: root.st.radiusItem + 3
         z: 5
         color: "transparent"
         border.color: Kirigami.Theme.highlightColor

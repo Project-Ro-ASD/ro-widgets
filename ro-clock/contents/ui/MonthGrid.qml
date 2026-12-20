@@ -169,7 +169,12 @@ Item {
                     text: dayCell.model.dayNumber
                     color: {
                         if (dayCell.isToday) {
-                            return Kirigami.Theme.highlightedTextColor;
+                            const bgIsDark = Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark;
+                            const accentIsLight = Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.highlightColor) === Kirigami.ColorUtils.Light;
+                            if (accentIsLight) {
+                                return bgIsDark ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor;
+                            }
+                            return bgIsDark ? Kirigami.Theme.textColor : Kirigami.Theme.backgroundColor;
                         }
                         if (!dayCell.model.isCurrent || dayCell.isWeekend) {
                             return Kirigami.Theme.disabledTextColor;

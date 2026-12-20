@@ -1,5 +1,6 @@
 /*
     SPDX-FileCopyrightText: 2026 Hasan OKSUZ
+    SPDX-FileCopyrightText: 2026 Project Ro-ASD
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -10,19 +11,23 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.plasma.private.sessions as Sessions
 import org.kde.kirigami as Kirigami
 
-// Sağ alttaki güç düğmesi + açılan oturum/güç kartı.
-// Kararma katmanı FullRepresentation'da; bu bileşen sadece düğmeyi ve kartı çizer.
+// Shared Ro power menu: trigger button bottom-right + clean Ro card with
+// round icon buttons and labels, plus a confirm step for Restart / Shut Down.
+// Consistent with Ro Control Center and login-duz RoPowerMenu.qml.
+// Dimming scrim lives in FullRepresentation.
 Item {
     id: root
 
-    // Durum NormalPage.powerOverlayVisible'da; bu bileşen sadece istek sinyali yollar
     property bool open: false
-    // Klavyeyle seçili düğme (NormalPage.powerKbdIndex); -1: seçim yok
+    // Optional external keyboard focus index from NormalPage (-1: internal focus)
     property int kbdIndex: -1
+    property real triggerSize: 34
+    property real triggerRightMargin: 14
+    property real triggerBottomMargin: 14
+
     signal toggleRequested()
     signal closeRequested()
 
-    // Tema renkleri bu bileşenin bulunduğu yerden (popup) kalıtılsın diye yerel örnek
     readonly property Style st: styleItem
     Style {
         id: styleItem
@@ -32,42 +37,151 @@ Item {
         id: session
     }
 
-    function activate(index) {
-        for (const cap of capsuleGrid.children) {
-            if (cap.capIndex === index && cap.enabled) {
-                cap.triggered();
-                return;
-            }
+    // Internal keyboard navigation state
+    property int _activeIndex: 0
+    property bool _kbdFocusVisible: false
+    // Confirm step state: null | { key, label, icon, question, action }
+    property var _pendingAction: null
+    property int _confirmChoice: 0 // 0 = confirm, 1 = cancel
+
+    readonly property var allActions: [
+        {
+            key: "lock",
+            label: i18nd("libkicker", "Lock"),
+            icon: "system-lock-screen",
+            available: session.canLock,
+            danger: false,
+            needsConfirm: false,
+            run: () => session.lock()
+        },
+        {
+            key: "logout",
+            label: i18nd("libkicker", "Log Out"),
+            icon: "system-log-out",
+            available: session.canLogout,
+            danger: false,
+            needsConfirm: false,
+            run: () => session.requestLogout()
+        },
+        {
+            key: "switch",
+            label: i18nd("libkicker", "Switch User"),
+            icon: "system-switch-user",
+            available: session.canSwitchUser,
+            danger: false,
+            needsConfirm: false,
+            run: () => session.switchUser()
+        },
+        {
+            key: "sleep",
+            label: i18ndc("libkicker", "Suspend to RAM", "Sleep"),
+            icon: "system-suspend",
+            available: session.canSuspend,
+            danger: false,
+            needsConfirm: false,
+            run: () => session.suspend()
+        },
+        {
+            key: "hibernate",
+            label: i18nd("libkicker", "Hibernate"),
+            icon: "system-suspend-hibernate",
+            available: session.canHibernate,
+            danger: false,
+            needsConfirm: false,
+            run: () => session.hibernate()
+        },
+        {
+            key: "reboot",
+            label: i18nd("libkicker", "Restart"),
+            icon: "system-reboot",
+            available: session.canReboot,
+            danger: true,
+            needsConfirm: true,
+            question: i18n("Restart the computer now?"),
+            run: () => session.requestReboot()
+        },
+        {
+            key: "shutdown",
+            label: i18nd("libkicker", "Shut Down"),
+            icon: "system-shutdown",
+            available: session.canShutdown,
+            danger: true,
+            needsConfirm: true,
+            question: i18n("Shut down the computer now?"),
+            run: () => session.requestShutdown()
+        }
+    ]
+
+    readonly property var visibleActions: allActions.filter(a => a.available)
+
+    onOpenChanged: {
+        if (open) {
+            _pendingAction = null;
+            _confirmChoice = 0;
+            _activeIndex = root.kbdIndex >= 0 && root.kbdIndex < visibleActions.length ? root.kbdIndex : 0;
+            _kbdFocusVisible = root.kbdIndex >= 0;
+            powerCard.forceActiveFocus();
+        } else {
+            _pendingAction = null;
+            _kbdFocusVisible = false;
         }
     }
 
-    function run(callback) {
-        root.closeRequested();
-        kickoff.expanded = false;
-        callback();
+    onKbdIndexChanged: {
+        if (open && kbdIndex >= 0 && kbdIndex < visibleActions.length) {
+            _activeIndex = kbdIndex;
+            _kbdFocusVisible = true;
+        }
     }
 
+    function activate(index) {
+        const list = visibleActions;
+        if (index < 0 || index >= list.length) return;
+        triggerAction(list[index]);
+    }
+
+    function triggerAction(item) {
+        if (!item || !item.available) return;
+        if (item.needsConfirm) {
+            _pendingAction = item;
+            _confirmChoice = 0;
+            powerCard.forceActiveFocus();
+            return;
+        }
+        execute(item);
+    }
+
+    function execute(item) {
+        if (!item) return;
+        _pendingAction = null;
+        root.closeRequested();
+        kickoff.expanded = false;
+        item.run();
+    }
+
+    // Bottom-right power trigger button (turns into close icon when open)
     Rectangle {
         id: powerTrigger
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.rightMargin: 12
-        anchors.bottomMargin: 8
-        width: 38
-        height: 38
-        radius: height / 2
-        // Sadece bu düğme "tehlike" rengini kullanır
-        color: pwrMouse.containsMouse || root.open ? root.st.danger : root.st.glassRaised
-        border.color: root.st.border
+        anchors.rightMargin: root.triggerRightMargin
+        anchors.bottomMargin: root.triggerBottomMargin
+        width: root.triggerSize
+        height: root.triggerSize
+        radius: root.st.radiusItem
+        color: root.open ? root.st.danger
+            : (pwrMouse.pressed ? root.st.pressed : (pwrMouse.containsMouse ? root.st.danger : root.st.glassRaised))
+        border.color: root.open || pwrMouse.containsMouse ? root.st.danger : root.st.glassBorder
         border.width: root.st.borderWidth
 
         Behavior on color { ColorAnimation { duration: root.st.durationShort } }
 
         Kirigami.Icon {
             anchors.centerIn: parent
-            width: 18
-            height: 18
-            source: "system-shutdown"
+            width: 16
+            height: 16
+            source: root.open ? "window-close" : "system-shutdown-symbolic"
+            isMask: true
             color: pwrMouse.containsMouse || root.open ? root.st.onDanger : Kirigami.Theme.textColor
         }
 
@@ -78,21 +192,25 @@ Item {
             cursorShape: Qt.PointingHandCursor
             onClicked: root.toggleRequested()
         }
+
+        Accessible.role: Accessible.Button
+        Accessible.name: root.open ? i18nd("libkicker", "Cancel") : i18nd("libkicker", "Shut Down")
     }
 
+    // Ro card above-left of the trigger button
     Rectangle {
         id: powerCard
-        anchors.right: powerTrigger.left
-        anchors.rightMargin: 12
-        anchors.bottom: powerTrigger.bottom
-        // Düğmeler eşit; en uzun etiket (ör. "Kullanıcı Değiştir") kenara dayanmasın diye kart genişler.
-        width: Math.max(410, 3 * capsuleGrid.capWidth + 2 * capsuleGrid.columnSpacing + 2 * capsuleGrid.anchors.margins)
-        height: 108
+        anchors.right: powerTrigger.right
+        anchors.bottom: powerTrigger.top
+        anchors.bottomMargin: 10
+        width: Math.min(parent.width - 24, Math.max(300, cardContent.implicitWidth + 32))
+        height: cardContent.implicitHeight + 28
         radius: root.st.radiusCard
         color: root.st.surfaceSolid
         border.color: root.st.borderStrong
         border.width: root.st.borderWidth
 
+        focus: root.open
         visible: opacity > 0
         opacity: root.open ? 1.0 : 0.0
         scale: root.open ? 1.0 : 0.94
@@ -101,130 +219,203 @@ Item {
         Behavior on opacity { NumberAnimation { duration: root.st.durationShort } }
         Behavior on scale { NumberAnimation { duration: root.st.durationLong; easing.type: Easing.OutCubic } }
 
-        // Kartın boş yerine tıklama kararma katmanına geçip menüyü kapatmasın
-        MouseArea { anchors.fill: parent }
-
-        GridLayout {
-            id: capsuleGrid
+        // Swallow clicks inside the card so the scrim doesn't close it
+        MouseArea {
             anchors.fill: parent
-            anchors.margins: 8
-            columns: 3
-            rows: 2
-            rowSpacing: 6
-            columnSpacing: 6
+        }
 
-            readonly property real capWidth: {
-                let widest = 0;
-                for (const child of children) {
-                    if (child.contentWidth !== undefined) {
-                        widest = Math.max(widest, child.contentWidth);
-                    }
+        Keys.onPressed: event => {
+            if (!root.open) return;
+
+            if (event.key === Qt.Key_Escape) {
+                if (root._pendingAction) {
+                    root._pendingAction = null;
+                } else {
+                    root.closeRequested();
                 }
-                return widest;
+                event.accepted = true;
+                return;
             }
 
-            component PowerCapsule: Rectangle {
-                id: cap
-                property string label: ""
+            if (root._pendingAction) {
+                if (event.key === Qt.Key_Left || event.key === Qt.Key_Right
+                        || event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+                    root._kbdFocusVisible = true;
+                    root._confirmChoice = root._confirmChoice === 0 ? 1 : 0;
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                    if (root._confirmChoice === 0) {
+                        root.execute(root._pendingAction);
+                    } else {
+                        root._pendingAction = null;
+                    }
+                    event.accepted = true;
+                }
+                return;
+            }
+
+            const count = root.visibleActions.length;
+            if (count === 0) return;
+
+            if (event.key === Qt.Key_Right || event.key === Qt.Key_Tab) {
+                root._kbdFocusVisible = true;
+                root._activeIndex = (root._activeIndex + 1) % count;
+                event.accepted = true;
+            } else if (event.key === Qt.Key_Left || event.key === Qt.Key_Backtab) {
+                root._kbdFocusVisible = true;
+                root._activeIndex = (root._activeIndex - 1 + count) % count;
+                event.accepted = true;
+            } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+                root.activate(root._activeIndex);
+                event.accepted = true;
+            }
+        }
+
+        Item {
+            id: cardContent
+            anchors.centerIn: parent
+            implicitWidth: root._pendingAction ? confirmColumn.implicitWidth : actionsRow.implicitWidth
+            implicitHeight: root._pendingAction ? confirmColumn.implicitHeight : actionsRow.implicitHeight
+
+            // Round action button with label underneath (matches RoPowerMenu.qml)
+            component RoundPowerButton: Item {
+                id: btn
                 property string iconSource: ""
-                property int capIndex: -1
-                readonly property bool kbdFocused: root.open && root.kbdIndex === capIndex
-                // Etiket ve simge, iki yanda nefes payıyla
-                readonly property real contentWidth: capRow.implicitWidth + 2 * 14
+                property string label: ""
+                property bool focused: false
+                property bool filledDanger: false
+                property real diameter: 44
+                property real iconSize: 20
                 signal triggered()
 
-                Layout.fillWidth: true
-                Layout.preferredWidth: capsuleGrid.capWidth
-                Layout.fillHeight: true
-                radius: height / 2
-                opacity: enabled ? 1.0 : 0.4
-                // Normalde nötr cam; üstüne gelince vurgunun ara tonu, basılıyken tam vurgu (kullanıcı kararı 2026-12-19)
-                color: capMouse.pressed ? root.st.accent : (capMouse.containsMouse ? root.st.accentSoft : root.st.glassRaised)
-                border.color: cap.kbdFocused ? Kirigami.Theme.highlightColor
-                    : (capMouse.pressed || capMouse.containsMouse ? root.st.accentBorder : Qt.alpha(root.st.accentBorder, 0))
-                border.width: cap.kbdFocused ? 2 : root.st.borderWidth
-                scale: capMouse.pressed ? 0.98 : (capMouse.containsMouse ? 1.02 : 1.0)
-                antialiasing: true
-                layer.enabled: false
+                implicitWidth: Math.max(diameter + 20, labelText.implicitWidth + 10)
+                implicitHeight: diameter + 6 + labelText.implicitHeight
 
-                Behavior on color { ColorAnimation { duration: root.st.durationShort } }
-                Behavior on border.color { ColorAnimation { duration: root.st.durationShort } }
-                Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
-
-                RowLayout {
-                    id: capRow
+                Column {
                     anchors.centerIn: parent
                     spacing: 6
 
-                    Kirigami.Icon {
-                        source: cap.iconSource
-                        Layout.preferredWidth: 18
-                        Layout.preferredHeight: 18
-                        color: capMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor
+                    Rectangle {
+                        id: circle
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: btn.diameter
+                        height: btn.diameter
+                        radius: width / 2
+                        color: btn.filledDanger
+                            ? (btnMouse.pressed ? Qt.darker(root.st.danger, 1.2)
+                                : (btnMouse.containsMouse ? Qt.lighter(root.st.danger, 1.18) : root.st.danger))
+                            : (btnMouse.pressed ? root.st.accent : (btnMouse.containsMouse ? root.st.accentSoft : root.st.glassRaised))
+                        border.color: btn.focused
+                            ? Kirigami.Theme.highlightColor
+                            : (btn.filledDanger
+                                ? (btnMouse.containsMouse ? Qt.lighter(root.st.danger, 1.32) : root.st.danger)
+                                : (btnMouse.containsMouse ? root.st.accentBorder : root.st.glassBorder))
+                        border.width: btn.focused ? 2 : root.st.borderWidth
+                        scale: btnMouse.pressed ? 0.94 : (btnMouse.containsMouse ? 1.05 : 1.0)
 
                         Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+                        Behavior on border.color { ColorAnimation { duration: root.st.durationShort } }
+                        Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
+
+                        Kirigami.Icon {
+                            anchors.centerIn: parent
+                            width: btn.iconSize
+                            height: btn.iconSize
+                            source: btn.iconSource
+                            isMask: true
+                            color: btn.filledDanger
+                                ? root.st.onDanger
+                                : (btnMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor)
+                        }
                     }
 
                     PlasmaComponents.Label {
-                        color: capMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor
-                        text: cap.label
-                        font.pointSize: root.st.fontNormal
-                        font.weight: Font.Medium
-
-                        Behavior on color { ColorAnimation { duration: root.st.durationShort } }
+                        id: labelText
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        text: btn.label
+                        font.pointSize: root.st.fontSmall
+                        font.weight: btn.focused ? Font.DemiBold : Font.Normal
+                        color: Kirigami.Theme.textColor
+                        horizontalAlignment: Text.AlignHCenter
                     }
                 }
 
                 MouseArea {
-                    id: capMouse
+                    id: btnMouse
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: cap.triggered()
+                    onClicked: btn.triggered()
+                }
+
+                Accessible.role: Accessible.Button
+                Accessible.name: btn.label
+            }
+
+            // Main row of round power buttons with labels
+            Row {
+                id: actionsRow
+                spacing: 8
+                visible: !root._pendingAction
+
+                Repeater {
+                    model: root.visibleActions
+
+                    delegate: RoundPowerButton {
+                        required property var modelData
+                        required property int index
+
+                        iconSource: modelData.icon
+                        label: modelData.label
+                        focused: root.open && !root._pendingAction && root._kbdFocusVisible && root._activeIndex === index
+                        filledDanger: modelData.danger && (modelData.key === "shutdown")
+                        onTriggered: {
+                            root._activeIndex = index;
+                            root._kbdFocusVisible = false;
+                            root.triggerAction(modelData);
+                        }
+                    }
                 }
             }
 
-            PowerCapsule {
-                label: i18nd("libkicker", "Lock")
-                capIndex: 0
-                iconSource: "system-lock-screen"
-                enabled: session.canLock
-                onTriggered: root.run(() => session.lock())
-            }
-            PowerCapsule {
-                label: i18nd("libkicker", "Log Out")
-                capIndex: 1
-                iconSource: "system-log-out"
-                enabled: session.canLogout
-                onTriggered: root.run(() => session.requestLogout())
-            }
-            PowerCapsule {
-                label: i18nd("libkicker", "Switch User")
-                capIndex: 2
-                iconSource: "system-switch-user"
-                enabled: session.canSwitchUser
-                onTriggered: root.run(() => session.switchUser())
-            }
-            PowerCapsule {
-                label: i18ndc("libkicker", "Suspend to RAM", "Sleep")
-                capIndex: 3
-                iconSource: "system-suspend"
-                enabled: session.canSuspend
-                onTriggered: root.run(() => session.suspend())
-            }
-            PowerCapsule {
-                label: i18nd("libkicker", "Restart")
-                capIndex: 4
-                iconSource: "system-reboot"
-                enabled: session.canReboot
-                onTriggered: root.run(() => session.requestReboot())
-            }
-            PowerCapsule {
-                label: i18nd("libkicker", "Shut Down")
-                capIndex: 5
-                iconSource: "system-shutdown"
-                enabled: session.canShutdown
-                onTriggered: root.run(() => session.requestShutdown())
+            // Confirmation step for Restart / Shut Down
+            Column {
+                id: confirmColumn
+                spacing: 14
+                visible: !!root._pendingAction
+
+                PlasmaComponents.Label {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: root._pendingAction?.question ?? ""
+                    font.pointSize: root.st.fontNormal
+                    font.weight: Font.DemiBold
+                    color: Kirigami.Theme.textColor
+                }
+
+                Row {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    spacing: 24
+
+                    RoundPowerButton {
+                        diameter: 52
+                        iconSize: 24
+                        filledDanger: true
+                        iconSource: root._pendingAction?.icon ?? ""
+                        label: root._pendingAction?.label ?? ""
+                        focused: root.open && !!root._pendingAction && root._kbdFocusVisible && root._confirmChoice === 0
+                        onTriggered: root.execute(root._pendingAction)
+                    }
+
+                    RoundPowerButton {
+                        diameter: 52
+                        iconSize: 24
+                        filledDanger: false
+                        iconSource: "window-close"
+                        label: i18n("Cancel")
+                        focused: root.open && !!root._pendingAction && root._kbdFocusVisible && root._confirmChoice === 1
+                        onTriggered: root._pendingAction = null
+                    }
+                }
             }
         }
     }
