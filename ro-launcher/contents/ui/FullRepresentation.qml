@@ -29,6 +29,7 @@ import "layouts"
 //   - "chips"             -> layouts/ChipsLayout.qml
 //   - "cards"             -> layouts/CardsLayout.qml
 //   - "compact"           -> layouts/CompactLayout.qml
+//   - "kickoff"           -> layouts/KickoffLayout.qml
 // Unknown values also fall back to "ro".
 //
 // Every layout component placed under `contents/ui/layouts/` MUST:
@@ -70,6 +71,11 @@ EmptyPage {
     // kategori penceresi) Style örnekleri Kirigami.Theme'i siyah okuyordu: arama çubuğunda siyah kenar, simsiyah kartlar.
     Kirigami.Theme.inherit: true
 
+    leftPadding: 0
+    rightPadding: 0
+    topPadding: 0
+    bottomPadding: 0
+
     readonly property string configuredLayout: String(Plasmoid.configuration.layout ?? "ro")
     readonly property string effectiveLayout: {
         switch (configuredLayout) {
@@ -78,6 +84,7 @@ EmptyPage {
         case "chips":
         case "cards":
         case "compact":
+        case "kickoff":
             return configuredLayout;
         default:
             return "ro";
@@ -85,6 +92,7 @@ EmptyPage {
     }
     readonly property bool isClassicLayout: effectiveLayout === "classic"
     readonly property bool isCompactLayout: effectiveLayout === "compact"
+    readonly property bool isKickoffLayout: effectiveLayout === "kickoff"
 
     readonly property bool useClassic: Plasmoid.configuration.useClassicCategoriesView ?? false
     // Tema renkleri bu bileşenin bulunduğu yerden (popup) kalıtılsın diye yerel örnek
@@ -103,13 +111,16 @@ EmptyPage {
     readonly property real availWidth: Screen.desktopAvailableWidth
     readonly property real availHeight: Screen.desktopAvailableHeight
 
-    Layout.minimumWidth: Math.min(isCompactLayout ? 420 : ((isClassicLayout && useClassic) ? 660 : 540), screenFitWidth)
-    Layout.preferredWidth: Math.min(isCompactLayout ? 480 : Math.max((isClassicLayout && useClassic) ? 720 : 640, Math.round(availWidth * 0.34)), 860, screenFitWidth)
-    Layout.maximumWidth: Math.min(isCompactLayout ? 560 : 860, screenFitWidth)
+    readonly property real kickoffImplicitWidth: layoutLoader.item ? layoutLoader.item.implicitWidth : 640
+    readonly property real kickoffImplicitHeight: layoutLoader.item ? layoutLoader.item.implicitHeight : 520
 
-    Layout.minimumHeight: Math.min(isCompactLayout ? 480 : 420, screenFitHeight)
-    Layout.preferredHeight: Math.min(isCompactLayout ? 560 : Math.max(420, Math.round(availHeight * 0.60)), 720, screenFitHeight)
-    Layout.maximumHeight: Math.min(isCompactLayout ? 640 : 720, screenFitHeight)
+    Layout.minimumWidth: isKickoffLayout ? Math.min(kickoffImplicitWidth, screenFitWidth) : Math.min(isCompactLayout ? 420 : ((isClassicLayout && useClassic) ? 660 : 540), screenFitWidth)
+    Layout.preferredWidth: isKickoffLayout ? Math.min(kickoffImplicitWidth, screenFitWidth) : Math.min(isCompactLayout ? 480 : Math.max((isClassicLayout && useClassic) ? 720 : 640, Math.round(availWidth * 0.34)), 860, screenFitWidth)
+    Layout.maximumWidth: isKickoffLayout ? Math.min(Math.max(kickoffImplicitWidth, 640), screenFitWidth) : Math.min(isCompactLayout ? 560 : 860, screenFitWidth)
+
+    Layout.minimumHeight: isKickoffLayout ? Math.min(kickoffImplicitHeight, screenFitHeight) : Math.min(isCompactLayout ? 480 : 420, screenFitHeight)
+    Layout.preferredHeight: isKickoffLayout ? Math.min(kickoffImplicitHeight, screenFitHeight) : Math.min(isCompactLayout ? 560 : Math.max(420, Math.round(availHeight * 0.60)), 720, screenFitHeight)
+    Layout.maximumHeight: isKickoffLayout ? Math.min(Math.max(kickoffImplicitHeight, 520), screenFitHeight) : Math.min(isCompactLayout ? 640 : 720, screenFitHeight)
 
     // Exposed for main.qml compatibility (only non-null when "classic" is active)
     readonly property Item normalPage: layoutLoader.item?.normalPage ?? null
@@ -138,6 +149,7 @@ EmptyPage {
             case "chips":   return chipsLayoutComponent;
             case "cards":   return cardsLayoutComponent;
             case "compact": return compactLayoutComponent;
+            case "kickoff": return kickoffLayoutComponent;
             default:        return roLayoutComponent;
             }
         }
@@ -213,6 +225,20 @@ EmptyPage {
 
         CompactLayout {
             id: compactLayout
+            powerOverlayVisible: root.powerOverlayVisible
+            powerKbdIndex: root.powerKbdIndex
+            onPowerOverlayToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
+            onPowerOverlayCloseRequested: root.powerOverlayVisible = false
+            onPowerKbdActivated: index => powerMenu.activate(index)
+        }
+    }
+
+    // "kickoff" layout (upstream KDE Plasma 6.8.4 Kickoff)
+    Component {
+        id: kickoffLayoutComponent
+
+        KickoffLayout {
+            id: kickoffLayout
             powerOverlayVisible: root.powerOverlayVisible
             powerKbdIndex: root.powerKbdIndex
             onPowerOverlayToggleRequested: root.powerOverlayVisible = !root.powerOverlayVisible
@@ -346,7 +372,7 @@ EmptyPage {
         height: root.Window.height > 0 ? root.Window.height : root.height
 
         visible: opacity > 0
-        opacity: root.powerOverlayVisible || categoryDialog.open ? 1.0 : 0.0
+        opacity: (!root.isKickoffLayout && root.powerOverlayVisible) || categoryDialog.open ? 1.0 : 0.0
         Behavior on opacity { NumberAnimation { duration: root.st.durationShort } }
 
         KSvg.FrameSvgItem {
@@ -384,7 +410,8 @@ EmptyPage {
     PowerMenu {
         id: powerMenu
         anchors.fill: parent
-        open: root.powerOverlayVisible
+        visible: !root.isKickoffLayout
+        open: !root.isKickoffLayout && root.powerOverlayVisible
         kbdIndex: root.powerKbdIndex
         triggerSize: root.isClassicLayout ? 38 : 34
         triggerRightMargin: root.isClassicLayout ? 12 : 14

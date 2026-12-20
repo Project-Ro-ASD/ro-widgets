@@ -169,3 +169,7 @@ msgstr "Yerler"
 #: contents/ui/layouts/CompactLayout.qml
 msgid "Suggested"
 msgstr "Önerilen"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "KDE Kickoff"
+msgstr "KDE Kickoff"

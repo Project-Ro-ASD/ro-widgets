@@ -6,7 +6,7 @@
     <kcfgfile name=""/>
     <group name="General">
         <entry name="layout" type="String">
-            <label>Launcher layout: ro (default), classic, rail, cards, compact, chips</label>
+            <label>Launcher layout: ro (default), classic, kickoff, rail, cards, compact, chips</label>
             <default>ro</default>
         </entry>
         <entry name="icon" type="String">

@@ -172,3 +172,7 @@ msgstr ""
 #: contents/ui/layouts/CompactLayout.qml
 msgid "Suggested"
 msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "KDE Kickoff"
+msgstr ""
