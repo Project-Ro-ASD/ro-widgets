@@ -422,3 +422,19 @@ msgstr ""
 
 msgid "Show volume and brightness sliders"
 msgstr ""
+
+#: contents/ui/CompactRow.qml:187
+msgid "Click to switch layout"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:173
+msgid "Clicking the keyboard layout in the panel:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:178
+msgid "Opens the layout list"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml:177
+msgid "Switches to the next layout"
+msgstr ""
