@@ -131,7 +131,7 @@ KCM.SimpleKCM {
                 }
                 QQC2.MenuSeparator { }
                 QQC2.MenuItem {
-                    text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@item:inmenu Reset icon to default", "Reset to default icon (Ro logo)")
+                    text: i18n("Reset to default icon (Ro logo)")
                     icon.name: "edit-clear"
                     enabled: root.cfg_icon !== Tools.defaultIconName
                     onClicked: root.cfg_icon = Tools.defaultIconName
@@ -144,7 +144,7 @@ KCM.SimpleKCM {
                 }
                 QQC2.MenuSeparator { }
                 QQC2.Label {
-                    text: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@item:inmenu section header", "Preset icons:")
+                    text: i18n("Preset icons:")
                     font.bold: true
                     padding: Kirigami.Units.smallSpacing
                 }
@@ -278,7 +278,7 @@ KCM.SimpleKCM {
 
         QQC2.SpinBox {
             id: recentFilesLimitSpinBox
-            Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@label:spinbox", "Recent files limit:")
+            Kirigami.FormData.label: i18n("Recent files limit:")
             value: Plasmoid.configuration.recentFilesLimit
             from: 1
             to: 20

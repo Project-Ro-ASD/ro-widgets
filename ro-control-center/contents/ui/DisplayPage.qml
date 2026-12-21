@@ -55,7 +55,7 @@ ColumnLayout {
             }
 
             PC3.ToolTip {
-                text: i18ndc("plasma_applet_org.kde.plasma.brightness", "@action:button", "Configure…")
+                text: i18nd("plasma_applet_org.kde.plasma.brightness", "Configure…")
             }
         }
     }

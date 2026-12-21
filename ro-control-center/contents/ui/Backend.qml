@@ -210,6 +210,13 @@ Item {
         });
     }
 
+    function bluetoothDeviceForAddress(address) {
+        if (!address) {
+            return null;
+        }
+        return BluezQt.Manager.deviceForAddress(address) ?? null;
+    }
+
     // --- Pano ---
 
     // Ro panelinde KDE'nin pano öğesi kapalı (Ro-Theme düzeni); geçmişi Klipper tutar ve o da ancak

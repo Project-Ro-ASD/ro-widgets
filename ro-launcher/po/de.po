@@ -179,3 +179,15 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml
 msgid "KDE Kickoff"
 msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Reset to default icon (Ro logo)"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Preset icons:"
+msgstr ""
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Recent files limit:"
+msgstr ""
