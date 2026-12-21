@@ -195,7 +195,7 @@ Item {
         }
 
         Accessible.role: Accessible.Button
-        Accessible.name: root.open ? i18nd("libkicker", "Cancel") : i18nd("libkicker", "Shut Down")
+        Accessible.name: root.open ? i18n("Cancel") : i18nd("libkicker", "Shut Down")
     }
 
     // Ro card above-left of the trigger button

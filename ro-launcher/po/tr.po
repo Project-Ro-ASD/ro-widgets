@@ -177,3 +177,15 @@ msgstr "Önerilen"
 #: contents/ui/ConfigGeneral.qml
 msgid "KDE Kickoff"
 msgstr "KDE Kickoff"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Reset to default icon (Ro logo)"
+msgstr "Varsayılan simgeye sıfırla (Ro logosu)"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Preset icons:"
+msgstr "Hazır simgeler:"
+
+#: contents/ui/ConfigGeneral.qml
+msgid "Recent files limit:"
+msgstr "Son dosya sınırı:"

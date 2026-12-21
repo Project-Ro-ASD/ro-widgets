@@ -438,3 +438,44 @@ msgstr ""
 #: contents/ui/ConfigGeneral.qml:177
 msgid "Switches to the next layout"
 msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+#, kde-format
+msgctxt "@info:status Battery percentage"
+msgid "%1%"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+msgid "Add New Device…"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+msgid "Cancel"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+msgid "Could not remove device."
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+msgid "Remove"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+#, kde-format
+msgid "Remove %1"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+#, kde-format
+msgid "Remove %1?"
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+#, kde-format
+msgid "Remove %1? It will be disconnected."
+msgstr ""
+
+#: contents/ui/BluetoothPage.qml
+msgid "Remove device"
+msgstr ""
