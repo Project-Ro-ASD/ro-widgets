@@ -175,6 +175,7 @@ KCM.SimpleKCM {
             enabled: Plasmoid.formFactor !== PlasmaCore.Types.Vertical
             Kirigami.FormData.label: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@label:textbox", "Text label:")
             text: Plasmoid.configuration.menuLabel
+            maximumLength: Tools.maximumLabelLength
             placeholderText: i18ndc("plasma_applet_org.kde.plasma.kickoff", "@info:placeholder", "Type here to add a text label")
             onTextEdited: {
                 root.cfg_menuLabel = menuLabel.text

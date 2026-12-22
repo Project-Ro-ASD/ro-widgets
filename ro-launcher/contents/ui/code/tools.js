@@ -167,3 +167,11 @@ function handleFavoriteAction(actionId, actionArgument) {
         favoriteModel.setFavoriteOn(favoriteId, actionArgument.favoriteActivity);
     }
 }
+
+// Longer button labels would push the rest of the panel off the screen.
+const maximumLabelLength = 40;
+
+function shortLabel(text) {
+    const label = String(text || "");
+    return label.length > maximumLabelLength ? label.slice(0, maximumLabelLength - 1) + "…" : label;
+}
