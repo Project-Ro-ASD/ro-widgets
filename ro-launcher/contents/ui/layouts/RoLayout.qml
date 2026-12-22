@@ -292,6 +292,40 @@ Item {
         return true;
     }
 
+    // Tab / Shift+Tab: bölümler arasında gezer; aramada sonuçlar arasında.
+    function cycleSection(forward) {
+        if (root.isSearching) {
+            searchResults.moveSelection(forward ? 1 : -1);
+            return;
+        }
+        const sections = ["search"];
+        if (root.showAllApps) {
+            sections.push("allapps-back", "allapps-chips");
+            if (allAppsGrid.count > 0) sections.push("allapps-grid");
+        } else {
+            sections.push("allapps");
+            if (pinnedGrid.count > 0) sections.push("pinned");
+            if (recentRepeater.count > 0) sections.push("recent");
+        }
+        sections.push("settings", "power");
+
+        const cur = searchInput.activeFocus || !root.kbdActive ? 0 : sections.indexOf(root.focusSection);
+        const next = cur < 0 ? 0 : (cur + (forward ? 1 : sections.length - 1)) % sections.length;
+        root.kbdActive = true;
+        root.focusSection = sections[next];
+        if (root.focusSection === "search") {
+            searchInput.forceActiveFocus();
+            return;
+        }
+        root.forceActiveFocus();
+        if (root.focusSection === "allapps-chips") {
+            allAppsChips.ensureVisible(allAppsChips.activeIndex);
+        } else if (root.focusSection === "allapps-grid") {
+            root.allAppsGridIndex = Math.max(0, root.allAppsGridIndex);
+            root.ensureAllAppsGridVisible();
+        }
+    }
+
     focus: true
 
     // Keyboard navigation between search -> pinned grid -> recent list -> footer
@@ -324,6 +358,12 @@ Item {
                 && event.key !== Qt.Key_Space && event.key !== Qt.Key_Backspace) {
             searchInput.forceActiveFocus();
             searchInput.text += event.text;
+            event.accepted = true;
+            return;
+        }
+
+        if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+            root.cycleSection(event.key === Qt.Key_Tab);
             event.accepted = true;
             return;
         }
@@ -633,6 +673,11 @@ Item {
                                 searchResults.activateCurrent();
                                 event.accepted = true;
                             }
+                            break;
+                        case Qt.Key_Tab:
+                        case Qt.Key_Backtab:
+                            root.cycleSection(event.key === Qt.Key_Tab);
+                            event.accepted = true;
                             break;
                         case Qt.Key_Down:
                             if (root.isSearching) {
