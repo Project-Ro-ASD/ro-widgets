@@ -899,7 +899,7 @@ Item {
                                                 PlasmaComponents.Label {
                                                     Layout.fillWidth: true
                                                     text: favDelegate.model.display ?? ""
-                                                    color: favDelegate.isOn ? root.st.onAccent : Kirigami.Theme.textColor
+                                                    color: favDelegate.isOn ? root.st.accentText : Kirigami.Theme.textColor
                                                     font.pointSize: root.st.fontNormal
                                                     elide: Text.ElideRight
                                                 }
@@ -908,8 +908,7 @@ Item {
                                                     visible: favDelegate.subtitle !== ""
                                                     Layout.fillWidth: true
                                                     text: favDelegate.subtitle
-                                                    color: favDelegate.isOn ? root.st.onAccent : root.st.textMuted
-                                                    opacity: favDelegate.isOn ? 0.8 : 1.0
+                                                    color: favDelegate.isOn ? root.st.accentText : root.st.textMuted
                                                     font.pointSize: root.st.fontSmall
                                                     elide: Text.ElideRight
                                                 }

@@ -183,7 +183,7 @@ Item {
             height: 16
             source: root.open ? "window-close" : "system-shutdown-symbolic"
             isMask: true
-            color: pwrMouse.containsMouse || root.open ? root.st.onDanger : Kirigami.Theme.textColor
+            color: pwrMouse.containsMouse || root.open ? root.st.dangerText : Kirigami.Theme.textColor
         }
 
         MouseArea {
@@ -325,8 +325,8 @@ Item {
                             source: btn.iconSource
                             isMask: true
                             color: btn.filledDanger
-                                ? root.st.onDanger
-                                : (btnMouse.pressed ? root.st.onAccent : Kirigami.Theme.textColor)
+                                ? root.st.dangerText
+                                : (btnMouse.pressed ? root.st.accentText : Kirigami.Theme.textColor)
                         }
                     }
 

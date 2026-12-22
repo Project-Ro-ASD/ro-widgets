@@ -5,7 +5,7 @@
 %global clamp_mtime_to_source_date_epoch 0
 
 Name:           ro-widgets
-Version:        %{?ro_version}%{!?ro_version:0.9.4}
+Version:        %{?ro_version}%{!?ro_version:0.9.5}
 Release:        1%{?dist}
 Summary:        Ro Desktop Plasma widgets
 License:        GPL-3.0-or-later AND GPL-2.0-or-later AND LGPL-2.0-or-later AND CC-BY-SA-4.0
@@ -102,6 +102,10 @@ cat plasma_applet_org.ro.weather.lang >> plasma_applet_org.ro.launcher.lang
 %{ro_userunitdir}/default.target.wants/ro-launcher-servicemenu.path
 
 %changelog
+* Tue Dec 22 2026 Project Ro-ASD - 0.9.5-1
+- ro-control-center, ro-launcher: text and icons on the accent colour are readable again in the
+  light theme (they were always black), and stay readable with any accent colour
+
 * Tue Dec 22 2026 Project Ro-ASD - 0.9.4-1
 - ro-launcher: Tab and Shift+Tab move between the sections in every layout
 - ro-control-center: buttons and sliders have accessible names

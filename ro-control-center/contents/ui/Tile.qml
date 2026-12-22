@@ -27,7 +27,7 @@ Rectangle {
         id: st
     }
 
-    readonly property color fg: on ? st.onAccent : Kirigami.Theme.textColor
+    readonly property color fg: on ? st.accentText : Kirigami.Theme.textColor
 
     implicitWidth: 160
     implicitHeight: 52
@@ -79,8 +79,7 @@ Rectangle {
                 text: tile.status
                 elide: Text.ElideRight
                 font.pointSize: st.fontSmall
-                color: tile.on ? st.onAccent : st.textMuted
-                opacity: tile.on ? 0.8 : 1.0
+                color: tile.on ? st.accentText : st.textMuted
             }
         }
 
@@ -90,7 +89,7 @@ Rectangle {
             Layout.fillHeight: true
             Layout.topMargin: 12
             Layout.bottomMargin: 12
-            color: tile.on ? st.onAccent : st.glassBorder
+            color: tile.on ? st.accentText : st.glassBorder
             opacity: tile.on ? 0.3 : 1.0
         }
 

@@ -125,7 +125,7 @@ Item {
         property bool destructive: false
         signal clicked()
         // Hover'da dolu vurgu / tehlike rengine geçen düğmede yazı o rengin üstündeki renk olur
-        readonly property bool onFill: btnMouse.containsMouse && !btnMouse.pressed && primary
+        readonly property bool filled: btnMouse.containsMouse && !btnMouse.pressed && primary
         readonly property color negative: Kirigami.Theme.negativeTextColor
 
         implicitWidth: btnRow.implicitWidth + 28
@@ -148,7 +148,7 @@ Item {
             radius: root.st.radiusItem
             color: btnMouse.pressed ? root.st.pressed
                 : btnMouse.containsMouse ? (btn.destructive ? Qt.rgba(btn.negative.r, btn.negative.g, btn.negative.b, 0.22)
-                                            : btn.primary ? root.st.accentBorder : root.st.glassHover)
+                                            : btn.primary ? root.st.accent : root.st.glassHover)
                 : btn.primary ? root.st.accentSoft : root.st.glassRaised
             scale: btnMouse.pressed ? 0.98 : (btnMouse.containsMouse ? 1.03 : 1.0)
             Behavior on scale { NumberAnimation { duration: root.st.durationShort; easing.type: Easing.OutCubic } }
@@ -169,12 +169,12 @@ Item {
                     Layout.preferredHeight: 16
                     source: btn.iconName
                     isMask: true
-                    color: btn.onFill ? root.st.onAccent : Kirigami.Theme.textColor
+                    color: btn.filled ? root.st.accentText : Kirigami.Theme.textColor
                 }
 
                 PlasmaComponents.Label {
                     text: btn.text
-                    color: btn.onFill ? root.st.onAccent : Kirigami.Theme.textColor
+                    color: btn.filled ? root.st.accentText : Kirigami.Theme.textColor
                 }
             }
         }
