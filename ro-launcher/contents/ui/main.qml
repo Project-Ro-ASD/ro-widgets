@@ -388,7 +388,8 @@ PlasmoidItem {
                 Layout.leftMargin: Kirigami.Units.smallSpacing
                 Layout.rightMargin: Kirigami.Units.smallSpacing
 
-                text: Plasmoid.configuration.menuLabel
+                // Kısaltma metinde yapılır: düğmenin genişliği contentWidth'ten geldiği için elide onu daraltırdı.
+                text: Tools.shortLabel(Plasmoid.configuration.menuLabel)
                 textFormat: Text.StyledText
                 horizontalAlignment: Text.AlignLeft
                 verticalAlignment: Text.AlignVCenter
