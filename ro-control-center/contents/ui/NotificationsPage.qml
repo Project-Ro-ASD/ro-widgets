@@ -91,6 +91,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_notifications")
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.notifications", "&Configure Event Notifications and Actions…").replace("&", "")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_notifications");
                 if (root.backend) {

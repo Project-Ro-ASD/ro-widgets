@@ -48,6 +48,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_pulseaudio")
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.volume", "&Configure Audio Devices…").replace("&", "")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_pulseaudio");
                 if (root.backend) {
@@ -68,6 +69,7 @@ ColumnLayout {
         SliderRow {
             Layout.fillWidth: true
             iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+            accessibleName: i18n("Volume")
             value: root.backend ? root.backend.volume : 0
             clickableIcon: true
             onMoved: v => {
@@ -84,6 +86,7 @@ ColumnLayout {
 
         PC3.ToolButton {
             icon.name: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+            Accessible.name: i18ndc("plasma_applet_org.kde.plasma.volume", "@action:button", "Mute")
             checked: root.backend ? root.backend.muted : false
             checkable: true
             onClicked: {
@@ -222,6 +225,7 @@ ColumnLayout {
                 SliderRow {
                     Layout.fillWidth: true
                     iconName: model.Muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+                    accessibleName: appRow.streamName
                     value: model.Volume ? Math.max(0, Math.min(1, model.Volume / PulseAudio.NormalVolume)) : 0
                     clickableIcon: true
                     onMoved: v => {
@@ -272,6 +276,7 @@ ColumnLayout {
         SliderRow {
             Layout.fillWidth: true
             iconName: root.backend && root.backend.micMuted ? "audio-input-microphone-muted-symbolic" : "audio-input-microphone-symbolic"
+            accessibleName: i18n("Microphone")
             value: root.backend ? root.backend.micVolume : 0
             clickableIcon: true
             onMoved: v => {
