@@ -184,6 +184,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: root.bluetoothAuthorized
+            Accessible.name: i18ndc("plasma_applet_org.kde.plasma.bluetooth", "@action:inmenu", "Configure &Bluetooth…").replace("&", "")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_bluetooth");
                 if (root.backend) {
@@ -197,6 +198,7 @@ ColumnLayout {
         }
 
         PC3.Switch {
+            Accessible.name: i18n("Bluetooth")
             enabled: root.backend ? root.backend.bluetoothAvailable : false
             checked: root.backend ? root.backend.bluetoothEnabled : false
             onToggled: {

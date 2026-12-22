@@ -15,6 +15,8 @@ RowLayout {
     id: root
 
     property string iconName: ""
+    // Ekran okuyucunun söylediği ad
+    property string accessibleName: ""
     property real value: 0
     property bool clickableIcon: false
 
@@ -52,6 +54,7 @@ RowLayout {
         Layout.fillWidth: true
         from: 0
         to: 1
+        Accessible.name: root.accessibleName
         value: root.value
         onMoved: root.moved(value)
     }

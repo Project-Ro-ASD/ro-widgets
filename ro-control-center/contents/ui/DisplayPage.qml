@@ -47,6 +47,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_kscreen")
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.brightness", "Configure…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_kscreen");
                 if (root.backend) {
@@ -115,6 +116,7 @@ ColumnLayout {
                     SliderRow {
                         Layout.fillWidth: true
                         iconName: "display-brightness-symbolic"
+                        accessibleName: displayRow.showLabel && displayRow.displayData ? displayRow.displayData.label : i18n("Brightness")
                         value: displayRow.displayData ? displayRow.displayData.brightness : 0
                         onMoved: v => {
                             if (root.backend && displayRow.displayData) {
@@ -136,6 +138,7 @@ ColumnLayout {
         visible: root.backend ? root.backend.keyboardBrightnessAvailable : false
         Layout.fillWidth: true
         iconName: "input-keyboard-brightness"
+        accessibleName: i18nd("plasma_applet_org.kde.plasma.brightness", "Keyboard Backlight")
         value: root.backend ? root.backend.keyboardBrightness : 0
         onMoved: v => {
             if (root.backend) {
@@ -164,6 +167,7 @@ ColumnLayout {
         }
 
         PC3.Switch {
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.brightness", "Follow accent color")
             checked: root.backend ? root.backend.keyboardColorFollowsAccent : false
             onToggled: {
                 if (root.backend) {
@@ -192,6 +196,7 @@ ColumnLayout {
         }
 
         PC3.Switch {
+            Accessible.name: i18n("Night Light")
             enabled: root.backend ? root.backend.nightLightAvailable : false
             checked: root.backend ? root.backend.nightLightActive : false
             onToggled: {
@@ -204,6 +209,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_nightlight")
+            Accessible.name: i18ndc("plasma_applet_org.kde.plasma.brightness", "@action:inmenu", "Configure Night Light…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_nightlight");
                 if (root.backend) {
@@ -235,6 +241,7 @@ ColumnLayout {
         }
 
         PC3.Switch {
+            Accessible.name: i18n("Dark Theme")
             checked: root.backend ? root.backend.darkMode : false
             onToggled: {
                 if (root.backend) {
@@ -246,6 +253,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_landingpage")
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.brightness", "Configure…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_landingpage");
                 if (root.backend) {

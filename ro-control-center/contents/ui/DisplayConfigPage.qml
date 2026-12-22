@@ -63,6 +63,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_kscreen")
+            Accessible.name: i18n("Display Settings")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_kscreen");
                 if (root.backend) {
