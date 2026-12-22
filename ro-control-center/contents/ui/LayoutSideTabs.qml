@@ -113,7 +113,7 @@ Item {
                 Layout.preferredHeight: 20
                 source: pill.iconName
                 isMask: true
-                color: pill.active ? st.onAccent : Kirigami.Theme.textColor
+                color: pill.active ? st.accentText : Kirigami.Theme.textColor
             }
 
             ColumnLayout {
@@ -123,7 +123,7 @@ Item {
                 PC3.Label {
                     Layout.fillWidth: true
                     text: pill.labelText
-                    color: pill.active ? st.onAccent : Kirigami.Theme.textColor
+                    color: pill.active ? st.accentText : Kirigami.Theme.textColor
                     elide: Text.ElideRight
                 }
 
@@ -131,8 +131,7 @@ Item {
                     visible: pill.subText !== ""
                     Layout.fillWidth: true
                     text: pill.subText
-                    color: pill.active ? st.onAccent : st.textMuted
-                    opacity: pill.active ? 0.8 : 1.0
+                    color: pill.active ? st.accentText : st.textMuted
                     font.pointSize: st.fontSmall
                     elide: Text.ElideRight
                 }
@@ -265,7 +264,7 @@ Item {
                         height: 20
                         source: "notifications-disabled-symbolic"
                         isMask: true
-                        color: dndButton.dndActive ? st.onAccent : Kirigami.Theme.textColor
+                        color: dndButton.dndActive ? st.accentText : Kirigami.Theme.textColor
                     }
 
                     MouseArea {

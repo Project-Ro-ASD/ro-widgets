@@ -80,13 +80,13 @@ Rectangle {
                         Layout.preferredHeight: 16
                         source: root.profileIcon(seg.modelData)
                         isMask: true
-                        color: seg.current ? st.onAccent : Kirigami.Theme.textColor
+                        color: seg.current ? st.accentText : Kirigami.Theme.textColor
                     }
 
                     PC3.Label {
                         text: root.profileLabel(seg.modelData)
                         font.pointSize: st.fontSmall
-                        color: seg.current ? st.onAccent : Kirigami.Theme.textColor
+                        color: seg.current ? st.accentText : Kirigami.Theme.textColor
                         elide: Text.ElideRight
                     }
                 }

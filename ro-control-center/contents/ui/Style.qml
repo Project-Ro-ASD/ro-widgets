@@ -28,6 +28,29 @@ Item {
         return Qt.rgba(c.r, c.g, c.b, alpha)
     }
 
+    // WCAG göreli parlaklık ve karşıtlık oranı (1-21)
+    function luminance(c) {
+        const linear = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)
+        return 0.2126 * linear(c.r) + 0.7152 * linear(c.g) + 0.0722 * linear(c.b)
+    }
+
+    function contrast(a, b) {
+        const la = luminance(a)
+        const lb = luminance(b)
+        return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+    }
+
+    // Dolgu üstünde temanın kendi yazı rengi; kullanıcının seçtiği vurguda 4.5:1'in altında kalırsa siyah ya da
+    // beyazdan karşıtlığı yüksek olan (ikisinden biri her dolguda en az 4.5:1 verir).
+    function readableOn(fill, preferred) {
+        if (contrast(fill, preferred) >= 4.5) {
+            return preferred
+        }
+        const black = Qt.rgba(0, 0, 0, 1)
+        const white = Qt.rgba(1, 1, 1, 1)
+        return contrast(fill, black) >= contrast(fill, white) ? black : white
+    }
+
     //BEGIN Cam yüzeyler: ikinci renk (arduvaz). Gri zeminden bir ton açık, tonu vurguya doğru kaydırılmış;
     // vurgu değişince kartlar da ona uyar (RoTokens.secondary). Hafif saydam: tema şeffafsa KWin bulanıklığı
     // biraz görünür. Gradyan yok.
@@ -64,14 +87,11 @@ Item {
     readonly property color accent: Kirigami.Theme.highlightColor
     readonly property color accentSoft: withAlpha(Kirigami.Theme.highlightColor, 0.22)
     readonly property color accentBorder: withAlpha(Kirigami.Theme.highlightColor, 0.60)
-    readonly property color _darkInk: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
-        ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
-    readonly property color _lightInk: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.backgroundColor) === Kirigami.ColorUtils.Dark
-        ? Kirigami.Theme.textColor : Kirigami.Theme.backgroundColor
-    readonly property color onAccent: Kirigami.ColorUtils.brightnessForColor(Kirigami.Theme.highlightColor) === Kirigami.ColorUtils.Light
-        ? _darkInk : _lightInk
+    // Vurgu / tehlike dolgusunun üstündeki yazı. Adı "onAccent" OLMASIN: QML, aynı nesnede "accent" özelliği varken
+    // "onAccent"i ona ait işleyici sanıyor, ifade bağlanmıyor ve renk siyah kalıyor (check-widgets.py denetler).
+    readonly property color accentText: readableOn(accent, Kirigami.Theme.highlightedTextColor)
     readonly property color danger: Kirigami.Theme.negativeBackgroundColor
-    readonly property color onDanger: Kirigami.Theme.negativeTextColor
+    readonly property color dangerText: readableOn(danger, Kirigami.Theme.negativeTextColor)
     //END
 
     //BEGIN Şekil

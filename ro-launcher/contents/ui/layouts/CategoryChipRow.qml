@@ -166,12 +166,12 @@ Item {
                             || chipDelegate.modelData.kind === "recentFiles"
                             || chipDelegate.modelData.kind === "customCat"
                             || chipDelegate.modelData.kind === "newCategory"
-                        color: chipDelegate.isSelected ? root.st.onAccent : root.st.textMuted
+                        color: chipDelegate.isSelected ? root.st.accentText : root.st.textMuted
                     }
 
                     PlasmaComponents.Label {
                         text: chipDelegate.modelData.label
-                        color: chipDelegate.isSelected ? root.st.onAccent
+                        color: chipDelegate.isSelected ? root.st.accentText
                             : (chipDelegate.isAct ? root.st.textMuted : Kirigami.Theme.textColor)
                         font.pointSize: root.st.fontSmall
                         font.weight: chipDelegate.isSelected ? Font.DemiBold : Font.Normal

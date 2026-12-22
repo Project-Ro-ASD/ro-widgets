@@ -106,7 +106,7 @@ ColumnLayout {
                         anchors.centerIn: parent
                         text: layoutRow.modelData.shortName
                         font.pointSize: st.fontSmall
-                        color: layoutRow.isCurrent ? st.onAccent : Kirigami.Theme.textColor
+                        color: layoutRow.isCurrent ? st.accentText : Kirigami.Theme.textColor
                     }
                 }
 

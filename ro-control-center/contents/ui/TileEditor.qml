@@ -438,7 +438,7 @@ ColumnLayout {
                                 height: 10
                                 source: "window-close-symbolic"
                                 isMask: true
-                                color: badgeMouse.containsMouse ? st.onDanger : Kirigami.Theme.textColor
+                                color: badgeMouse.containsMouse ? st.dangerText : Kirigami.Theme.textColor
                             }
 
                             MouseArea {

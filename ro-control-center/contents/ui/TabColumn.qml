@@ -45,7 +45,7 @@ ColumnLayout {
                 height: 20
                 source: tabItem.modelData.icon ?? ""
                 isMask: true
-                color: tabItem.isCurrent ? st.onAccent : Kirigami.Theme.textColor
+                color: tabItem.isCurrent ? st.accentText : Kirigami.Theme.textColor
             }
 
             MouseArea {

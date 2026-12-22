@@ -102,8 +102,14 @@ for w in sorted(widgets):
         if f.suffix == '.qml':
             for i, line in enumerate(text.splitlines(), 1):
                 code = line.split('//', 1)[0]
+                # Tek istisna: Style.qml readableOn(), tema rengi okunmadığında saf siyah ya da beyaza düşer
+                if f.name == 'Style.qml':
+                    code = re.sub(r'Qt\.rgba\((0, 0, 0|1, 1, 1), 1\)', '', code)
                 if hex_color.search(code) or rgba_literal.search(code):
                     err(f'{rel}:{i}: elle renk (WGT-03): {line.strip()}')
+                # QML, aynı nesnede "accent" varken "onAccent" adlı özelliği işleyici sanar; ifade bağlanmaz, değer varsayılanda kalır
+                if re.search(r'\bproperty\s+[\w.<>]+\s+on[A-Z]', code):
+                    err(f'{rel}:{i}: özellik adı "on" + büyük harfle başlayamaz (QML işleyici sanıyor): {line.strip()}')
 
     # Dolphin/masaüstü sağ tık menüsü: betikteki _("…") ve .desktop'taki Name= metinleri de aynı katalogda
     service_dir = w / 'servicemenu'

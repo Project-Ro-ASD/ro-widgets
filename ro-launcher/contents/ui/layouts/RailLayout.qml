@@ -579,13 +579,13 @@ Item {
                                         || railDelegate.modelData.kind === "recentFiles"
                                         || railDelegate.modelData.kind === "customCat"
                                         || railDelegate.modelData.kind === "newCategory"
-                                    color: railDelegate.isSelected ? root.st.onAccent : root.st.textMuted
+                                    color: railDelegate.isSelected ? root.st.accentText : root.st.textMuted
                                 }
 
                                 PlasmaComponents.Label {
                                     Layout.fillWidth: true
                                     text: railDelegate.modelData.label
-                                    color: railDelegate.isSelected ? root.st.onAccent
+                                    color: railDelegate.isSelected ? root.st.accentText
                                         : (railDelegate.isAct ? root.st.textMuted : Kirigami.Theme.textColor)
                                     font.pointSize: root.st.fontNormal
                                     font.weight: railDelegate.isSelected ? Font.DemiBold : Font.Normal
