@@ -219,6 +219,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_powerdevilprofilesconfig")
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.battery", "&Configure Power Management…").replace("&", "")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_powerdevilprofilesconfig");
                 if (root.backend) {

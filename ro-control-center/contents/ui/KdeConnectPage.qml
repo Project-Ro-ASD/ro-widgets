@@ -63,6 +63,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_kdeconnect")
+            Accessible.name: i18n("KDE Connect Settings")
             onClicked: root.openKcm()
 
             PC3.ToolTip {
@@ -167,6 +168,7 @@ ColumnLayout {
 
                 PC3.ToolButton {
                     visible: deviceRow.findMyPhone !== null
+                    Accessible.name: i18n("Ring")
                     enabled: deviceRow.reachable
                     icon.name: "irc-voice"
                     onClicked: {
@@ -182,6 +184,7 @@ ColumnLayout {
 
                 PC3.ToolButton {
                     visible: deviceRow.sharePlugin !== null
+                    Accessible.name: i18n("Send File")
                     enabled: deviceRow.reachable
                     icon.name: "document-send"
                     onClicked: {

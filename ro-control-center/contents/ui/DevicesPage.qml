@@ -48,6 +48,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_device_automounter")
+            Accessible.name: i18ndc("plasma_applet_org.kde.plasma.devicenotifier", "Open auto mounter kcm", "Configure Removable Devices…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_device_automounter");
                 if (root.backend) {
@@ -145,6 +146,7 @@ ColumnLayout {
                     // Takılı aygıtı çıkar, takılı olmayanı bağla (KDE DeviceItem).
                     PC3.ToolButton {
                         icon.name: deviceRow.mounted ? "media-eject" : "media-mount"
+                        Accessible.name: deviceRow.mounted ? i18nd("plasma_applet_org.kde.plasma.devicenotifier", "Safely remove") : i18nd("plasma_applet_org.kde.plasma.devicenotifier", "Mount")
                         onClicked: {
                             if (deviceRow.blockDevice === "") {
                                 return;

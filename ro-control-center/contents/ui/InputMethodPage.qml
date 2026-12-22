@@ -75,6 +75,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_virtualkeyboard")
+            Accessible.name: i18n("Configure Input Method…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_virtualkeyboard");
                 if (root.backend) {

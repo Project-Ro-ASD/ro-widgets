@@ -88,6 +88,7 @@ ColumnLayout {
             SliderRow {
                 Layout.fillWidth: true
                 iconName: root.backend && root.backend.muted ? "audio-volume-muted-symbolic" : "audio-volume-high-symbolic"
+                accessibleName: i18n("Volume")
                 value: root.backend ? root.backend.volume : 0
                 clickableIcon: true
                 onMoved: v => {
@@ -123,6 +124,7 @@ ColumnLayout {
             SliderRow {
                 Layout.fillWidth: true
                 iconName: "display-brightness-symbolic"
+                accessibleName: i18n("Brightness")
                 value: root.backend ? root.backend.brightness : 0
                 onMoved: v => {
                     if (root.backend) {

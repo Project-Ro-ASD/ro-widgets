@@ -242,6 +242,33 @@ Item {
         return root.isListView ? contentList.count : contentGrid.count;
     }
 
+    // Tab / Shift+Tab: bölümler arasında gezer; aramada sonuçlar arasında.
+    function cycleSection(forward) {
+        if (root.isSearching) {
+            searchResults.moveSelection(forward ? 1 : -1);
+            return;
+        }
+        const sections = ["search", "rail"];
+        if (root.activeItemCount() > 0) sections.push("content");
+        sections.push("settings", "power");
+
+        const cur = searchInput.activeFocus || !root.kbdActive ? 0 : sections.indexOf(root.focusSection);
+        const next = cur < 0 ? 0 : (cur + (forward ? 1 : sections.length - 1)) % sections.length;
+        root.kbdActive = true;
+        root.focusSection = sections[next];
+        if (root.focusSection === "search") {
+            searchInput.forceActiveFocus();
+            return;
+        }
+        root.forceActiveFocus();
+        if (root.focusSection === "rail") {
+            railList.positionViewAtIndex(root.activeCategoryIndex, ListView.Contain);
+        } else if (root.focusSection === "content") {
+            root.contentIndex = Math.max(0, root.contentIndex);
+            root.ensureContentVisible();
+        }
+    }
+
     focus: true
 
     Keys.onPressed: event => {
@@ -269,6 +296,12 @@ Item {
                 && event.key !== Qt.Key_Space && event.key !== Qt.Key_Backspace) {
             searchInput.forceActiveFocus();
             searchInput.text += event.text;
+            event.accepted = true;
+            return;
+        }
+
+        if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+            root.cycleSection(event.key === Qt.Key_Tab);
             event.accepted = true;
             return;
         }
@@ -458,6 +491,11 @@ Item {
                                 searchResults.activateCurrent();
                                 event.accepted = true;
                             }
+                            break;
+                        case Qt.Key_Tab:
+                        case Qt.Key_Backtab:
+                            root.cycleSection(event.key === Qt.Key_Tab);
+                            event.accepted = true;
                             break;
                         case Qt.Key_Down:
                             if (root.isSearching) {

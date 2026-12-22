@@ -47,6 +47,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_keyboard")
+            Accessible.name: i18ndc("plasma_applet_org.kde.plasma.keyboardlayout", "@action:button opens kcm_keyboard", "Configure…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_keyboard", "--tab=layouts");
                 if (root.backend) {
@@ -159,6 +160,7 @@ ColumnLayout {
         visible: root.backend ? root.backend.keyboardBrightnessAvailable : false
         Layout.fillWidth: true
         iconName: "input-keyboard-brightness"
+        accessibleName: i18nd("plasma_applet_org.kde.plasma.brightness", "Keyboard Backlight")
         value: root.backend ? root.backend.keyboardBrightness : 0
         onMoved: v => {
             if (root.backend) {

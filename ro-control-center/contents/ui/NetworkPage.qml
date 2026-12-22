@@ -49,6 +49,7 @@ ColumnLayout {
         PC3.ToolButton {
             icon.name: "configure"
             visible: KConfig.KAuthorized.authorizeControlModule("kcm_networkmanagement")
+            Accessible.name: i18nd("plasma_applet_org.kde.plasma.networkmanagement", "Configure network connections…")
             onClicked: {
                 KCMUtils.KCMLauncher.openSystemSettings("kcm_networkmanagement");
                 if (root.backend) {
@@ -63,6 +64,7 @@ ColumnLayout {
 
         PC3.Switch {
             visible: root.backend ? root.backend.wirelessAvailable : false
+            Accessible.name: i18n("Wi-Fi")
             checked: root.backend ? root.backend.wifiEnabled : false
             onToggled: {
                 if (root.backend && root.backend.wirelessAvailable) {
@@ -206,6 +208,7 @@ ColumnLayout {
                     PC3.ToolButton {
                         visible: netRow.connected
                         icon.name: "network-disconnect-symbolic"
+                        Accessible.name: i18nd("plasma_applet_org.kde.plasma.networkmanagement", "Disconnect")
                         onClicked: {
                             if (root.backend) {
                                 root.backend.deactivateNetwork(netRow.connectionPath, netRow.devicePath);
@@ -221,6 +224,7 @@ ColumnLayout {
                     PC3.ToolButton {
                         visible: netRow.uuid !== ""
                         icon.name: "configure"
+                        Accessible.name: i18nd("plasma_applet_org.kde.plasma.networkmanagement", "Configure…")
                         onClicked: {
                             KCMUtils.KCMLauncher.openSystemSettings("kcm_networkmanagement", ["--args", "Uuid=" + netRow.uuid]);
                             if (root.backend) {
@@ -298,6 +302,7 @@ ColumnLayout {
         }
 
         PC3.Switch {
+            Accessible.name: i18n("Airplane mode")
             checked: root.backend ? root.backend.airplaneMode : false
             onToggled: {
                 if (root.backend) {
